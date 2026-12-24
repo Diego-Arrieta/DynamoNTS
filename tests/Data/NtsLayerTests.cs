@@ -8,6 +8,7 @@ using Xunit;
 
 namespace DynamoNTS.Tests.Data
 {
+    [Collection("WarningCapture")]
     public class NtsLayerTests
     {
         private static NtsFeature FeatureWithProperties(double x, double y, Dictionary<string, object?> properties)
@@ -56,7 +57,7 @@ namespace DynamoNTS.Tests.Data
         [Fact]
         public void ByFeatures_KeepsNameAndCoordinateSystem()
         {
-            var layer = TestGeometries.Layer("Test", NtsCoordinateSystem.WGS84,
+            var layer = TestGeometries.Layer("Test", NtsCoordinateSystem.ByWgs84(),
                 FeatureWithProperties(0, 0, new Dictionary<string, object?>()));
 
             Assert.Equal("Test", layer.Name);
@@ -94,7 +95,7 @@ namespace DynamoNTS.Tests.Data
                 TestGeometries.Point(10, 10)
             };
 
-            var layer = NtsLayer.ByGeometries(geometries, "Test", NtsCoordinateSystem.WGS84);
+            var layer = NtsLayer.ByGeometries(geometries, "Test", NtsCoordinateSystem.ByWgs84());
 
             Assert.Equal(new[] { "FID" }, layer.Schema.FieldNames.ToArray());
             Assert.Equal(new object?[] { 1, 2 }, layer.GetColumnValues("FID").ToArray());
@@ -134,7 +135,7 @@ namespace DynamoNTS.Tests.Data
         {
             var schema = NtsSchema.ByFields(new List<NtsField> { NtsField.ByNameAndType("Name", NtsFieldType.String) });
 
-            var layer = NtsLayer.CreateEmpty("Test", schema, NtsCoordinateSystem.WGS84);
+            var layer = NtsLayer.CreateEmpty("Test", schema, NtsCoordinateSystem.ByWgs84());
 
             Assert.Equal(0, layer.Count);
             Assert.Equal(NtsGeometryType.None, layer.GeometryType);
@@ -227,6 +228,23 @@ namespace DynamoNTS.Tests.Data
             Assert.Empty(layer.QueryIntersects(null!));
         }
 
+        [Fact]
+        public void QueryIntersects_InvalidGeometry_DoesNotBreakTheGraph()
+        {
+            var bowtie = NtsPolygon.ByRings(TestGeometries.Line(
+                0, 0,
+                10, 10,
+                10, 0,
+                0, 10,
+                0, 0));
+
+            var layer = NtsLayer.ByGeometries(new List<NtsGeometry> { bowtie }, "Test");
+
+            var matches = layer.QueryIntersects(TestGeometries.Square(0, 0, 5));
+
+            Assert.Single(matches);
+        }
+
         #endregion
 
         #region Filtering
@@ -248,50 +266,50 @@ namespace DynamoNTS.Tests.Data
         }
 
         [Fact]
-        public void FilterByAttribute_MatchesTypedValues()
+        public void Where_Equal_MatchesTypedValues()
         {
             var layer = TestGeometries.Layer("Test", null,
                 FeatureWithProperties(0, 0, new Dictionary<string, object?> { ["Cat"] = "X" }),
                 FeatureWithProperties(1, 1, new Dictionary<string, object?> { ["Cat"] = "Y" }));
 
-            var filtered = layer.FilterByAttribute("Cat", "X");
+            var filtered = layer.Where("Cat", NtsFilterOperator.Equal, "X");
 
-            Assert.Equal("Test_Filtered", filtered.Name);
+            Assert.Equal("Test_Where", filtered.Name);
             Assert.Single(filtered.Features);
         }
 
         [Fact]
-        public void FilterByAttribute_CoercesTargetToFieldType()
+        public void Where_Equal_CoercesTargetToFieldType()
         {
             var layer = TestGeometries.Layer("Test", null,
                 FeatureWithProperties(0, 0, new Dictionary<string, object?> { ["N"] = 10 }),
                 FeatureWithProperties(1, 1, new Dictionary<string, object?> { ["N"] = 20 }));
 
-            var filtered = layer.FilterByAttribute("N", "10");
+            var filtered = layer.Where("N", NtsFilterOperator.Equal, "10");
 
             Assert.Single(filtered.Features);
             Assert.Equal(10, filtered.Features[0].GetValue("N"));
         }
 
         [Fact]
-        public void FilterByAttribute_ComparesNumbersWithinTolerance()
+        public void Where_Equal_ComparesNumbersWithinTolerance()
         {
             var layer = TestGeometries.Layer("Test", null,
                 FeatureWithProperties(0, 0, new Dictionary<string, object?> { ["F"] = 1.0 }),
                 FeatureWithProperties(1, 1, new Dictionary<string, object?> { ["F"] = 1.0000000001 }));
 
-            var filtered = layer.FilterByAttribute("F", 1.0);
+            var filtered = layer.Where("F", NtsFilterOperator.Equal, 1.0);
 
             Assert.Equal(2, filtered.Count);
         }
 
         [Fact]
-        public void FilterByAttribute_BlankFieldName_ThrowsArgumentException()
+        public void Where_BlankFieldName_ThrowsArgumentException()
         {
             var layer = TestGeometries.Layer("Test", null,
                 FeatureWithProperties(0, 0, new Dictionary<string, object?>()));
 
-            Assert.Throws<ArgumentException>(() => layer.FilterByAttribute("  ", "X"));
+            Assert.Throws<ArgumentException>(() => layer.Where("  ", NtsFilterOperator.Equal, "X"));
         }
 
         [Fact]
@@ -314,12 +332,12 @@ namespace DynamoNTS.Tests.Data
         #region Schema migration
 
         [Fact]
-        public void SetSchema_DropsRemovedFieldsAndKeepsMatchingOnes()
+        public void WithSchema_DropsRemovedFieldsAndKeepsMatchingOnes()
         {
             var layer = TestGeometries.Layer("Test", null,
                 FeatureWithProperties(0, 0, new Dictionary<string, object?> { ["Name"] = "A", ["N"] = 10 }));
 
-            var migrated = layer.SetSchema(NtsSchema.ByFields(new List<NtsField>
+            var migrated = layer.WithSchema(NtsSchema.ByFields(new List<NtsField>
             {
                 NtsField.ByNameAndType("Name", NtsFieldType.String)
             }));
@@ -330,11 +348,11 @@ namespace DynamoNTS.Tests.Data
         }
 
         [Fact]
-        public void SetSchema_AddsMissingFieldsAsNull()
+        public void WithSchema_AddsMissingFieldsAsNull()
         {
             var created = NtsLayer.ByGeometries(new List<NtsGeometry> { TestGeometries.Point(0, 0) }, "Test");
 
-            var migrated = created.SetSchema(NtsSchema.ByFields(new List<NtsField>
+            var migrated = created.WithSchema(NtsSchema.ByFields(new List<NtsField>
             {
                 NtsField.ByNameAndType("Name", NtsFieldType.String)
             }));
@@ -344,11 +362,11 @@ namespace DynamoNTS.Tests.Data
         }
 
         [Fact]
-        public void SetSchema_NullSchema_ThrowsArgumentNullException()
+        public void WithSchema_NullSchema_ThrowsArgumentNullException()
         {
             var layer = NtsLayer.ByGeometries(new List<NtsGeometry> { TestGeometries.Point(0, 0) }, "Test");
 
-            Assert.Throws<ArgumentNullException>(() => layer.SetSchema(null!));
+            Assert.Throws<ArgumentNullException>(() => layer.WithSchema(null!));
         }
 
         #endregion
@@ -356,11 +374,11 @@ namespace DynamoNTS.Tests.Data
         #region Coordinate systems
 
         [Fact]
-        public void SetCoordinateSystem_AssignsCrsWithoutChangingCoordinates()
+        public void WithCoordinateSystem_AssignsCrsWithoutChangingCoordinates()
         {
             var layer = NtsLayer.ByGeometries(new List<NtsGeometry> { TestGeometries.Point(1, 2) }, "Test");
 
-            var updated = layer.SetCoordinateSystem(NtsCoordinateSystem.WebMercator);
+            var updated = layer.WithCoordinateSystem(NtsCoordinateSystem.ByWebMercator());
 
             Assert.Equal(3857, updated.CoordinateSystem!.EPSG);
             var point = Assert.IsType<NtsPoint>(updated.Geometries[0]);
@@ -369,11 +387,11 @@ namespace DynamoNTS.Tests.Data
         }
 
         [Fact]
-        public void SetCoordinateSystem_Null_ThrowsArgumentNullException()
+        public void WithCoordinateSystem_Null_ThrowsArgumentNullException()
         {
             var layer = NtsLayer.ByGeometries(new List<NtsGeometry> { TestGeometries.Point(0, 0) }, "Test");
 
-            Assert.Throws<ArgumentNullException>(() => layer.SetCoordinateSystem(null!));
+            Assert.Throws<ArgumentNullException>(() => layer.WithCoordinateSystem(null!));
         }
 
         [Fact]
@@ -391,7 +409,7 @@ namespace DynamoNTS.Tests.Data
         {
             var layer = NtsLayer.ByGeometries(
                 new List<NtsGeometry> { TestGeometries.Point(0, 0) }, "Test",
-                NtsCoordinateSystem.WGS84);
+                NtsCoordinateSystem.ByWgs84());
 
             Assert.Throws<ArgumentNullException>(() => layer.Reproject(null!));
         }
@@ -401,7 +419,7 @@ namespace DynamoNTS.Tests.Data
         {
             var layer = NtsLayer.ByGeometries(
                 new List<NtsGeometry> { TestGeometries.Point(15, -33) }, "Test",
-                NtsCoordinateSystem.WGS84);
+                NtsCoordinateSystem.ByWgs84());
 
             var reprojected = layer.Reproject(NtsCoordinateSystem.ByEPSG(32733));
 
@@ -417,7 +435,7 @@ namespace DynamoNTS.Tests.Data
         {
             var layer = NtsLayer.ByGeometries(
                 new List<NtsGeometry> { TestGeometries.Point(1, 2) }, "Test",
-                NtsCoordinateSystem.WGS84);
+                NtsCoordinateSystem.ByWgs84());
 
             var reprojected = layer.Reproject(NtsCoordinateSystem.ByEPSG(4326));
 
@@ -474,11 +492,51 @@ namespace DynamoNTS.Tests.Data
         }
 
         [Fact]
+        public void ExtentsNumbers_ReturnsTheFourBoundsAsNumbers()
+        {
+            var layer = NtsLayer.ByGeometries(new List<NtsGeometry>
+            {
+                TestGeometries.Point(-3, 4),
+                TestGeometries.Point(11, 20)
+            }, "Test");
+
+            var bounds = layer.ExtentsNumbers();
+
+            Assert.Equal(4, bounds.Length);
+            Assert.Equal(-3.0, bounds[0]);
+            Assert.Equal(4.0, bounds[1]);
+            Assert.Equal(11.0, bounds[2]);
+            Assert.Equal(20.0, bounds[3]);
+        }
+
+        [Fact]
+        public void ExtentsNumbers_EmptyLayer_ReturnsNullsAndWarns()
+        {
+            var layer = NtsLayer.CreateEmpty("Test", NtsSchema.Empty());
+
+            using var capture = new WarningCapture();
+            var bounds = layer.ExtentsNumbers();
+
+            Assert.Equal(new double?[] { null, null, null, null }, bounds);
+            Assert.NotEmpty(capture.Messages);
+        }
+
+        [Fact]
+        public void ByFeatures_SkippedFeatures_RaiseWarning()
+        {
+            using var capture = new WarningCapture();
+
+            NtsLayer.ByFeatures(new List<NtsFeature> { null! }, "Test");
+
+            Assert.NotEmpty(capture.Messages);
+        }
+
+        [Fact]
         public void SpatialSummary_ReportsFullMetadata()
         {
             var layer = NtsLayer.ByGeometries(
                 new List<NtsGeometry> { TestGeometries.Point(0, 0) }, "Test",
-                NtsCoordinateSystem.WGS84);
+                NtsCoordinateSystem.ByWgs84());
 
             var summary = layer.SpatialSummary();
 
@@ -544,7 +602,7 @@ namespace DynamoNTS.Tests.Data
         {
             var layer = NtsLayer.ByGeometries(
                 new List<NtsGeometry> { TestGeometries.Point(0, 0), TestGeometries.Point(1, 1) }, "Test",
-                NtsCoordinateSystem.WGS84);
+                NtsCoordinateSystem.ByWgs84());
 
             Assert.Equal(
                 "NtsLayer(Name='Test', Features=2, Type=Point, Dim=2D, Fields=1, CRS=EPSG:4326)",

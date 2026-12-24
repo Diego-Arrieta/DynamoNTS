@@ -1,10 +1,13 @@
 ﻿using Autodesk.DesignScript.Runtime;
+using System;
 
 namespace DynamoNTS.Geometry
 {
     /// <summary>
     /// Represents standard OGC topological geometry types supported across DynamoNTS layers and features.
+    /// Values are selected through the "Geometry Type" dropdown node instead of loose library nodes.
     /// </summary>
+    [IsVisibleInDynamoLibrary(false)]
     public enum NtsGeometryType
     {
         /// <summary>
@@ -46,5 +49,34 @@ namespace DynamoNTS.Geometry
         /// Heterogeneous or mixed collection containing different geometry types in the same layer.
         /// </summary>
         Mixed
+    }
+
+    /// <summary>
+    /// Static helpers for the <see cref="NtsGeometryType"/> enum.
+    /// </summary>
+    [IsVisibleInDynamoLibrary(false)]
+    public static class NtsGeometryTypes
+    {
+        /// <summary>
+        /// Parses a geometry type name into its enum value. Used by the "Geometry Type" dropdown node.
+        /// </summary>
+        /// <param name="name">Exact member name (case-sensitive).</param>
+        /// <returns name="geometryType">The parsed <see cref="NtsGeometryType"/> value.</returns>
+        public static NtsGeometryType Parse(string name)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Geometry type name cannot be null or empty.", nameof(name));
+
+            if (Enum.TryParse<NtsGeometryType>(name, false, out var parsed)
+                && Enum.IsDefined(typeof(NtsGeometryType), parsed)
+                && parsed.ToString() == name)
+            {
+                return parsed;
+            }
+
+            throw new ArgumentException(
+                $"'{name}' is not a valid geometry type. Valid values: {string.Join(", ", Enum.GetNames(typeof(NtsGeometryType)))}.",
+                nameof(name));
+        }
     }
 }

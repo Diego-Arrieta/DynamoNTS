@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net48</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <Platforms>AnyCPU;x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DynamoVisualProgramming.WpfUILibrary" Version="2.6.1.8786">
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DynamoNTS.csproj" />
+  </ItemGroup>
+
+  <Target Name="StageDynamoPackage" AfterTargets="Build" Condition="'$(TargetFramework)' != ''">
+    <PropertyGroup>
+      <PackageRoot>$(MSBuildThisFileDirectory)..\..\artifacts\DynamoNTS</PackageRoot>
+      <CoreOutputDir>$(MSBuildThisFileDirectory)..\..\src\bin\$(Configuration)\net48</CoreOutputDir>
+      <CoreOutputDir Condition="!Exists('$(CoreOutputDir)\DynamoNTS.dll') and Exists('$(MSBuildThisFileDirectory)..\..\src\bin\$(Platform)\$(Configuration)\net48\DynamoNTS.dll')">$(MSBuildThisFileDirectory)..\..\src\bin\$(Platform)\$(Configuration)\net48</CoreOutputDir>
+    </PropertyGroup>
+    <RemoveDir Directories="$(PackageRoot)" />
+    <MakeDir Directories="$(PackageRoot)\bin;$(PackageRoot)\extra" />
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)..\..\package\pkg.json" DestinationFiles="$(PackageRoot)\pkg.json" />
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)..\..\src\DynamoNTS_DynamoCustomization.xml" DestinationFiles="$(PackageRoot)\extra\DynamoNTS_DynamoCustomization.xml" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).dll;$(TargetDir)$(TargetName).xml" DestinationFolder="$(PackageRoot)\bin" />
+    <ItemGroup>
+      <CorePackageFiles Include="$(CoreOutputDir)\*.dll;$(CoreOutputDir)\DynamoNTS.xml"
+                        Exclude="$(CoreOutputDir)\DynamoServices.dll;$(CoreOutputDir)\DynamoUnits.dll;$(CoreOutputDir)\ProtoGeometry.dll;$(CoreOutputDir)\DynamoCore*.dll;$(CoreOutputDir)\CoreNodeModels*.dll;$(CoreOutputDir)\ProtoCore.dll;$(CoreOutputDir)\DesignScript*.dll;$(CoreOutputDir)\DSIronPython.dll;$(CoreOutputDir)\DynamoApplications.dll;$(CoreOutputDir)\DynamoInstallDetective.dll;$(CoreOutputDir)\DynamoShapeManager.dll;$(CoreOutputDir)\DynamoUtilities.dll;$(CoreOutputDir)\VMDataBridge.dll;$(CoreOutputDir)\nunit*.dll;$(CoreOutputDir)\Microsoft.Practices.Prism*.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(CorePackageFiles)" DestinationFolder="$(PackageRoot)\bin" SkipUnchangedFiles="false" />
+  </Target>
+
+</Project>

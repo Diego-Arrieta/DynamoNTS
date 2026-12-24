@@ -22,15 +22,15 @@ namespace DynamoNTS.Tests.Projections
         [Fact]
         public void WGS84_ReportsEpsg4326AndStandardName()
         {
-            Assert.Equal(4326, NtsCoordinateSystem.WGS84.EPSG);
-            Assert.Equal("WGS 84", NtsCoordinateSystem.WGS84.Name);
+            Assert.Equal(4326, NtsCoordinateSystem.ByWgs84().EPSG);
+            Assert.Equal("WGS 84", NtsCoordinateSystem.ByWgs84().Name);
         }
 
         [Fact]
         public void WebMercator_ReportsEpsg3857()
         {
-            Assert.Equal(3857, NtsCoordinateSystem.WebMercator.EPSG);
-            Assert.Equal("WGS 84 / Pseudo-Mercator", NtsCoordinateSystem.WebMercator.Name);
+            Assert.Equal(3857, NtsCoordinateSystem.ByWebMercator().EPSG);
+            Assert.Equal("WGS 84 / Pseudo-Mercator", NtsCoordinateSystem.ByWebMercator().Name);
         }
 
         #endregion
@@ -52,7 +52,7 @@ namespace DynamoNTS.Tests.Projections
             var crs = NtsCoordinateSystem.ByEPSG(900913);
 
             Assert.Equal(3857, crs.EPSG);
-            Assert.True(crs.IsEquivalentTo(NtsCoordinateSystem.WebMercator));
+            Assert.True(crs.IsEquivalentTo(NtsCoordinateSystem.ByWebMercator()));
         }
 
         [Theory]
@@ -115,16 +115,16 @@ namespace DynamoNTS.Tests.Projections
 
         #endregion
 
-        #region WGS84_UTM
+        #region ByWgs84Utm
 
         [Theory]
         [InlineData(1, true, 32601, "WGS 84 / UTM zone 1N")]
         [InlineData(33, true, 32633, "WGS 84 / UTM zone 33N")]
         [InlineData(33, false, 32733, "WGS 84 / UTM zone 33S")]
         [InlineData(60, false, 32760, "WGS 84 / UTM zone 60S")]
-        public void WGS84_UTM_ValidZone_MapsToEpsgCatalog(int zone, bool isNorth, int expectedEpsg, string expectedName)
+        public void ByWgs84Utm_ValidZone_MapsToEpsgCatalog(int zone, bool isNorth, int expectedEpsg, string expectedName)
         {
-            var crs = NtsCoordinateSystem.WGS84_UTM(zone, isNorth);
+            var crs = NtsCoordinateSystem.ByWgs84Utm(zone, isNorth);
 
             Assert.Equal(expectedEpsg, crs.EPSG);
             Assert.Equal(expectedName, crs.Name);
@@ -135,9 +135,9 @@ namespace DynamoNTS.Tests.Projections
         [InlineData(-1)]
         [InlineData(61)]
         [InlineData(100)]
-        public void WGS84_UTM_ZoneOutOfRange_ThrowsArgumentOutOfRangeException(int zone)
+        public void ByWgs84Utm_ZoneOutOfRange_ThrowsArgumentOutOfRangeException(int zone)
         {
-            Assert.Throws<ArgumentOutOfRangeException>(() => NtsCoordinateSystem.WGS84_UTM(zone, true));
+            Assert.Throws<ArgumentOutOfRangeException>(() => NtsCoordinateSystem.ByWgs84Utm(zone, true));
         }
 
         #endregion
@@ -147,25 +147,25 @@ namespace DynamoNTS.Tests.Projections
         [Fact]
         public void IsEquivalentTo_SameEpsg_ReturnsTrue()
         {
-            Assert.True(NtsCoordinateSystem.WGS84.IsEquivalentTo(NtsCoordinateSystem.ByEPSG(4326)));
+            Assert.True(NtsCoordinateSystem.ByWgs84().IsEquivalentTo(NtsCoordinateSystem.ByEPSG(4326)));
         }
 
         [Fact]
         public void IsEquivalentTo_DifferentEpsg_ReturnsFalse()
         {
-            Assert.False(NtsCoordinateSystem.WGS84.IsEquivalentTo(NtsCoordinateSystem.WebMercator));
+            Assert.False(NtsCoordinateSystem.ByWgs84().IsEquivalentTo(NtsCoordinateSystem.ByWebMercator()));
         }
 
         [Fact]
         public void IsEquivalentTo_NullOther_ReturnsFalse()
         {
-            Assert.False(NtsCoordinateSystem.WGS84.IsEquivalentTo(null));
+            Assert.False(NtsCoordinateSystem.ByWgs84().IsEquivalentTo(null));
         }
 
         [Fact]
         public void IsEquivalentTo_SameSystemFromWkt_ReturnsTrue()
         {
-            Assert.True(NtsCoordinateSystem.WGS84.IsEquivalentTo(NtsCoordinateSystem.ByWKT(Wgs84Wkt)));
+            Assert.True(NtsCoordinateSystem.ByWgs84().IsEquivalentTo(NtsCoordinateSystem.ByWKT(Wgs84Wkt)));
         }
 
         #endregion

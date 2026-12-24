@@ -41,7 +41,10 @@ namespace DynamoNTS.Data
         /// <param name="type">Attribute column data type.</param>
         /// <param name="length">Maximum string length (default: 50, max: 254).</param>
         /// <returns name="field">The configured NtsField instance.</returns>
-        public static NtsField ByNameAndType(string name, NtsFieldType type, int length = 50)
+        public static NtsField ByNameAndType(
+            string name,
+            NtsFieldType type,
+            [DefaultArgument("50")] int length = 50)
         {
             if (string.IsNullOrWhiteSpace(name))
                 throw new ArgumentException("Field name cannot be null or empty.", nameof(name));

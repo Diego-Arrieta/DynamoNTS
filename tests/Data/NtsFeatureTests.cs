@@ -26,20 +26,20 @@ namespace DynamoNTS.Tests.Data
         public void Create_NullGeometry_ThrowsArgumentNullException()
         {
             Assert.Throws<ArgumentNullException>(
-                () => NtsFeature.Create(null!, SchemaWith("Name")));
+                () => NtsFeature.ByGeometryAndSchema(null!, SchemaWith("Name")));
         }
 
         [Fact]
         public void Create_NullSchema_ThrowsArgumentNullException()
         {
             Assert.Throws<ArgumentNullException>(
-                () => NtsFeature.Create(TestGeometries.Point(0, 0), null!));
+                () => NtsFeature.ByGeometryAndSchema(TestGeometries.Point(0, 0), null!));
         }
 
         [Fact]
         public void Create_FromSchema_StartsWithAllNullValues()
         {
-            var feature = NtsFeature.Create(TestGeometries.Point(0, 0), SchemaWith("Name", "N"));
+            var feature = NtsFeature.ByGeometryAndSchema(TestGeometries.Point(0, 0), SchemaWith("Name", "N"));
 
             Assert.Equal(2, feature.Record.Count);
             Assert.All(feature.Record.Values, v => Assert.Null(v));
@@ -123,7 +123,7 @@ namespace DynamoNTS.Tests.Data
         [Fact]
         public void Schema_MatchesRecordSchema()
         {
-            var feature = NtsFeature.Create(TestGeometries.Point(0, 0), SchemaWith("Name"));
+            var feature = NtsFeature.ByGeometryAndSchema(TestGeometries.Point(0, 0), SchemaWith("Name"));
 
             Assert.Same(feature.Record.Schema, feature.Schema);
         }

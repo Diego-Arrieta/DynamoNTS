@@ -39,6 +39,12 @@ namespace DynamoNTS.Data
 
         #region Create Nodes
 
+        /// <summary>
+        /// Creates a schema from a list of field definitions.
+        /// Null entries are skipped; duplicate field names (case-insensitive) are rejected.
+        /// </summary>
+        /// <param name="fields">The field definitions of the schema.</param>
+        /// <returns name="schema">The constructed NtsSchema, empty when no valid field is provided.</returns>
         public static NtsSchema ByFields(IList<NtsField> fields)
         {
             if (fields == null || fields.Count == 0)
@@ -60,6 +66,10 @@ namespace DynamoNTS.Data
             return new NtsSchema(distinctFields);
         }
 
+        /// <summary>
+        /// Creates an empty schema with no fields.
+        /// </summary>
+        /// <returns name="schema">The empty NtsSchema.</returns>
         public static NtsSchema Empty()
         {
             return new NtsSchema(Enumerable.Empty<NtsField>());
@@ -69,6 +79,11 @@ namespace DynamoNTS.Data
 
         #region Action Nodes
 
+        /// <summary>
+        /// Creates a new schema with the given field appended. The source schema is not modified.
+        /// </summary>
+        /// <param name="field">The field to append.</param>
+        /// <returns name="schema">A new NtsSchema including the appended field.</returns>
         public NtsSchema AddField(NtsField field)
         {
             if (field == null) throw new ArgumentNullException(nameof(field));
@@ -80,6 +95,12 @@ namespace DynamoNTS.Data
             return new NtsSchema(updatedList);
         }
 
+        /// <summary>
+        /// Creates a new schema without the given field. The source schema is not modified.
+        /// Unknown field names leave the schema unchanged.
+        /// </summary>
+        /// <param name="fieldName">Name of the field to remove.</param>
+        /// <returns name="schema">A new NtsSchema without the removed field.</returns>
         public NtsSchema RemoveField(string fieldName)
         {
             if (string.IsNullOrWhiteSpace(fieldName))
@@ -96,6 +117,11 @@ namespace DynamoNTS.Data
 
         #region Query Nodes
 
+        /// <summary>
+        /// Gets the field definition with the given name (case-insensitive).
+        /// </summary>
+        /// <param name="fieldName">Name of the field to look up.</param>
+        /// <returns name="field">The NtsField, or null if the schema has no field with that name.</returns>
         public NtsField? FieldByName(string fieldName)
         {
             if (string.IsNullOrWhiteSpace(fieldName)) return null;

@@ -1,9 +1,10 @@
-﻿using Autodesk.DesignScript.Runtime;
+using Autodesk.DesignScript.Runtime;
 using DynamoNTS.Data;
 using DynamoNTS.Geometry;
 using DynamoNTS.Projections;
 using NetTopologySuite.Features;
 using NetTopologySuite.IO;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -23,42 +24,70 @@ namespace DynamoNTS.IO
 
         /// <summary>
         /// Reads a GeoJSON file or JSON string containing a FeatureCollection and builds an NtsLayer.
-        /// Parses embedded CRS definitions if present, infers schema across all features, and reprojects if crsOverride is provided.
+        /// Parses embedded CRS definitions if present, infers schema across all features, and reprojects if a target CRS is provided.
         /// </summary>
-        /// <param name="filePathOrJson">Path to the .geojson file or direct JSON string.</param>
-        /// <param name="crsOverride">Optional target Coordinate Reference System to reproject the layer into.</param>
+        /// <param name="path">Path to the .geojson file or direct JSON string.</param>
+        /// <param name="assumeCrs">Optional CRS assigned only when the GeoJSON has no recognized embedded CRS.</param>
+        /// <param name="targetCrs">Optional target Coordinate Reference System to reproject the layer into.</param>
         /// <returns name="layer">The reconstructed NtsLayer.</returns>
-        public static NtsLayer ReadLayer(
-            string filePathOrJson,
-            [DefaultArgument("null")] NtsCoordinateSystem? crsOverride = null)
+        /// <returns name="report">Dictionary with featureCount, skippedCount, crsSource, fieldMap, warnings, and info.</returns>
+        [MultiReturn("layer", "report")]
+        public static Dictionary<string, object> Read(
+            string path,
+            [DefaultArgument("null")] NtsCoordinateSystem? assumeCrs = null,
+            [DefaultArgument("null")] NtsCoordinateSystem? targetCrs = null)
         {
-            if (string.IsNullOrWhiteSpace(filePathOrJson))
-                throw new ArgumentException("Input path or GeoJSON text cannot be null or empty.", nameof(filePathOrJson));
+            if (string.IsNullOrWhiteSpace(path))
+                throw new ArgumentException("Input path or GeoJSON text cannot be null or empty.", nameof(path));
 
-            string jsonContent = File.Exists(filePathOrJson)
-                ? File.ReadAllText(filePathOrJson)
-                : filePathOrJson;
+            var warnings = new List<string>();
+            var info = new List<string>();
+            var fieldMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
-            var reader = new GeoJsonReader();
-            var featureCollection = reader.Read<FeatureCollection>(jsonContent);
+            bool isFile = File.Exists(path);
+            string jsonContent = isFile ? File.ReadAllText(path) : path;
+
+            var featureCollection = ParseGeoJson<FeatureCollection>(jsonContent);
 
             if (featureCollection == null || featureCollection.Count == 0)
                 throw new InvalidOperationException("No features could be parsed from the provided GeoJSON.");
 
-            var embeddedCrs = ExtractEmbeddedCrs(jsonContent);
-            var sourceCrs = embeddedCrs ?? NtsCoordinateSystem.WGS84;
-            string crsSource = embeddedCrs != null ? "embedded" : "none";
+            var embeddedCrs = ExtractEmbeddedCrs(jsonContent, warnings);
+            NtsCoordinateSystem sourceCrs;
+            string crsSource;
+
+            if (embeddedCrs != null)
+            {
+                sourceCrs = embeddedCrs;
+                crsSource = "embedded";
+                if (assumeCrs != null)
+                {
+                    info.Add("[GeoJSON.Read] Embedded CRS found; assumeCrs was ignored.");
+                }
+            }
+            else if (assumeCrs != null)
+            {
+                sourceCrs = assumeCrs;
+                crsSource = "assumed";
+                info.Add($"[GeoJSON.Read] No embedded CRS found; assigned assumeCrs '{assumeCrs.Name}'.");
+            }
+            else
+            {
+                sourceCrs = NtsCoordinateSystem.ByWgs84();
+                crsSource = "none";
+            }
 
             var features = new List<NtsFeature>();
             var fieldNames = new List<string>();
             var seenNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            int skippedCount = 0;
 
             foreach (var f in featureCollection)
             {
-                if (f.Geometry == null || f.Geometry.IsEmpty) continue;
+                if (f.Geometry == null || f.Geometry.IsEmpty) { skippedCount++; continue; }
 
                 var wrappedGeom = NtsGeometry.WrapGeometry(f.Geometry);
-                if (wrappedGeom == null) continue;
+                if (wrappedGeom == null) { skippedCount++; continue; }
 
                 var table = new AttributesTable();
                 if (f.Attributes != null)
@@ -80,6 +109,13 @@ namespace DynamoNTS.IO
                 features.Add(new NtsFeature(concreteFeature, wrappedGeom, attrs));
             }
 
+            if (skippedCount > 0)
+            {
+                IoReportHelper.RecordWarning(
+                    warnings,
+                    $"[DynamoNTS] {skippedCount} of {featureCollection.Count} GeoJSON feature(s) had null or empty geometry and were skipped.");
+            }
+
             if (features.Count == 0)
                 throw new InvalidOperationException("No valid geometries could be parsed from the GeoJSON features.");
 
@@ -94,28 +130,29 @@ namespace DynamoNTS.IO
                 ? NtsSchema.ByFields(inferredFields)
                 : NtsSchema.Empty();
 
-            string layerName = File.Exists(filePathOrJson)
-                ? Path.GetFileNameWithoutExtension(filePathOrJson)
+            string layerName = isFile
+                ? Path.GetFileNameWithoutExtension(path)
                 : "GeoJsonLayer";
 
             var nativeLayer = NtsLayer.ByFeatures(features, layerName, sourceCrs, schema);
             nativeLayer.CrsSource = crsSource;
 
-            if (crsOverride != null)
+            if (targetCrs != null)
             {
-                if (!sourceCrs.IsEquivalentTo(crsOverride))
+                if (!sourceCrs.IsEquivalentTo(targetCrs))
                 {
-                    var reprojected = nativeLayer.Reproject(crsOverride);
-                    reprojected.CrsSource = "override";
-                    return reprojected;
+                    var reprojected = nativeLayer.Reproject(targetCrs);
+                    reprojected.CrsSource = "reprojected";
+                    info.Add($"[GeoJSON.Read] Reprojected layer '{layerName}' to '{targetCrs.Name}'.");
+                    return IoReportHelper.BuildReadResult(reprojected, skippedCount, fieldMap, warnings, info);
                 }
 
-                var overridden = nativeLayer.SetCoordinateSystem(crsOverride);
+                var overridden = nativeLayer.WithCoordinateSystem(targetCrs);
                 overridden.CrsSource = "override";
-                return overridden;
+                return IoReportHelper.BuildReadResult(overridden, skippedCount, fieldMap, warnings, info);
             }
 
-            return nativeLayer;
+            return IoReportHelper.BuildReadResult(nativeLayer, skippedCount, fieldMap, warnings, info);
         }
 
         /// <summary>
@@ -124,13 +161,21 @@ namespace DynamoNTS.IO
         /// Automatically reprojects geometries to WGS84 (EPSG:4326) if the layer uses a different CRS.
         /// </summary>
         /// <param name="layer">The NtsLayer to export.</param>
-        /// <param name="filePath">Target destination path (.geojson).</param>
-        /// <returns name="success">True if export succeeded.</returns>
-        public static bool WriteLayer(NtsLayer layer, string filePath)
+        /// <param name="path">Target destination path (.geojson).</param>
+        /// <param name="overwrite">If false and destination file exists, throws an exception. Defaults to false.</param>
+        /// <returns name="success">True if export succeeded (failures throw).</returns>
+        /// <returns name="files">List of files created on disk.</returns>
+        /// <returns name="fieldMap">Empty map (GeoJSON preserves full field names).</returns>
+        /// <returns name="warnings">List of warnings raised during export.</returns>
+        [MultiReturn("success", "files", "fieldMap", "warnings")]
+        public static Dictionary<string, object> Write(
+            NtsLayer layer,
+            string path,
+            [DefaultArgument("false")] bool overwrite = false)
         {
             if (layer == null) throw new ArgumentNullException(nameof(layer));
-            if (string.IsNullOrWhiteSpace(filePath))
-                throw new ArgumentException("File path cannot be null or empty.", nameof(filePath));
+            if (string.IsNullOrWhiteSpace(path))
+                throw new ArgumentException("File path cannot be null or empty.", nameof(path));
 
             if (layer.Count == 0)
                 throw new InvalidOperationException("Cannot write an empty layer to GeoJSON.");
@@ -142,24 +187,28 @@ namespace DynamoNTS.IO
                     "RFC 7946 requires WGS84 (EPSG:4326). Assign a CRS to the layer before exporting.");
             }
 
-            string? dir = Path.GetDirectoryName(filePath);
+            IoReportHelper.EnsureCanOverwrite(new[] { path }, overwrite);
+
+            string? dir = Path.GetDirectoryName(path);
             if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
             {
                 Directory.CreateDirectory(dir);
             }
 
+            var warnings = new List<string>();
             NtsLayer exportLayer = layer;
-            if (!layer.CoordinateSystem.IsEquivalentTo(NtsCoordinateSystem.WGS84))
+            if (!layer.CoordinateSystem.IsEquivalentTo(NtsCoordinateSystem.ByWgs84()))
             {
-                exportLayer = layer.Reproject(NtsCoordinateSystem.WGS84);
+                exportLayer = layer.Reproject(NtsCoordinateSystem.ByWgs84());
             }
 
             var cleanCollection = new FeatureCollection();
             var schemaFields = exportLayer.Schema.Fields;
+            int skippedFeatures = 0;
 
             foreach (var feature in exportLayer.Features)
             {
-                if (feature?.Geometry == null) continue;
+                if (feature?.Geometry == null) { skippedFeatures++; continue; }
 
                 var table = new AttributesTable();
                 foreach (var field in schemaFields)
@@ -172,11 +221,19 @@ namespace DynamoNTS.IO
                 cleanCollection.Add(new Feature(feature.Geometry.InternalGeometry, table));
             }
 
+            if (skippedFeatures > 0)
+            {
+                IoReportHelper.RecordWarning(
+                    warnings,
+                    $"[DynamoNTS] {skippedFeatures} feature(s) of layer '{layer.Name}' had no geometry and were not written.");
+            }
+
             var writer = new GeoJsonWriter();
+            if (exportLayer.Is3D) writer.Dimension = 3;
             string json = writer.Write(cleanCollection);
 
-            File.WriteAllText(filePath, json);
-            return true;
+            File.WriteAllText(path, json);
+            return IoReportHelper.BuildWriteResult(new List<string> { path }, new Dictionary<string, string>(), warnings);
         }
 
         #endregion
@@ -187,14 +244,13 @@ namespace DynamoNTS.IO
         /// Creates an NtsGeometry directly from an isolated GeoJSON geometry text fragment.
         /// </summary>
         /// <param name="jsonText">GeoJSON geometry text (e.g., {"type":"Point","coordinates":[0,0]}).</param>
-        /// <returns name="geometry">The imported NtsGeometry.</returns>
+        /// <returns name="geometry">The imported NtsGeometry, or null if the parsed geometry is empty.</returns>
         public static NtsGeometry? FromGeometry(string jsonText)
         {
             if (string.IsNullOrWhiteSpace(jsonText))
                 throw new ArgumentException("GeoJSON string cannot be null or empty.", nameof(jsonText));
 
-            var reader = new GeoJsonReader();
-            var ntsGeom = reader.Read<NtsGeom>(jsonText);
+            var ntsGeom = ParseGeoJson<NtsGeom>(jsonText);
 
             return NtsGeometry.WrapGeometry(ntsGeom);
         }
@@ -209,6 +265,7 @@ namespace DynamoNTS.IO
             if (geometry == null) throw new ArgumentNullException(nameof(geometry));
 
             var writer = new GeoJsonWriter();
+            if (geometry.HasZ) writer.Dimension = 3;
             return writer.Write(geometry.InternalGeometry);
         }
 
@@ -216,7 +273,28 @@ namespace DynamoNTS.IO
 
         #region Internal Helpers
 
-        private static NtsCoordinateSystem? ExtractEmbeddedCrs(string json)
+        /// <summary>
+        /// Parses GeoJSON with elevation enabled. The NTS reader drops Z unless the serializer dimension is 3,
+        /// and the static setting is restored afterwards so other GeoJSON consumers are not affected.
+        /// </summary>
+        private static T ParseGeoJson<T>(string json) where T : class
+        {
+            int previous = GeoJsonSerializer.Dimension;
+            GeoJsonSerializer.Dimension = 3;
+            try
+            {
+                var serializer = GeoJsonSerializer.Create();
+                using var jsonReader = new JsonTextReader(new StringReader(json));
+                return serializer.Deserialize<T>(jsonReader)
+                    ?? throw new InvalidOperationException("The GeoJSON text did not contain a geometry or FeatureCollection.");
+            }
+            finally
+            {
+                GeoJsonSerializer.Dimension = previous;
+            }
+        }
+
+        private static NtsCoordinateSystem? ExtractEmbeddedCrs(string json, List<string> warnings)
         {
             if (string.IsNullOrWhiteSpace(json)) return null;
 
@@ -228,7 +306,7 @@ namespace DynamoNTS.IO
 
             if (crsSnippet.IndexOf("CRS84", StringComparison.OrdinalIgnoreCase) >= 0)
             {
-                return NtsCoordinateSystem.WGS84;
+                return NtsCoordinateSystem.ByWgs84();
             }
 
             var match = Regex.Match(
@@ -244,6 +322,10 @@ namespace DynamoNTS.IO
                 }
                 catch
                 {
+                    IoReportHelper.RecordWarning(
+                        warnings,
+                        $"[DynamoNTS] The embedded CRS (EPSG:{epsg}) is not in the built-in catalog and was ignored. " +
+                        "The layer was read as WGS84 (EPSG:4326).");
                     return null;
                 }
             }

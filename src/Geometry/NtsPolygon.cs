@@ -1,4 +1,5 @@
 ﻿using Autodesk.DesignScript.Runtime;
+using DynamoServices;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -94,18 +95,20 @@ namespace DynamoNTS.Geometry
         /// <param name="exteriorCurve">The closed outer boundary PolyCurve.</param>
         /// <param name="interiorCurves">Optional list of closed PolyCurves representing holes.</param>
         /// <param name="keepZ">If true, preserves elevation (Z) from curves. Defaults to false (2D).</param>
+        /// <param name="curveTolerance">Maximum allowable sagitta (chord height) when tessellating curves. Defaults to 0.01.</param>
         /// <returns name="polygon">The topological polygon with holes.</returns>
         public static NtsPolygon ByPolyCurves(
             DynGeometry.PolyCurve exteriorCurve,
             [DefaultArgument("null")] IList<DynGeometry.PolyCurve>? interiorCurves = null,
-            [DefaultArgument("false")] bool keepZ = false)
+            [DefaultArgument("false")] bool keepZ = false,
+            [DefaultArgument("0.01")] double curveTolerance = 0.01)
         {
             if (exteriorCurve == null) throw new ArgumentNullException(nameof(exteriorCurve));
 
-            var extLine = NtsLineString.ByPolyCurve(exteriorCurve, keepZ);
+            var extLine = NtsLineString.ByPolyCurve(exteriorCurve, keepZ, curveTolerance);
             var holeLines = interiorCurves?
                 .Where(c => c != null)
-                .Select(c => NtsLineString.ByPolyCurve(c, keepZ))
+                .Select(c => NtsLineString.ByPolyCurve(c, keepZ, curveTolerance))
                 .ToList();
 
             return ByRings(extLine, holeLines);
@@ -117,10 +120,18 @@ namespace DynamoNTS.Geometry
 
         /// <summary>
         /// Converts the exterior boundary into a native Dynamo Polygon (holes are not represented).
+        /// A warning is raised when interior rings are omitted.
         /// </summary>
         /// <returns name="polygon">The outer boundary as a Dynamo Polygon.</returns>
         public DynGeometry.Polygon ToPolygon()
         {
+            if (HasHoles)
+            {
+                LogWarningMessageEvents.OnLogWarningMessage(
+                    $"[DynamoNTS] Polygon has {HoleCount} interior ring(s) (holes) that Dynamo geometry cannot represent. " +
+                    "Only the outer boundary was converted. Use 'ToPolyCurves' to access every ring.");
+            }
+
             var coords = InternalPolygon.ExteriorRing.Coordinates;
             var dynamoPoints = new List<DynGeometry.Point>();
 

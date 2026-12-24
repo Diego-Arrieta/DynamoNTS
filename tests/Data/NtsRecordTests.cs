@@ -74,25 +74,25 @@ namespace DynamoNTS.Tests.Data
 
         #endregion
 
-        #region FromDictionary / FromSchema / Empty
+        #region ByDictionary / FromSchema / Empty
 
         [Fact]
-        public void FromDictionary_NullDictionary_ThrowsArgumentNullException()
+        public void ByDictionary_NullDictionary_ThrowsArgumentNullException()
         {
-            Assert.Throws<ArgumentNullException>(() => NtsRecord.FromDictionary(null!));
+            Assert.Throws<ArgumentNullException>(() => NtsRecord.ByDictionary(null!));
         }
 
         [Fact]
-        public void FromDictionary_EmptyDictionary_ReturnsEmptyRecord()
+        public void ByDictionary_EmptyDictionary_ReturnsEmptyRecord()
         {
-            var record = NtsRecord.FromDictionary(new Dictionary<string, object?>());
+            var record = NtsRecord.ByDictionary(new Dictionary<string, object?>());
 
             Assert.Equal(0, record.Count);
             Assert.Empty(record.Keys);
         }
 
         [Fact]
-        public void FromDictionary_InfersFieldTypesAndCoercesValues()
+        public void ByDictionary_InfersFieldTypesAndCoercesValues()
         {
             var dictionary = new Dictionary<string, object?>
             {
@@ -102,7 +102,7 @@ namespace DynamoNTS.Tests.Data
                 ["Flag"] = true
             };
 
-            var record = NtsRecord.FromDictionary(dictionary);
+            var record = NtsRecord.ByDictionary(dictionary);
 
             Assert.Equal(4, record.Count);
             Assert.Equal(NtsFieldType.String, record.Schema.FieldByName("Name")!.Type);
@@ -202,7 +202,7 @@ namespace DynamoNTS.Tests.Data
         [Fact]
         public void GetAttribute_ResolvesTypedField()
         {
-            var record = NtsRecord.FromDictionary(new Dictionary<string, object?>
+            var record = NtsRecord.ByDictionary(new Dictionary<string, object?>
             {
                 ["N"] = 10
             });
@@ -308,7 +308,7 @@ namespace DynamoNTS.Tests.Data
         public void ToDictionary_ReturnsCaseInsensitiveCopy()
         {
             var dictionary = new Dictionary<string, object?> { ["Name"] = "A", ["N"] = 10 };
-            var record = NtsRecord.FromDictionary(dictionary);
+            var record = NtsRecord.ByDictionary(dictionary);
 
             var result = record.ToDictionary();
 

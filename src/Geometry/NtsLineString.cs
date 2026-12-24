@@ -67,18 +67,18 @@ namespace DynamoNTS.Geometry
         /// </summary>
         /// <param name="polyCurve">The base Dynamo PolyCurve.</param>
         /// <param name="keepZ">If true, preserves elevation (Z) from curves. Defaults to false (2D).</param>
-        /// <param name="tolerance">Maximum allowable sagitta (chord height) when tessellating curves. Defaults to 0.01.</param>
+        /// <param name="curveTolerance">Maximum allowable sagitta (chord height) when tessellating curves. Defaults to 0.01.</param>
         /// <returns name="lineString">The topological line string in NTS.</returns>
         public static NtsLineString ByPolyCurve(
             DynGeometry.PolyCurve polyCurve,
             [DefaultArgument("false")] bool keepZ = false,
-            [DefaultArgument("0.01")] double tolerance = 0.01)
+            [DefaultArgument("0.01")] double curveTolerance = 0.01)
         {
             if (polyCurve == null) throw new ArgumentNullException(nameof(polyCurve));
 
-            if (double.IsNaN(tolerance) || tolerance <= 0)
+            if (double.IsNaN(curveTolerance) || curveTolerance <= 0)
             {
-                tolerance = 0.01;
+                curveTolerance = 0.01;
             }
 
             var coordinates = new List<NtsGeometries.Coordinate>();
@@ -86,43 +86,7 @@ namespace DynamoNTS.Geometry
 
             foreach (var curve in curves)
             {
-                if (curve is DynGeometry.Line)
-                {
-                    var start = curve.StartPoint;
-                    AddCoordinate(coordinates, start, keepZ);
-                    start.Dispose();
-                }
-                else if (curve is DynGeometry.Arc arc)
-                {
-                    int segments = CalculateArcSegments(arc.Radius, arc.SweepAngle, tolerance);
-                    for (int i = 0; i < segments; i++)
-                    {
-                        double t = (double)i / segments;
-                        var pt = arc.PointAtParameter(t);
-                        AddCoordinate(coordinates, pt, keepZ);
-                        pt.Dispose();
-                    }
-                }
-                else if (curve is DynGeometry.Circle circle)
-                {
-                    int segments = Math.Max(8, CalculateArcSegments(circle.Radius, 360.0, tolerance));
-                    for (int i = 0; i < segments; i++)
-                    {
-                        double t = (double)i / segments;
-                        var pt = circle.PointAtParameter(t);
-                        AddCoordinate(coordinates, pt, keepZ);
-                        pt.Dispose();
-                    }
-                }
-                else
-                {
-                    var p0 = curve.StartPoint;
-                    var p1 = curve.EndPoint;
-                    SampleCurveAdaptive(curve, 0.0, 1.0, p0, p1, tolerance, keepZ, coordinates, 0);
-                    p0.Dispose();
-                    p1.Dispose();
-                }
-
+                AppendCurveCoordinates(curve, curveTolerance, keepZ, coordinates);
                 curve.Dispose();
             }
 
@@ -135,6 +99,40 @@ namespace DynamoNTS.Geometry
             var cleanCoords = coordList.ToCoordinateArray();
 
             if (cleanCoords.Length < 2) throw new ArgumentException("PolyCurve must have at least 2 distinct vertices.");
+
+            var lineString = NtsGeometries.GeometryFactory.Default.CreateLineString(cleanCoords);
+            return new NtsLineString(lineString);
+        }
+
+        /// <summary>
+        /// Creates an NtsLineString from a single Dynamo curve (line, arc, circle or NURBS),
+        /// discretizing curved segments according to a sagitta (chord height) tolerance.
+        /// </summary>
+        [IsVisibleInDynamoLibrary(false)]
+        internal static NtsLineString ByCurve(
+            DynGeometry.Curve curve,
+            bool keepZ,
+            double curveTolerance)
+        {
+            if (curve == null) throw new ArgumentNullException(nameof(curve));
+
+            if (double.IsNaN(curveTolerance) || curveTolerance <= 0)
+            {
+                curveTolerance = 0.01;
+            }
+
+            var coordinates = new List<NtsGeometries.Coordinate>();
+            AppendCurveCoordinates(curve, curveTolerance, keepZ, coordinates);
+
+            var endPoint = curve.EndPoint;
+            AddCoordinate(coordinates, endPoint, keepZ);
+            endPoint.Dispose();
+
+            var coordList = new NtsGeometries.CoordinateList();
+            coordList.Add(coordinates.ToArray(), false);
+            var cleanCoords = coordList.ToCoordinateArray();
+
+            if (cleanCoords.Length < 2) throw new ArgumentException("The curve does not yield at least 2 distinct vertices.");
 
             var lineString = NtsGeometries.GeometryFactory.Default.CreateLineString(cleanCoords);
             return new NtsLineString(lineString);
@@ -195,6 +193,50 @@ namespace DynamoNTS.Geometry
         #endregion
 
         #region Internal Discretization Helpers
+
+        private static void AppendCurveCoordinates(
+            DynGeometry.Curve curve,
+            double tolerance,
+            bool keepZ,
+            List<NtsGeometries.Coordinate> coordinates)
+        {
+            if (curve is DynGeometry.Line)
+            {
+                var start = curve.StartPoint;
+                AddCoordinate(coordinates, start, keepZ);
+                start.Dispose();
+            }
+            else if (curve is DynGeometry.Arc arc)
+            {
+                int segments = CalculateArcSegments(arc.Radius, arc.SweepAngle, tolerance);
+                for (int i = 0; i < segments; i++)
+                {
+                    double t = (double)i / segments;
+                    var pt = arc.PointAtParameter(t);
+                    AddCoordinate(coordinates, pt, keepZ);
+                    pt.Dispose();
+                }
+            }
+            else if (curve is DynGeometry.Circle circle)
+            {
+                int segments = Math.Max(8, CalculateArcSegments(circle.Radius, 360.0, tolerance));
+                for (int i = 0; i < segments; i++)
+                {
+                    double t = (double)i / segments;
+                    var pt = circle.PointAtParameter(t);
+                    AddCoordinate(coordinates, pt, keepZ);
+                    pt.Dispose();
+                }
+            }
+            else
+            {
+                var p0 = curve.StartPoint;
+                var p1 = curve.EndPoint;
+                SampleCurveAdaptive(curve, 0.0, 1.0, p0, p1, tolerance, keepZ, coordinates, 0);
+                p0.Dispose();
+                p1.Dispose();
+            }
+        }
 
         private static int CalculateArcSegments(double radius, double sweepAngleDegrees, double tolerance)
         {

@@ -160,7 +160,7 @@ namespace DynamoNTS.Projections
         /// <param name="zone">UTM zone number (1 to 60).</param>
         /// <param name="isNorth">True for Northern hemisphere (N), false for Southern hemisphere (S).</param>
         /// <returns name="coordinateSystem">The resulting UTM projected Coordinate Reference System.</returns>
-        public static NtsCoordinateSystem WGS84_UTM(int zone, bool isNorth)
+        public static NtsCoordinateSystem ByWgs84Utm(int zone, bool isNorth)
         {
             if (zone < 1 || zone > 60)
                 throw new ArgumentOutOfRangeException(nameof(zone), "UTM zone must be between 1 and 60.");
@@ -170,14 +170,16 @@ namespace DynamoNTS.Projections
         }
 
         /// <summary>
-        /// Gets the standard WGS 84 Geographic Coordinate System (EPSG:4326).
+        /// Creates the standard WGS 84 Geographic Coordinate System (EPSG:4326).
         /// </summary>
-        public static NtsCoordinateSystem WGS84 { get; } = ByEPSG(4326);
+        /// <returns name="coordinateSystem">The WGS 84 Coordinate Reference System.</returns>
+        public static NtsCoordinateSystem ByWgs84() => ByEPSG(4326);
 
         /// <summary>
-        /// Gets the standard WGS 84 / Pseudo-Mercator projection (EPSG:3857).
+        /// Creates the standard WGS 84 / Pseudo-Mercator projection (EPSG:3857).
         /// </summary>
-        public static NtsCoordinateSystem WebMercator { get; } = ByEPSG(3857);
+        /// <returns name="coordinateSystem">The Web Mercator Coordinate Reference System.</returns>
+        public static NtsCoordinateSystem ByWebMercator() => ByEPSG(3857);
 
         #endregion
 

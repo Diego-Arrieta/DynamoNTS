@@ -1,4 +1,5 @@
 ﻿using Autodesk.DesignScript.Runtime;
+using DynamoServices;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -35,10 +36,18 @@ namespace DynamoNTS.Geometry
         {
             if (lineStrings == null) throw new ArgumentNullException(nameof(lineStrings));
 
-            var ntsLines = lineStrings
+            var allLines = lineStrings.ToList();
+            var ntsLines = allLines
                 .Where(l => l != null && !l.InternalGeometry.IsEmpty)
                 .Select(l => l.InternalLineString)
                 .ToArray();
+
+            int skipped = allLines.Count - ntsLines.Length;
+            if (skipped > 0)
+            {
+                LogWarningMessageEvents.OnLogWarningMessage(
+                    $"[DynamoNTS] {skipped} of {allLines.Count} line string(s) were null or empty and were skipped.");
+            }
 
             if (ntsLines.Length == 0)
                 throw new ArgumentException("At least one valid LineString is required.");

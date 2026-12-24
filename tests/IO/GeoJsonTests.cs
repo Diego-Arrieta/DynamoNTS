@@ -1,6 +1,10 @@
+using DynamoNTS.Data;
 using DynamoNTS.Geometry;
+using DynamoNTS.Projections;
 using DynamoNTS.IO;
 using System;
+using System.Collections.Generic;
+using System.IO;
 using Xunit;
 
 namespace DynamoNTS.Tests.IO
@@ -55,11 +59,11 @@ namespace DynamoNTS.Tests.IO
         }
 
         [Fact]
-        public void ToGeometry_Point3D_WritesPlanarCoordinates()
+        public void ToGeometry_Point3D_WritesElevation()
         {
             var json = GeoJSON.ToGeometry(NtsPoint.ByCoordinatesXYZ(1, 2, 3));
 
-            Assert.Equal("{\"type\":\"Point\",\"coordinates\":[1.0,2.0]}", json);
+            Assert.Equal("{\"type\":\"Point\",\"coordinates\":[1.0,2.0,3.0]}", json);
         }
 
         #endregion
@@ -78,14 +82,53 @@ namespace DynamoNTS.Tests.IO
         }
 
         [Fact]
-        public void FromGeometry_CoordinatesWithZ_ProducesPlanarPoint()
+        public void FromGeometry_CoordinatesWithZ_PreservesElevation()
         {
             var geometry = GeoJSON.FromGeometry("{\"type\":\"Point\",\"coordinates\":[1,2,3]}");
 
             var point = Assert.IsType<NtsPoint>(geometry);
-            Assert.Equal(1, point.X);
-            Assert.Equal(2, point.Y);
-            Assert.Equal(0, point.Z);
+            Assert.True(point.HasZ);
+            Assert.Equal(3, point.Z);
+        }
+
+        [Fact]
+        public void GeoJson_RoundTrip_PreservesElevation()
+        {
+            var geometry = GeoJSON.FromGeometry(GeoJSON.ToGeometry(NtsPoint.ByCoordinatesXYZ(1, 2, 3)));
+
+            var point = Assert.IsType<NtsPoint>(geometry);
+            Assert.True(point.HasZ);
+            Assert.Equal(3, point.Z);
+        }
+
+        [Fact]
+        public void Layer_RoundTrip_PreservesElevation()
+        {
+            var layer = NtsLayer.ByGeometries(new List<NtsGeometry> { NtsPoint.ByCoordinatesXYZ(1, 2, 3) }, "Test", NtsCoordinateSystem.ByWgs84());
+            string path = Path.Combine(Path.GetTempPath(), $"dynamont_z_{Guid.NewGuid():N}.geojson");
+
+            try
+            {
+                var writeResult = GeoJSON.Write(layer, path);
+                Assert.True((bool)writeResult["success"]);
+                var readResult = GeoJSON.Read(path);
+                var reread = Assert.IsType<NtsLayer>(readResult["layer"]);
+
+                Assert.True(reread.Is3D);
+                Assert.Equal(3, Assert.IsType<NtsPoint>(reread.Geometries[0]).Z);
+            }
+            finally
+            {
+                File.Delete(path);
+            }
+        }
+
+        [Fact]
+        public void FromGeometry_CoordinatesWithoutZ_RemainsPlanar()
+        {
+            var geometry = GeoJSON.FromGeometry(PointJson);
+
+            Assert.False(geometry!.HasZ);
         }
 
         #endregion

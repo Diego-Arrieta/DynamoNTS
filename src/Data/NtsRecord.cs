@@ -1,4 +1,5 @@
 ﻿using Autodesk.DesignScript.Runtime;
+using DynamoServices;
 using NetTopologySuite.Features;
 using System;
 using System.Collections.Generic;
@@ -70,13 +71,20 @@ namespace DynamoNTS.Data
 
             var table = new AttributesTable();
             var detectedFields = new List<NtsField>();
+            int skipped = 0;
 
             foreach (var attr in attributes)
             {
-                if (attr == null) continue;
+                if (attr == null) { skipped++; continue; }
                 string canonicalName = schema?.FieldByName(attr.Name)?.Name ?? attr.Name;
                 table.Add(canonicalName, attr.Value);
                 detectedFields.Add(attr.Field);
+            }
+
+            if (skipped > 0)
+            {
+                LogWarningMessageEvents.OnLogWarningMessage(
+                    $"[DynamoNTS] {skipped} of {attributes.Count} attribute(s) were null and were skipped.");
             }
 
             var finalSchema = schema ?? NtsSchema.ByFields(detectedFields);
@@ -97,7 +105,7 @@ namespace DynamoNTS.Data
         /// </summary>
         /// <param name="dictionary">Dictionary containing attribute key-value pairs.</param>
         /// <returns name="record">The constructed NtsRecord.</returns>
-        public static NtsRecord FromDictionary(IDictionary<string, object?> dictionary)
+        public static NtsRecord ByDictionary(IDictionary<string, object?> dictionary)
         {
             if (dictionary == null) throw new ArgumentNullException(nameof(dictionary));
             if (dictionary.Count == 0) return NtsRecord.Empty();

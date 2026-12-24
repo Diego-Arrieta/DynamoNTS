@@ -1,7 +1,5 @@
 ﻿using Autodesk.DesignScript.Runtime;
 using DynamoNTS.Geometry;
-using NetTopologySuite.Geometries;
-using NetTopologySuite.Geometries.Utilities;
 using System;
 
 namespace DynamoNTS.Analysis
@@ -169,6 +167,93 @@ namespace DynamoNTS.Analysis
             return SafePredicate(a.InternalGeometry, b.InternalGeometry, (g1, g2) => g1.Disjoint(g2));
         }
 
+        /// <summary>
+        /// Determines whether two geometries are topologically equal (occupy the exact same point set).
+        /// </summary>
+        /// <param name="a">The first NTS geometry.</param>
+        /// <param name="b">The second NTS geometry.</param>
+        /// <returns>True if topologically equal; otherwise, false.</returns>
+        public static bool Equals(NtsGeometry a, NtsGeometry b)
+        {
+            if (a == null) throw new ArgumentNullException(nameof(a));
+            if (b == null) throw new ArgumentNullException(nameof(b));
+
+            if (a.InternalGeometry.IsEmpty || b.InternalGeometry.IsEmpty)
+                return false;
+
+            return SafePredicate(a.InternalGeometry, b.InternalGeometry, (g1, g2) => g1.EqualsTopologically(g2));
+        }
+
+        /// <summary>
+        /// Determines whether two geometries have identical structure and coordinates within the given tolerance.
+        /// </summary>
+        /// <param name="a">The first NTS geometry.</param>
+        /// <param name="b">The second NTS geometry.</param>
+        /// <param name="tolerance">Non-negative coordinate comparison tolerance (defaults to 0.0).</param>
+        /// <returns>True if structurally equal within tolerance; otherwise, false.</returns>
+        public static bool EqualsExact(
+            NtsGeometry a,
+            NtsGeometry b,
+            [DefaultArgument("0.0")] double tolerance = 0.0)
+        {
+            if (a == null) throw new ArgumentNullException(nameof(a));
+            if (b == null) throw new ArgumentNullException(nameof(b));
+            if (double.IsNaN(tolerance) || double.IsInfinity(tolerance) || tolerance < 0)
+                throw new ArgumentOutOfRangeException(nameof(tolerance), "Tolerance must be a finite number greater than or equal to 0.");
+
+            if (a.InternalGeometry.IsEmpty || b.InternalGeometry.IsEmpty)
+                return false;
+
+            return SafePredicate(a.InternalGeometry, b.InternalGeometry, (g1, g2) => g1.EqualsExact(g2, tolerance));
+        }
+
+        /// <summary>
+        /// Determines whether the minimum distance between two geometries is less than or equal to the specified distance.
+        /// </summary>
+        /// <param name="a">The first NTS geometry.</param>
+        /// <param name="b">The second NTS geometry.</param>
+        /// <param name="distance">Non-negative distance threshold.</param>
+        /// <returns>True if within distance; otherwise, false.</returns>
+        public static bool IsWithinDistance(NtsGeometry a, NtsGeometry b, double distance)
+        {
+            if (a == null) throw new ArgumentNullException(nameof(a));
+            if (b == null) throw new ArgumentNullException(nameof(b));
+            if (double.IsNaN(distance) || double.IsInfinity(distance) || distance < 0)
+                throw new ArgumentOutOfRangeException(nameof(distance), "Distance must be a finite number greater than or equal to 0.");
+
+            if (a.InternalGeometry.IsEmpty || b.InternalGeometry.IsEmpty)
+                return false;
+
+            return SafePredicate(a.InternalGeometry, b.InternalGeometry, (g1, g2) => g1.IsWithinDistance(g2, distance));
+        }
+
+        /// <summary>
+        /// Evaluates whether the DE-9IM intersection matrix of two geometries matches the given 9-character pattern.
+        /// </summary>
+        /// <param name="a">The first NTS geometry.</param>
+        /// <param name="b">The second NTS geometry.</param>
+        /// <param name="pattern">9-character DE-9IM pattern using only '0', '1', '2', 'T', 'F', or '*'.</param>
+        /// <returns>True if the intersection matrix matches the pattern; otherwise, false.</returns>
+        public static bool Relate(NtsGeometry a, NtsGeometry b, string pattern)
+        {
+            if (a == null) throw new ArgumentNullException(nameof(a));
+            if (b == null) throw new ArgumentNullException(nameof(b));
+            if (pattern == null || pattern.Length != 9)
+                throw new ArgumentException("DE-9IM pattern must be exactly 9 characters long using only '0', '1', '2', 'T', 'F', or '*'.", nameof(pattern));
+
+            foreach (char c in pattern)
+            {
+                if ("012TF*tf".IndexOf(c) < 0)
+                    throw new ArgumentException($"Invalid character '{c}' in DE-9IM pattern '{pattern}'. Allowed characters: '0', '1', '2', 'T', 'F', '*'.", nameof(pattern));
+            }
+
+            if (a.InternalGeometry.IsEmpty || b.InternalGeometry.IsEmpty)
+                return false;
+
+            string normalized = pattern.ToUpperInvariant();
+            return SafePredicate(a.InternalGeometry, b.InternalGeometry, (g1, g2) => g1.Relate(g2, normalized));
+        }
+
         #endregion
 
         #region Internal Resilient Predicate Helper
@@ -178,26 +263,7 @@ namespace DynamoNTS.Analysis
             NetTopologySuite.Geometries.Geometry geomB,
             Func<NetTopologySuite.Geometries.Geometry, NetTopologySuite.Geometries.Geometry, bool> predicate)
         {
-            try
-            {
-                return predicate(geomA, geomB);
-            }
-            catch (TopologyException)
-            {
-                var fixedA = geomA.IsValid ? geomA : GeometryFixer.Fix(geomA);
-                var fixedB = geomB.IsValid ? geomB : GeometryFixer.Fix(geomB);
-
-                try
-                {
-                    return predicate(fixedA, fixedB);
-                }
-                catch (TopologyException)
-                {
-                    fixedA = GeometryFixer.Fix(geomA);
-                    fixedB = GeometryFixer.Fix(geomB);
-                    return predicate(fixedA, fixedB);
-                }
-            }
+            return NtsGeometry.SafePredicate(geomA, geomB, predicate);
         }
 
         #endregion

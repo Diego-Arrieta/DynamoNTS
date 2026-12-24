@@ -1,7 +1,8 @@
-﻿using Autodesk.DesignScript.Runtime;
+using Autodesk.DesignScript.Runtime;
 using DynamoNTS.Data;
 using DynamoNTS.Geometry;
 using DynamoNTS.Projections;
+using DynamoServices;
 using NetTopologySuite.Geometries;
 using System;
 using System.Collections.Generic;
@@ -27,25 +28,40 @@ namespace DynamoNTS.IO
         /// Reads a GPX file from disk and reconstructs Waypoints, Routes, and Tracks into an NtsLayer.
         /// Preserves per-vertex timestamps from track and route points into the 'Timestamps' attribute.
         /// </summary>
-        /// <param name="filePath">Path to the .gpx file.</param>
+        /// <param name="path">Path to the .gpx file.</param>
+        /// <param name="assumeCrs">Ignored for GPX (WGS84 is mandated by the format); recorded in report info when supplied.</param>
         /// <param name="targetCrs">Optional target Coordinate Reference System to reproject the data into.</param>
         /// <returns name="layer">The loaded NtsLayer instance.</returns>
-        public static NtsLayer Read(
-            string filePath,
+        /// <returns name="report">Dictionary with featureCount, skippedCount, crsSource, fieldMap, warnings, and info.</returns>
+        [MultiReturn("layer", "report")]
+        public static Dictionary<string, object> Read(
+            string path,
+            [DefaultArgument("null")] NtsCoordinateSystem? assumeCrs = null,
             [DefaultArgument("null")] NtsCoordinateSystem? targetCrs = null)
         {
-            if (string.IsNullOrWhiteSpace(filePath))
-                throw new ArgumentException("GPX file path cannot be null or empty.", nameof(filePath));
+            if (string.IsNullOrWhiteSpace(path))
+                throw new ArgumentException("GPX file path cannot be null or empty.", nameof(path));
 
-            if (!File.Exists(filePath))
-                throw new FileNotFoundException($"GPX file not found: '{filePath}'");
+            if (!File.Exists(path))
+                throw new FileNotFoundException($"GPX file not found: '{path}'");
 
-            var doc = XDocument.Load(filePath);
+            var warnings = new List<string>();
+            var info = new List<string>();
+            var fieldMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+            if (assumeCrs != null)
+            {
+                info.Add("[GPX.Read] GPX mandates WGS84 (EPSG:4326); assumeCrs was ignored.");
+            }
+
+            var doc = XDocument.Load(path);
             var geomFactory = GeometryFactory.Default;
 
             var features = new List<NtsFeature>();
             var fieldNames = new List<string>();
             var seenNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            int skippedRoutes = 0;
+            int skippedSegments = 0;
 
             void TrackFieldNames(Dictionary<string, object?> attrs)
             {
@@ -71,7 +87,7 @@ namespace DynamoNTS.IO
                 rawAttrs["Type"] = "Waypoint";
 
                 TrackFieldNames(rawAttrs);
-                var record = NtsRecord.FromDictionary(rawAttrs);
+                var record = NtsRecord.ByDictionary(rawAttrs);
                 features.Add(NtsFeature.ByRecord(pointGeom, record));
             }
 
@@ -102,10 +118,10 @@ namespace DynamoNTS.IO
                     }
                 }
 
-                if (coords.Count < 2) continue;
+                if (coords.Count < 2) { skippedRoutes++; continue; }
 
                 var lineGeom = NtsGeometry.WrapGeometry(geomFactory.CreateLineString(coords.ToArray()));
-                if (lineGeom == null) continue;
+                if (lineGeom == null) { skippedRoutes++; continue; }
 
                 var rawAttrs = ExtractStandardAttributes(rte);
                 rawAttrs["Type"] = "Route";
@@ -121,7 +137,7 @@ namespace DynamoNTS.IO
                 }
 
                 TrackFieldNames(rawAttrs);
-                var record = NtsRecord.FromDictionary(rawAttrs);
+                var record = NtsRecord.ByDictionary(rawAttrs);
                 features.Add(NtsFeature.ByRecord(lineGeom, record));
             }
 
@@ -158,10 +174,10 @@ namespace DynamoNTS.IO
                         }
                     }
 
-                    if (coords.Count < 2) continue;
+                    if (coords.Count < 2) { skippedSegments++; continue; }
 
                     var lineGeom = NtsGeometry.WrapGeometry(geomFactory.CreateLineString(coords.ToArray()));
-                    if (lineGeom == null) continue;
+                    if (lineGeom == null) { skippedSegments++; continue; }
 
                     var rawAttrs = new Dictionary<string, object?>(trackAttrs, StringComparer.OrdinalIgnoreCase);
 
@@ -176,9 +192,17 @@ namespace DynamoNTS.IO
                     }
 
                     TrackFieldNames(rawAttrs);
-                    var record = NtsRecord.FromDictionary(rawAttrs);
+                    var record = NtsRecord.ByDictionary(rawAttrs);
                     features.Add(NtsFeature.ByRecord(lineGeom, record));
                 }
+            }
+
+            int skippedCount = skippedRoutes + skippedSegments;
+            if (skippedCount > 0)
+            {
+                IoReportHelper.RecordWarning(
+                    warnings,
+                    $"[DynamoNTS] {skippedRoutes} route(s) and {skippedSegments} track segment(s) had fewer than 2 valid points and were skipped.");
             }
 
             if (features.Count == 0)
@@ -195,15 +219,19 @@ namespace DynamoNTS.IO
                 ? NtsSchema.ByFields(inferredFields)
                 : NtsSchema.Empty();
 
-            string layerName = Path.GetFileNameWithoutExtension(filePath);
-            var layer = NtsLayer.ByFeatures(features, layerName, NtsCoordinateSystem.WGS84, schema);
+            string layerName = Path.GetFileNameWithoutExtension(path);
+            var layer = NtsLayer.ByFeatures(features, layerName, NtsCoordinateSystem.ByWgs84(), schema);
+            layer.CrsSource = "embedded";
 
-            if (targetCrs != null && !targetCrs.IsEquivalentTo(NtsCoordinateSystem.WGS84))
+            if (targetCrs != null && !targetCrs.IsEquivalentTo(NtsCoordinateSystem.ByWgs84()))
             {
-                return layer.Reproject(targetCrs);
+                var reprojected = layer.Reproject(targetCrs);
+                reprojected.CrsSource = "reprojected";
+                info.Add($"[GPX.Read] Reprojected layer '{layerName}' to '{targetCrs.Name}'.");
+                return IoReportHelper.BuildReadResult(reprojected, skippedCount, fieldMap, warnings, info);
             }
 
-            return layer;
+            return IoReportHelper.BuildReadResult(layer, skippedCount, fieldMap, warnings, info);
         }
 
         /// <summary>
@@ -212,29 +240,40 @@ namespace DynamoNTS.IO
         /// Adheres strictly to GPX 1.1 schema sequence and warns if polygon interior holes are omitted.
         /// </summary>
         /// <param name="layer">The NtsLayer to export.</param>
-        /// <param name="filePath">Target destination path (.gpx).</param>
-        /// <returns name="success">True if export succeeded.</returns>
-        public static bool Write(NtsLayer layer, string filePath)
+        /// <param name="path">Target destination path (.gpx).</param>
+        /// <param name="overwrite">If false and destination file exists, throws an exception. Defaults to false.</param>
+        /// <returns name="success">True if export succeeded (failures throw).</returns>
+        /// <returns name="files">List of files created on disk.</returns>
+        /// <returns name="fieldMap">Empty map (GPX preserves standard metadata names).</returns>
+        /// <returns name="warnings">List of warnings raised during export.</returns>
+        [MultiReturn("success", "files", "fieldMap", "warnings")]
+        public static Dictionary<string, object> Write(
+            NtsLayer layer,
+            string path,
+            [DefaultArgument("false")] bool overwrite = false)
         {
             if (layer == null) throw new ArgumentNullException(nameof(layer));
-            if (string.IsNullOrWhiteSpace(filePath))
-                throw new ArgumentException("Destination path cannot be null or empty.", nameof(filePath));
+            if (string.IsNullOrWhiteSpace(path))
+                throw new ArgumentException("Destination path cannot be null or empty.", nameof(path));
 
             if (layer.Count == 0)
                 throw new InvalidOperationException("Cannot write an empty layer to GPX.");
 
-            string? dir = Path.GetDirectoryName(filePath);
+            IoReportHelper.EnsureCanOverwrite(new[] { path }, overwrite);
+
+            string? dir = Path.GetDirectoryName(path);
             if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
             {
                 Directory.CreateDirectory(dir);
             }
 
+            var warnings = new List<string>();
             NtsLayer exportLayer = layer;
             if (layer.CoordinateSystem != null)
             {
-                if (!layer.CoordinateSystem.IsEquivalentTo(NtsCoordinateSystem.WGS84))
+                if (!layer.CoordinateSystem.IsEquivalentTo(NtsCoordinateSystem.ByWgs84()))
                 {
-                    exportLayer = layer.Reproject(NtsCoordinateSystem.WGS84);
+                    exportLayer = layer.Reproject(NtsCoordinateSystem.ByWgs84());
                 }
             }
             else
@@ -260,9 +299,11 @@ namespace DynamoNTS.IO
                 new XAttribute("creator", "DynamoNTS"),
                 metadataElem);
 
+            int unsupportedFeatures = 0;
+
             foreach (var feature in exportLayer.Features)
             {
-                if (feature?.Geometry == null) continue;
+                if (feature?.Geometry == null) { unsupportedFeatures++; continue; }
 
 
                 if (feature.Geometry is NtsPoint pt)
@@ -299,9 +340,10 @@ namespace DynamoNTS.IO
                 {
                     if (poly.InternalPolygon.NumInteriorRings > 0)
                     {
-                        Trace.TraceWarning(
+                        string message =
                             $"[GPX.Write] Warning: Polygon in layer '{exportLayer.Name}' contains " +
-                            $"{poly.InternalPolygon.NumInteriorRings} interior ring(s) (holes). GPX only supports linear tracks and cannot represent holes; interior rings were omitted.");
+                            $"{poly.InternalPolygon.NumInteriorRings} interior ring(s) (holes). GPX only supports linear tracks and cannot represent holes; interior rings were omitted.";
+                        IoReportHelper.RecordWarning(warnings, message, alsoTrace: true);
                     }
 
                     var trkElem = new XElement(GpxNs + "trk");
@@ -317,9 +359,10 @@ namespace DynamoNTS.IO
 
                     if (totalHoles > 0)
                     {
-                        Trace.TraceWarning(
+                        string message =
                             $"[GPX.Write] Warning: MultiPolygon in layer '{exportLayer.Name}' contains " +
-                            $"{totalHoles} total interior ring(s) (holes). GPX only supports linear tracks and cannot represent holes; interior rings were omitted.");
+                            $"{totalHoles} total interior ring(s) (holes). GPX only supports linear tracks and cannot represent holes; interior rings were omitted.";
+                        IoReportHelper.RecordWarning(warnings, message, alsoTrace: true);
                     }
 
                     var trkElem = new XElement(GpxNs + "trk");
@@ -330,12 +373,23 @@ namespace DynamoNTS.IO
                     }
                     gpxRoot.Add(trkElem);
                 }
+                else
+                {
+                    unsupportedFeatures++;
+                }
+            }
+
+            if (unsupportedFeatures > 0)
+            {
+                IoReportHelper.RecordWarning(
+                    warnings,
+                    $"[DynamoNTS] {unsupportedFeatures} feature(s) of layer '{exportLayer.Name}' have a geometry type that GPX cannot represent and were not written.");
             }
 
             var xDoc = new XDocument(new XDeclaration("1.0", "UTF-8", "yes"), gpxRoot);
-            xDoc.Save(filePath);
+            xDoc.Save(path);
 
-            return true;
+            return IoReportHelper.BuildWriteResult(new List<string> { path }, new Dictionary<string, string>(), warnings);
         }
 
         #endregion

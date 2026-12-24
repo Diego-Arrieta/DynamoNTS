@@ -1,6 +1,8 @@
 ﻿using Autodesk.DesignScript.Runtime;
+using DynamoServices;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using NtsGeometries = NetTopologySuite.Geometries;
 
 namespace DynamoNTS.Geometry
@@ -31,7 +33,6 @@ namespace DynamoNTS.Geometry
         /// Gets the total number of geometries contained in this collection.
         /// </summary>
         public int Count => Geometries.Count;
-
         [IsVisibleInDynamoLibrary(false)]
         internal NtsGeometryCollection(NtsGeometries.GeometryCollection collection, List<NtsGeometry> children)
             : base(collection)
@@ -50,16 +51,24 @@ namespace DynamoNTS.Geometry
         {
             if (geometries == null) throw new ArgumentNullException(nameof(geometries));
 
+            var allGeoms = geometries.ToList();
             var validGeoms = new List<NtsGeometry>();
             var ntsList = new List<NtsGeometries.Geometry>();
 
-            foreach (var g in geometries)
+            foreach (var g in allGeoms)
             {
                 if (g?.InternalGeometry != null && !g.InternalGeometry.IsEmpty)
                 {
                     validGeoms.Add(g);
                     ntsList.Add(g.InternalGeometry);
                 }
+            }
+
+            int skipped = allGeoms.Count - validGeoms.Count;
+            if (skipped > 0)
+            {
+                LogWarningMessageEvents.OnLogWarningMessage(
+                    $"[DynamoNTS] {skipped} of {allGeoms.Count} geometr(ies) were null or empty and were skipped.");
             }
 
             var factory = NtsGeometries.GeometryFactory.Default;

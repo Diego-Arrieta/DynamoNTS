@@ -1,7 +1,8 @@
-﻿using Autodesk.DesignScript.Runtime;
+using Autodesk.DesignScript.Runtime;
 using DynamoNTS.Data;
 using DynamoNTS.Geometry;
 using DynamoNTS.Projections;
+using DynamoServices;
 using NetTopologySuite.Geometries;
 using System;
 using System.Collections.Generic;
@@ -26,20 +27,33 @@ namespace DynamoNTS.IO
         /// Reads a KML file from disk and parses its Placemarks into an NtsLayer with WGS84 CRS.
         /// Supports typed Schema definitions, SimpleData, and recursive geometry hierarchies.
         /// </summary>
-        /// <param name="filePath">Path to the .kml file.</param>
+        /// <param name="path">Path to the .kml file.</param>
+        /// <param name="assumeCrs">Ignored for KML (WGS84 is mandated by the format); recorded in report info when supplied.</param>
         /// <param name="targetCrs">Optional target Coordinate Reference System to reproject the data into.</param>
         /// <returns name="layer">The loaded NtsLayer instance.</returns>
-        public static NtsLayer Read(
-            string filePath,
+        /// <returns name="report">Dictionary with featureCount, skippedCount, crsSource, fieldMap, warnings, and info.</returns>
+        [MultiReturn("layer", "report")]
+        public static Dictionary<string, object> Read(
+            string path,
+            [DefaultArgument("null")] NtsCoordinateSystem? assumeCrs = null,
             [DefaultArgument("null")] NtsCoordinateSystem? targetCrs = null)
         {
-            if (string.IsNullOrWhiteSpace(filePath))
-                throw new ArgumentException("KML file path cannot be null or empty.", nameof(filePath));
+            if (string.IsNullOrWhiteSpace(path))
+                throw new ArgumentException("KML file path cannot be null or empty.", nameof(path));
 
-            if (!File.Exists(filePath))
-                throw new FileNotFoundException($"KML file not found: '{filePath}'");
+            if (!File.Exists(path))
+                throw new FileNotFoundException($"KML file not found: '{path}'");
 
-            var doc = XDocument.Load(filePath);
+            var warnings = new List<string>();
+            var info = new List<string>();
+            var fieldMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+            if (assumeCrs != null)
+            {
+                info.Add("[KML.Read] KML mandates WGS84 (EPSG:4326); assumeCrs was ignored.");
+            }
+
+            var doc = XDocument.Load(path);
             var placemarks = doc.Descendants().Where(e => e.Name.LocalName == "Placemark").ToList();
 
             if (placemarks.Count == 0)
@@ -51,14 +65,15 @@ namespace DynamoNTS.IO
             var fieldNames = new List<string>();
             var seenNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             var geomFactory = GeometryFactory.Default;
+            int skippedPlacemarks = 0;
 
             foreach (var placemark in placemarks)
             {
                 var ntsGeom = ParseGeometryNode(placemark, geomFactory);
-                if (ntsGeom == null || ntsGeom.IsEmpty) continue;
+                if (ntsGeom == null || ntsGeom.IsEmpty) { skippedPlacemarks++; continue; }
 
                 var wrappedGeom = NtsGeometry.WrapGeometry(ntsGeom);
-                if (wrappedGeom == null) continue;
+                if (wrappedGeom == null) { skippedPlacemarks++; continue; }
 
                 var rawAttrs = new Dictionary<string, object?>(StringComparer.OrdinalIgnoreCase);
 
@@ -109,8 +124,15 @@ namespace DynamoNTS.IO
                     }
                 }
 
-                var record = rawAttrs.Count > 0 ? NtsRecord.FromDictionary(rawAttrs) : NtsRecord.Empty();
+                var record = rawAttrs.Count > 0 ? NtsRecord.ByDictionary(rawAttrs) : NtsRecord.Empty();
                 features.Add(NtsFeature.ByRecord(wrappedGeom, record));
+            }
+
+            if (skippedPlacemarks > 0)
+            {
+                IoReportHelper.RecordWarning(
+                    warnings,
+                    $"[DynamoNTS] {skippedPlacemarks} of {placemarks.Count} Placemark(s) had no valid geometry and were skipped.");
             }
 
             if (features.Count == 0)
@@ -127,15 +149,19 @@ namespace DynamoNTS.IO
                 ? NtsSchema.ByFields(inferredFields)
                 : NtsSchema.Empty();
 
-            string layerName = Path.GetFileNameWithoutExtension(filePath);
-            var layer = NtsLayer.ByFeatures(features, layerName, NtsCoordinateSystem.WGS84, schema);
+            string layerName = Path.GetFileNameWithoutExtension(path);
+            var layer = NtsLayer.ByFeatures(features, layerName, NtsCoordinateSystem.ByWgs84(), schema);
+            layer.CrsSource = "embedded";
 
-            if (targetCrs != null && !targetCrs.IsEquivalentTo(NtsCoordinateSystem.WGS84))
+            if (targetCrs != null && !targetCrs.IsEquivalentTo(NtsCoordinateSystem.ByWgs84()))
             {
-                return layer.Reproject(targetCrs);
+                var reprojected = layer.Reproject(targetCrs);
+                reprojected.CrsSource = "reprojected";
+                info.Add($"[KML.Read] Reprojected layer '{layerName}' to '{targetCrs.Name}'.");
+                return IoReportHelper.BuildReadResult(reprojected, skippedPlacemarks, fieldMap, warnings, info);
             }
 
-            return layer;
+            return IoReportHelper.BuildReadResult(layer, skippedPlacemarks, fieldMap, warnings, info);
         }
 
         /// <summary>
@@ -143,29 +169,40 @@ namespace DynamoNTS.IO
         /// Reprojects to WGS84 if a different CRS is defined, or validates geographic coordinate bounds if CRS is undefined.
         /// </summary>
         /// <param name="layer">The NtsLayer to export.</param>
-        /// <param name="filePath">Target destination path (.kml).</param>
-        /// <returns name="success">True if export succeeded.</returns>
-        public static bool Write(NtsLayer layer, string filePath)
+        /// <param name="path">Target destination path (.kml).</param>
+        /// <param name="overwrite">If false and destination file exists, throws an exception. Defaults to false.</param>
+        /// <returns name="success">True if export succeeded (failures throw).</returns>
+        /// <returns name="files">List of files created on disk.</returns>
+        /// <returns name="fieldMap">Empty map (KML preserves full field names).</returns>
+        /// <returns name="warnings">List of warnings raised during export.</returns>
+        [MultiReturn("success", "files", "fieldMap", "warnings")]
+        public static Dictionary<string, object> Write(
+            NtsLayer layer,
+            string path,
+            [DefaultArgument("false")] bool overwrite = false)
         {
             if (layer == null) throw new ArgumentNullException(nameof(layer));
-            if (string.IsNullOrWhiteSpace(filePath))
-                throw new ArgumentException("Destination path cannot be null or empty.", nameof(filePath));
+            if (string.IsNullOrWhiteSpace(path))
+                throw new ArgumentException("Destination path cannot be null or empty.", nameof(path));
 
             if (layer.Count == 0)
                 throw new InvalidOperationException("Cannot write an empty layer to KML.");
 
-            string? dir = Path.GetDirectoryName(filePath);
+            IoReportHelper.EnsureCanOverwrite(new[] { path }, overwrite);
+
+            string? dir = Path.GetDirectoryName(path);
             if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
             {
                 Directory.CreateDirectory(dir);
             }
 
+            var warnings = new List<string>();
             NtsLayer exportLayer = layer;
             if (layer.CoordinateSystem != null)
             {
-                if (!layer.CoordinateSystem.IsEquivalentTo(NtsCoordinateSystem.WGS84))
+                if (!layer.CoordinateSystem.IsEquivalentTo(NtsCoordinateSystem.ByWgs84()))
                 {
-                    exportLayer = layer.Reproject(NtsCoordinateSystem.WGS84);
+                    exportLayer = layer.Reproject(NtsCoordinateSystem.ByWgs84());
                 }
             }
             else
@@ -175,6 +212,8 @@ namespace DynamoNTS.IO
 
             var documentElem = new XElement(KmlNs + "Document",
                 new XElement(KmlNs + "name", exportLayer.Name));
+
+            int droppedFeatures = 0;
 
             string schemaId = $"{exportLayer.Name}_Schema";
             var schemaFields = exportLayer.Schema.Fields
@@ -201,7 +240,7 @@ namespace DynamoNTS.IO
 
             foreach (var feature in exportLayer.Features)
             {
-                if (feature?.Geometry == null) continue;
+                if (feature?.Geometry == null) { droppedFeatures++; continue; }
 
                 var placemark = new XElement(KmlNs + "Placemark");
 
@@ -248,13 +287,24 @@ namespace DynamoNTS.IO
                     placemark.Add(geomElem);
                     documentElem.Add(placemark);
                 }
+                else
+                {
+                    droppedFeatures++;
+                }
+            }
+
+            if (droppedFeatures > 0)
+            {
+                IoReportHelper.RecordWarning(
+                    warnings,
+                    $"[DynamoNTS] {droppedFeatures} feature(s) of layer '{exportLayer.Name}' have a geometry type that KML cannot represent and were not written.");
             }
 
             var kmlRoot = new XElement(KmlNs + "kml", documentElem);
             var xDoc = new XDocument(new XDeclaration("1.0", "UTF-8", "yes"), kmlRoot);
-            xDoc.Save(filePath);
+            xDoc.Save(path);
 
-            return true;
+            return IoReportHelper.BuildWriteResult(new List<string> { path }, new Dictionary<string, string>(), warnings);
         }
 
         #endregion

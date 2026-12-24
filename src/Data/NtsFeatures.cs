@@ -1,4 +1,4 @@
-﻿using Autodesk.DesignScript.Runtime;
+using Autodesk.DesignScript.Runtime;
 using DynamoNTS.Geometry;
 using NetTopologySuite.Features;
 using System;
@@ -45,7 +45,7 @@ namespace DynamoNTS.Data
         /// <param name="geometry">The topological geometry.</param>
         /// <param name="schema">The formal schema template.</param>
         /// <returns name="feature">The newly initialized feature instance.</returns>
-        public static NtsFeature Create(NtsGeometry geometry, NtsSchema schema)
+        public static NtsFeature ByGeometryAndSchema(NtsGeometry geometry, NtsSchema schema)
         {
             if (geometry == null) throw new ArgumentNullException(nameof(geometry));
             if (schema == null) throw new ArgumentNullException(nameof(schema));
@@ -99,7 +99,7 @@ namespace DynamoNTS.Data
         {
             if (geometry == null) throw new ArgumentNullException(nameof(geometry));
 
-            var record = properties != null ? NtsRecord.FromDictionary(properties) : NtsRecord.Empty();
+            var record = properties != null ? NtsRecord.ByDictionary(properties) : NtsRecord.Empty();
             var ntsFeat = new Feature(geometry.InternalGeometry, record.InternalTable);
 
             return new NtsFeature(ntsFeat, geometry, record);
@@ -137,7 +137,7 @@ namespace DynamoNTS.Data
         /// Retrieves an individual atomic NtsAttribute cell by column name or NtsField definition.
         /// </summary>
         /// <param name="field">Column name (string) or formal NtsField definition.</param>
-        /// <returns name="attribute">The queried NtsAttribute cell.</returns>
+        /// <returns name="attribute">The queried NtsAttribute cell, or null if not found.</returns>
         public NtsAttribute? GetAttribute(object field)
         {
             return Record.GetAttribute(field);
@@ -147,14 +147,14 @@ namespace DynamoNTS.Data
         /// Retrieves an individual atomic NtsAttribute cell by column name.
         /// </summary>
         /// <param name="fieldName">Field column name.</param>
-        /// <returns name="attribute">The queried NtsAttribute cell.</returns>
+        /// <returns name="attribute">The queried NtsAttribute cell, or null if not found.</returns>
         public NtsAttribute? GetAttributeByName(string fieldName) => Record.GetAttribute(fieldName);
 
         /// <summary>
         /// Gets an attribute value by field name or NtsField definition.
         /// </summary>
         /// <param name="field">Column name (string) or formal NtsField definition.</param>
-        /// <returns name="value">The attribute value.</returns>
+        /// <returns name="value">The attribute value, or null if not found.</returns>
         public object? GetValue(object field)
         {
             return Record.GetValue(field);
@@ -164,7 +164,7 @@ namespace DynamoNTS.Data
         /// Gets an attribute value directly by column name.
         /// </summary>
         /// <param name="fieldName">Field column name.</param>
-        /// <returns name="value">The attribute value.</returns>
+        /// <returns name="value">The attribute value, or null if not found.</returns>
         public object? GetValueByName(string fieldName) => Record.GetValue(fieldName);
 
         /// <summary>

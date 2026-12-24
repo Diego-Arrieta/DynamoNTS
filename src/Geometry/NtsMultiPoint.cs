@@ -1,4 +1,5 @@
 ﻿using Autodesk.DesignScript.Runtime;
+using DynamoServices;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -35,10 +36,18 @@ namespace DynamoNTS.Geometry
         {
             if (points == null) throw new ArgumentNullException(nameof(points));
 
-            var ntsPts = points
+            var allPoints = points.ToList();
+            var ntsPts = allPoints
                 .Where(p => p != null && !p.InternalGeometry.IsEmpty)
                 .Select(p => p.InternalPoint)
                 .ToArray();
+
+            int skipped = allPoints.Count - ntsPts.Length;
+            if (skipped > 0)
+            {
+                LogWarningMessageEvents.OnLogWarningMessage(
+                    $"[DynamoNTS] {skipped} of {allPoints.Count} point(s) were null or empty and were skipped.");
+            }
 
             if (ntsPts.Length == 0)
                 throw new ArgumentException("At least one valid Point is required to create a MultiPoint.");

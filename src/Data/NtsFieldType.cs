@@ -11,10 +11,15 @@ namespace DynamoNTS.Data
     /// </summary>
     public enum NtsFieldType
     {
+        /// <summary>Text value, limited by the field length.</summary>
         String,
+        /// <summary>Whole number (32-bit).</summary>
         Integer,
+        /// <summary>Floating-point number.</summary>
         Double,
+        /// <summary>True/false value.</summary>
         Boolean,
+        /// <summary>Date and time value.</summary>
         Date
     }
 }

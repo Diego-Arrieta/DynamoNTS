@@ -1,4 +1,4 @@
-﻿using Autodesk.DesignScript.Runtime;
+using Autodesk.DesignScript.Runtime;
 using DynamoNTS.Data;
 using DynamoNTS.Geometry;
 using NetTopologySuite.Features;
@@ -21,55 +21,55 @@ namespace DynamoNTS.Projections
         /// Preserves elevation (Z) coordinates, transforming them when a 3D datum shift is required.
         /// </summary>
         /// <param name="geometry">The topological geometry to reproject.</param>
-        /// <param name="source">The source coordinate reference system.</param>
-        /// <param name="target">The target coordinate reference system.</param>
+        /// <param name="sourceCrs">The source coordinate reference system.</param>
+        /// <param name="targetCrs">The target coordinate reference system.</param>
         /// <returns name="geometry">A new NtsGeometry reprojected into the target CRS, or null if geometry is empty.</returns>
         public static NtsGeometry? TransformGeometry(
             NtsGeometry geometry,
-            NtsCoordinateSystem source,
-            NtsCoordinateSystem target)
+            NtsCoordinateSystem sourceCrs,
+            NtsCoordinateSystem targetCrs)
         {
             if (geometry == null) throw new ArgumentNullException(nameof(geometry));
-            if (source == null) throw new ArgumentNullException(nameof(source));
-            if (target == null) throw new ArgumentNullException(nameof(target));
+            if (sourceCrs == null) throw new ArgumentNullException(nameof(sourceCrs));
+            if (targetCrs == null) throw new ArgumentNullException(nameof(targetCrs));
 
-            if (source.IsEquivalentTo(target))
+            if (sourceCrs.IsEquivalentTo(targetCrs))
             {
                 var copy = (NetTopologySuite.Geometries.Geometry)geometry.InternalGeometry.Copy();
-                if (target.EPSG != 0)
+                if (targetCrs.EPSG != 0)
                 {
-                    copy.SRID = target.EPSG;
+                    copy.SRID = targetCrs.EPSG;
                 }
                 return NtsGeometry.WrapGeometry(copy);
             }
 
-            var filter = CreateFilter(source, target);
-            return TransformGeometry(geometry, filter, target.EPSG);
+            var filter = CreateFilter(sourceCrs, targetCrs);
+            return TransformGeometry(geometry, filter, targetCrs.EPSG);
         }
 
         /// <summary>
         /// Reprojects an entire NtsFeature, transforming its geometry while preserving all tabular attributes intact.
         /// </summary>
         /// <param name="feature">The GIS feature to reproject.</param>
-        /// <param name="source">The source coordinate reference system.</param>
-        /// <param name="target">The target coordinate reference system.</param>
+        /// <param name="sourceCrs">The source coordinate reference system.</param>
+        /// <param name="targetCrs">The target coordinate reference system.</param>
         /// <returns name="feature">A new NtsFeature with reprojected geometry and preserved attributes.</returns>
         public static NtsFeature TransformFeature(
             NtsFeature feature,
-            NtsCoordinateSystem source,
-            NtsCoordinateSystem target)
+            NtsCoordinateSystem sourceCrs,
+            NtsCoordinateSystem targetCrs)
         {
             if (feature == null) throw new ArgumentNullException(nameof(feature));
-            if (source == null) throw new ArgumentNullException(nameof(source));
-            if (target == null) throw new ArgumentNullException(nameof(target));
+            if (sourceCrs == null) throw new ArgumentNullException(nameof(sourceCrs));
+            if (targetCrs == null) throw new ArgumentNullException(nameof(targetCrs));
 
-            if (source.IsEquivalentTo(target))
+            if (sourceCrs.IsEquivalentTo(targetCrs))
             {
                 return feature.Clone();
             }
 
-            var filter = CreateFilter(source, target);
-            return TransformFeature(feature, filter, target.EPSG);
+            var filter = CreateFilter(sourceCrs, targetCrs);
+            return TransformFeature(feature, filter, targetCrs.EPSG);
         }
 
         /// <summary>
@@ -77,27 +77,27 @@ namespace DynamoNTS.Projections
         /// </summary>
         /// <param name="x">X / Easting / Longitude coordinate.</param>
         /// <param name="y">Y / Northing / Latitude coordinate.</param>
-        /// <param name="source">Source coordinate reference system.</param>
-        /// <param name="target">Target coordinate reference system.</param>
+        /// <param name="sourceCrs">Source coordinate reference system.</param>
+        /// <param name="targetCrs">Target coordinate reference system.</param>
         /// <returns name="coordinates">An array containing the transformed [X, Y] coordinates.</returns>
         public static double[] TransformPoint(
             double x,
             double y,
-            NtsCoordinateSystem source,
-            NtsCoordinateSystem target)
+            NtsCoordinateSystem sourceCrs,
+            NtsCoordinateSystem targetCrs)
         {
-            if (source == null) throw new ArgumentNullException(nameof(source));
-            if (target == null) throw new ArgumentNullException(nameof(target));
+            if (sourceCrs == null) throw new ArgumentNullException(nameof(sourceCrs));
+            if (targetCrs == null) throw new ArgumentNullException(nameof(targetCrs));
 
-            if (source.IsEquivalentTo(target))
+            if (sourceCrs.IsEquivalentTo(targetCrs))
             {
                 return new[] { x, y };
             }
 
             var transformFactory = new CoordinateTransformationFactory();
             var transformation = transformFactory.CreateFromCoordinateSystems(
-                source.InternalCRS,
-                target.InternalCRS);
+                sourceCrs.InternalCRS,
+                targetCrs.InternalCRS);
 
             var mathTransform = transformation.MathTransform;
             if (mathTransform.DimSource >= 3)
@@ -116,28 +116,28 @@ namespace DynamoNTS.Projections
         /// <param name="x">X / Easting / Longitude coordinate.</param>
         /// <param name="y">Y / Northing / Latitude coordinate.</param>
         /// <param name="z">Z / Elevation coordinate.</param>
-        /// <param name="source">Source coordinate reference system.</param>
-        /// <param name="target">Target coordinate reference system.</param>
+        /// <param name="sourceCrs">Source coordinate reference system.</param>
+        /// <param name="targetCrs">Target coordinate reference system.</param>
         /// <returns name="coordinates">An array containing the transformed [X, Y, Z] coordinates.</returns>
         public static double[] TransformPoint3D(
             double x,
             double y,
             double z,
-            NtsCoordinateSystem source,
-            NtsCoordinateSystem target)
+            NtsCoordinateSystem sourceCrs,
+            NtsCoordinateSystem targetCrs)
         {
-            if (source == null) throw new ArgumentNullException(nameof(source));
-            if (target == null) throw new ArgumentNullException(nameof(target));
+            if (sourceCrs == null) throw new ArgumentNullException(nameof(sourceCrs));
+            if (targetCrs == null) throw new ArgumentNullException(nameof(targetCrs));
 
-            if (source.IsEquivalentTo(target))
+            if (sourceCrs.IsEquivalentTo(targetCrs))
             {
                 return new[] { x, y, z };
             }
 
             var transformFactory = new CoordinateTransformationFactory();
             var transformation = transformFactory.CreateFromCoordinateSystems(
-                source.InternalCRS,
-                target.InternalCRS);
+                sourceCrs.InternalCRS,
+                targetCrs.InternalCRS);
 
             var mathTransform = transformation.MathTransform;
             if (mathTransform.DimSource >= 3)
@@ -155,13 +155,13 @@ namespace DynamoNTS.Projections
 
         [IsVisibleInDynamoLibrary(false)]
         internal static CoordinateTransformationFilter CreateFilter(
-            NtsCoordinateSystem source,
-            NtsCoordinateSystem target)
+            NtsCoordinateSystem sourceCrs,
+            NtsCoordinateSystem targetCrs)
         {
             var transformFactory = new CoordinateTransformationFactory();
             var transformation = transformFactory.CreateFromCoordinateSystems(
-                source.InternalCRS,
-                target.InternalCRS);
+                sourceCrs.InternalCRS,
+                targetCrs.InternalCRS);
 
             return new CoordinateTransformationFilter(transformation.MathTransform);
         }

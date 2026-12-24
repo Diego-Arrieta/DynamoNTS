@@ -1,0 +1,30 @@
+{
+  "license": "MIT",
+  "file_hash": null,
+  "name": "DynamoNTS",
+  "version": "1.0.0",
+  "description": "NetTopologySuite and ProjNET integration for Autodesk Dynamo: spatial analysis, topological geometry, coordinate transformations, and GIS format I/O.",
+  "group": "",
+  "keywords": [
+    "gis",
+    "nettopologysuite",
+    "nts",
+    "spatial",
+    "geometry",
+    "shapefile",
+    "geojson",
+    "projnet"
+  ],
+  "dependencies": [],
+  "contents": "ZeroTouch spatial library (DynamoNTS) and UI dropdown nodes (DynamoNTS.Dropdowns).",
+  "engine_version": "2.6.1.8786",
+  "engine": "dynamo",
+  "engine_metadata": "",
+  "site_url": "",
+  "repository_url": "",
+  "contains_binaries": true,
+  "node_libraries": [
+    "DynamoNTS, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "DynamoNTS.Dropdowns, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}
