@@ -1,0 +1,336 @@
+{
+    "Uuid":  "499b0335-d5e7-48c5-8ed9-2dc425b30d3c",
+    "IsCustomNode":  false,
+    "Description":  "Reads mixed_features.geojson and shows its report and summary.",
+    "Name":  "05_geojson_read",
+    "ElementResolver":  {
+                            "ResolutionMap":  {
+
+                                              }
+                        },
+    "Inputs":  [
+
+               ],
+    "Outputs":  [
+
+                ],
+    "Nodes":  [
+                  {
+                      "ConcreteType":  "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+                      "Id":  "ae8fe1196f774b03a32e8bfedea80b45",
+                      "NodeType":  "CodeBlockNode",
+                      "Inputs":  [
+
+                                 ],
+                      "Outputs":  [
+                                      {
+                                          "Id":  "856f48331bfa42de93d5350c62129301",
+                                          "Name":  "geoPath",
+                                          "Description":  "geoPath",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      }
+                                  ],
+                      "Replication":  "Disabled",
+                      "Description":  "Allows for DesignScript code to be authored directly",
+                      "Code":  "geoPath = \"C:/Users/User/source/repos/DynamoNTS/samples/manual-test/gis/mixed_features.geojson\";"
+                  },
+                  {
+                      "ConcreteType":  "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+                      "Id":  "188c4a8b33514123bfcd1084a9abdd45",
+                      "NodeType":  "FunctionNode",
+                      "Inputs":  [
+                                     {
+                                         "Id":  "f5865630d4f949818af533ee1c88d997",
+                                         "Name":  "path",
+                                         "Description":  "Path to the .geojson file.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     },
+                                     {
+                                         "Id":  "e88eb7d5c4e641d783615006af6ba3bf",
+                                         "Name":  "assumeCrs",
+                                         "Description":  "Optional assumed CRS.",
+                                         "UsingDefaultValue":  true,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     },
+                                     {
+                                         "Id":  "bb30fc0fe00548b39f8a2e5545de12a1",
+                                         "Name":  "targetCrs",
+                                         "Description":  "Optional target CRS.",
+                                         "UsingDefaultValue":  true,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     }
+                                 ],
+                      "Outputs":  [
+                                      {
+                                          "Id":  "f0433865b54d4541ad6b3d78fe7345a4",
+                                          "Name":  "layer",
+                                          "Description":  "The reconstructed NtsLayer.",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      },
+                                      {
+                                          "Id":  "8482fd84d4c5489b96e9fce8f0905072",
+                                          "Name":  "report",
+                                          "Description":  "Read report dictionary.",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      }
+                                  ],
+                      "FunctionSignature":  "DynamoNTS.IO.GeoJSON.Read@string,DynamoNTS.Projections.NtsCoordinateSystem,DynamoNTS.Projections.NtsCoordinateSystem",
+                      "Replication":  "Auto",
+                      "Description":  "Reads a GeoJSON file into an NtsLayer."
+                  },
+                  {
+                      "ConcreteType":  "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+                      "Id":  "cd6c6e0a68164bd8a3248b36e0f5c03b",
+                      "NodeType":  "FunctionNode",
+                      "Inputs":  [
+                                     {
+                                         "Id":  "1c5e594a27484c1cb9677144f5ec511c",
+                                         "Name":  "ntsLayer",
+                                         "Description":  "DynamoNTS.Data.NtsLayer instance.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     }
+                                 ],
+                      "Outputs":  [
+                                      {
+                                          "Id":  "3dcd4d441bd149fea9f1570edb7da1f4",
+                                          "Name":  "summary",
+                                          "Description":  "Dictionary of layer metadata attributes.",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      }
+                                  ],
+                      "FunctionSignature":  "DynamoNTS.Data.NtsLayer.SpatialSummary",
+                      "Replication":  "Auto",
+                      "Description":  "Returns a structured spatial summary of the layer."
+                  },
+                  {
+                      "ConcreteType":  "CoreNodeModels.Watch, CoreNodeModels",
+                      "WatchWidth":  320,
+                      "WatchHeight":  180,
+                      "Id":  "2dd19006b1f54eca997bc3d05b3e877f",
+                      "NodeType":  "ExtensionNode",
+                      "Inputs":  [
+                                     {
+                                         "Id":  "3dfdc6cd59d4402c92d4cf49870be34f",
+                                         "Name":  "",
+                                         "Description":  "Object to visualize.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     }
+                                 ],
+                      "Outputs":  [
+                                      {
+                                          "Id":  "3771d1c64de64360a348b520be955090",
+                                          "Name":  "",
+                                          "Description":  "Visualizes the input of the node.",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      }
+                                  ],
+                      "Replication":  "Disabled",
+                      "Description":  "Visualizes the input of the node"
+                  },
+                  {
+                      "ConcreteType":  "CoreNodeModels.Watch, CoreNodeModels",
+                      "WatchWidth":  320,
+                      "WatchHeight":  180,
+                      "Id":  "5c6ee8fca50c4000bc598818893098ee",
+                      "NodeType":  "ExtensionNode",
+                      "Inputs":  [
+                                     {
+                                         "Id":  "6fde3c176bce4ad893e50c3c505adea5",
+                                         "Name":  "",
+                                         "Description":  "Object to visualize.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     }
+                                 ],
+                      "Outputs":  [
+                                      {
+                                          "Id":  "29c6b39bcb7648d2a6b6c6cb09ba39f3",
+                                          "Name":  "",
+                                          "Description":  "Visualizes the input of the node.",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      }
+                                  ],
+                      "Replication":  "Disabled",
+                      "Description":  "Visualizes the input of the node"
+                  }
+              ],
+    "Connectors":  [
+                       {
+                           "Start":  "856f48331bfa42de93d5350c62129301",
+                           "End":  "f5865630d4f949818af533ee1c88d997",
+                           "Id":  "3510bcfd421243c3b8c39ac7ea0fd4ed",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "f0433865b54d4541ad6b3d78fe7345a4",
+                           "End":  "1c5e594a27484c1cb9677144f5ec511c",
+                           "Id":  "71b1003b9fff4fbd8bc1c00aa6203f28",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "8482fd84d4c5489b96e9fce8f0905072",
+                           "End":  "3dfdc6cd59d4402c92d4cf49870be34f",
+                           "Id":  "1d9ed45320e84fd69470727d0f090e9f",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "3dcd4d441bd149fea9f1570edb7da1f4",
+                           "End":  "6fde3c176bce4ad893e50c3c505adea5",
+                           "Id":  "6b9faa5c3ed14f0f919e015e9cf8c2ae",
+                           "IsHidden":  "False"
+                       }
+                   ],
+    "Dependencies":  [
+
+                     ],
+    "NodeLibraryDependencies":  [
+                                    {
+                                        "Name":  "DynamoNTS",
+                                        "Version":  "1.0.0",
+                                        "ReferenceType":  "Package",
+                                        "Nodes":  [
+                                                      "188c4a8b33514123bfcd1084a9abdd45",
+                                                      "cd6c6e0a68164bd8a3248b36e0f5c03b"
+                                                  ]
+                                    }
+                                ],
+    "EnableLegacyPolyCurveBehavior":  false,
+    "Thumbnail":  "",
+    "GraphDocumentationURL":  null,
+    "ExtensionWorkspaceData":  [
+                                   {
+                                       "ExtensionGuid":  "28992e1d-abb9-417f-8b1b-05e053bee670",
+                                       "Name":  "Properties",
+                                       "Version":  "4.1",
+                                       "Data":  {
+
+                                                }
+                                   }
+                               ],
+    "Author":  "DynamoNTS manual test",
+    "Linting":  {
+                    "activeLinter":  "None",
+                    "activeLinterId":  "7b75fb44-43fd-4631-a878-29f4d5d8399a",
+                    "warningCount":  0,
+                    "errorCount":  0
+                },
+    "Bindings":  [
+
+                 ],
+    "View":  {
+                 "Dynamo":  {
+                                "ScaleFactor":  1,
+                                "HasRunWithoutCrash":  false,
+                                "IsVisibleInDynamoLibrary":  true,
+                                "Version":  "3.7.0.11777",
+                                "RunType":  "Manual",
+                                "RunPeriod":  "1000"
+                            },
+                 "Camera":  {
+                                "Name":  "_Background Preview",
+                                "EyeX":  -16.965513229370117,
+                                "EyeY":  24.341577529907227,
+                                "EyeZ":  50.649433135986328,
+                                "LookX":  12.444104194641113,
+                                "LookY":  -13.011065483093262,
+                                "LookZ":  -58.544906616210938,
+                                "UpX":  -0.081237569451332092,
+                                "UpY":  0.9205048680305481,
+                                "UpZ":  0.3821927011013031
+                            },
+                 "ConnectorPins":  [
+
+                                   ],
+                 "NodeViews":  [
+                                   {
+                                       "Id":  "ae8fe1196f774b03a32e8bfedea80b45",
+                                       "Name":  "Code Block",
+                                       "IsSetAsInput":  false,
+                                       "IsSetAsOutput":  false,
+                                       "Excluded":  false,
+                                       "ShowGeometry":  true,
+                                       "X":  0,
+                                       "Y":  0
+                                   },
+                                   {
+                                       "Id":  "188c4a8b33514123bfcd1084a9abdd45",
+                                       "Name":  "GeoJSON.Read",
+                                       "IsSetAsInput":  false,
+                                       "IsSetAsOutput":  false,
+                                       "Excluded":  false,
+                                       "ShowGeometry":  true,
+                                       "X":  340,
+                                       "Y":  "-80"
+                                   },
+                                   {
+                                       "Id":  "cd6c6e0a68164bd8a3248b36e0f5c03b",
+                                       "Name":  "NtsLayer.SpatialSummary",
+                                       "IsSetAsInput":  false,
+                                       "IsSetAsOutput":  false,
+                                       "Excluded":  false,
+                                       "ShowGeometry":  true,
+                                       "X":  720,
+                                       "Y":  0
+                                   },
+                                   {
+                                       "Id":  "2dd19006b1f54eca997bc3d05b3e877f",
+                                       "Name":  "Watch",
+                                       "IsSetAsInput":  false,
+                                       "IsSetAsOutput":  false,
+                                       "Excluded":  false,
+                                       "ShowGeometry":  true,
+                                       "X":  340,
+                                       "Y":  "-320"
+                                   },
+                                   {
+                                       "Id":  "5c6ee8fca50c4000bc598818893098ee",
+                                       "Name":  "Watch",
+                                       "IsSetAsInput":  false,
+                                       "IsSetAsOutput":  false,
+                                       "Excluded":  false,
+                                       "ShowGeometry":  true,
+                                       "X":  1080,
+                                       "Y":  0
+                                   }
+                               ],
+                 "Annotations":  [
+
+                                 ],
+                 "X":  0,
+                 "Y":  0,
+                 "Zoom":  1
+             }
+}

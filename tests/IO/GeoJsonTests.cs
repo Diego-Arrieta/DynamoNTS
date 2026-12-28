@@ -37,7 +37,24 @@ namespace DynamoNTS.Tests.IO
         [Fact]
         public void FromGeometry_MalformedJson_ThrowsJsonException()
         {
-            Assert.ThrowsAny<Exception>(() => GeoJSON.FromGeometry("not json"));
+            Assert.ThrowsAny<Newtonsoft.Json.JsonException>(() => GeoJSON.FromGeometry("not json"));
+        }
+
+        [Fact]
+        public void Parse_DoesNotModifySharedGeoJsonSerializerDimension()
+        {
+            int before = NetTopologySuite.IO.GeoJsonSerializer.Dimension;
+
+            var geometry = GeoJSON.FromGeometry("{\"type\":\"Point\",\"coordinates\":[1,2,3]}");
+            var point = Assert.IsType<NtsPoint>(geometry);
+            Assert.True(point.HasZ);
+            Assert.Equal(3, point.Z);
+            Assert.Equal(before, NetTopologySuite.IO.GeoJsonSerializer.Dimension);
+
+            var layerResult = GeoJSON.Read("{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"properties\":{\"Name\":\"A\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[1,2,3]}}]}");
+            var layer = Assert.IsType<NtsLayer>(layerResult["layer"]);
+            Assert.Equal(3, Assert.IsType<NtsPoint>(layer.Geometries[0]).Z);
+            Assert.Equal(before, NetTopologySuite.IO.GeoJsonSerializer.Dimension);
         }
 
         #endregion

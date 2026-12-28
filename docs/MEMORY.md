@@ -2,11 +2,11 @@
 Project memory across sessions. Max ~50 lines: summarize or remove what is no longer useful.
 
 ## Current State
-- Active development (v1.0): Core ZeroTouch integration between Dynamo, NetTopologySuite, and ProjNET is functional.
+- Released v1.0.0: Core ZeroTouch integration between Dynamo, NetTopologySuite, and ProjNET is functional and published on GitHub.
 - Architecture documented in `docs/ARCHITECTURE.md`; full node catalog in `docs/NODES.md` (English, V1.0 state).
 - SDD active: specs **001** (V1.0), **002** (V1.1, RF-7.3 omitted), **003-geometry-operations** (V1.2, RF-1–RF-8), and **006** (V1.5, pending manual host verification) are implemented. Next wave (docs only): `004-layer-analysis` (V1.3), `005-io-universal-ux` (V1.4).
 - Implemented in V1.2 (Spec 003): validation (`IsValid`/`IsSimple`/`ValidationMessage`/`MakeValid`), `Simplify`/`SimplifyTopologyPreserving`/`Densify`, envelopes (`ConvexHull`/`EnvelopeRect`/`MinimumBoundingCircle`/`MinimumRotatedRectangle`), `Reverse`/`Normalize` (via `.Normalized()`)/`ClosestPoint`/`ShortestLine`, `Snap`/`SnapTo`/`OffsetCurve`/`Split`, batch statics (`UnaryUnion`, `LineMerge`, `NodeLines`, `Polygonize`), extended `Relations` (`Equals`, `EqualsExact`, `IsWithinDistance`, `Relate`), and `NtsPreparedGeometry`.
-- Tests: 349 passing, 0 failures, 0 warnings in `DynamoNTS.Tests` (`[Collection("WarningCapture")]` serializes global warning event tests).
+- Tests: 350 passing, 0 failures in `DynamoNTS.Tests` (`[Collection("WarningCapture")]` serializes global warning event tests).
 - Phase 2 (Dynamo to NTS geometry conversion tests) deferred: the test project must not instantiate `Autodesk.DesignScript.Geometry` types, so the new converter has no unit coverage yet.
 
 ## Decisions (and Why)
@@ -33,9 +33,11 @@ Project memory across sessions. Max ~50 lines: summarize or remove what is no lo
 - Iterate test fixes through full `dotnet test` runs; truncated CI output can hide the complete error list.
 - Pre-existing nullable warnings remain in `NtsGeometry.cs` (WrapGeometry calls), `NtsRecord.cs`, `KML.cs`, `Shapefile.cs`, plus one transitive `MSB3277` warning (`System.Windows.Interactivity` 4.0 vs 4.5) from `DynamoVisualProgramming.WpfUILibrary` 2.6.1.8786 / `Prism` 4.1.0.
 - `StageDynamoPackage` must carry `Condition="'$(TargetFramework)' != ''"` because `DynamoNTS.Dropdowns.csproj` uses plural `<TargetFrameworks>net48</TargetFrameworks>`.
+- GeoJSON parse fix: NTS `GeoJsonSerializer.Dimension` rejects 3→2, so never mutate the shared static setting; `GeoJSON.ParseGeoJson` uses `new GeoJsonReader(GeometryFactory.Default, null, dimension: 3)` per call. Regression tests in `GeoJsonTests` assert malformed JSON throws `JsonException` and dimension is unchanged.
 
 ## Next Steps
-- Manual Dynamo host verification for Spec 006 (copy `artifacts/DynamoNTS/` to `packages/`, verify `"Geometry Type"` node, hidden loose enum nodes, port dropdowns, save/reload persistence, and wiring into `FilterByGeometryType`).
+- Manual Dynamo host verification for Spec 006: package 1.0.0 installed in Civil 3D 2026 (`%APPDATA%\Autodesk\C3D 2026\Dynamo\3.7\packages\DynamoNTS`); verify `"Geometry Type"` node, hidden loose enum nodes, port dropdowns, save/reload persistence, and wiring into `FilterByGeometryType`.
 - Phase 2 (deferred): tests for Dynamo to NTS conversions (requires an abstraction seam; tests may not instantiate DesignScript types).
 - Next specs: resolve §9 open questions and implement `004-layer-analysis`, then `005-io-universal-ux` last.
+- Manual test assets live in `samples/manual-test/` (`README.md`, `gis/`, `dynamo/`, `output/`); graph 05 covers the fixed `GeoJSON.Read` path.
 - Clean up pre-existing nullable warnings in `NtsGeometry.cs`, `NtsRecord.cs`, `KML.cs`, `Shapefile.cs` (separate change).

@@ -4,12 +4,12 @@ using DynamoNTS.Geometry;
 using DynamoNTS.Projections;
 using NetTopologySuite.Features;
 using NetTopologySuite.IO;
-using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using NtsFactory = NetTopologySuite.Geometries.GeometryFactory;
 using NtsGeom = NetTopologySuite.Geometries.Geometry;
 
 namespace DynamoNTS.IO
@@ -274,24 +274,14 @@ namespace DynamoNTS.IO
         #region Internal Helpers
 
         /// <summary>
-        /// Parses GeoJSON with elevation enabled. The NTS reader drops Z unless the serializer dimension is 3,
-        /// and the static setting is restored afterwards so other GeoJSON consumers are not affected.
+        /// Parses GeoJSON with elevation enabled using a dedicated reader instance so the shared
+        /// static <see cref="GeoJsonSerializer.Dimension"/> setting is never modified.
         /// </summary>
         private static T ParseGeoJson<T>(string json) where T : class
         {
-            int previous = GeoJsonSerializer.Dimension;
-            GeoJsonSerializer.Dimension = 3;
-            try
-            {
-                var serializer = GeoJsonSerializer.Create();
-                using var jsonReader = new JsonTextReader(new StringReader(json));
-                return serializer.Deserialize<T>(jsonReader)
-                    ?? throw new InvalidOperationException("The GeoJSON text did not contain a geometry or FeatureCollection.");
-            }
-            finally
-            {
-                GeoJsonSerializer.Dimension = previous;
-            }
+            var reader = new GeoJsonReader(NtsFactory.Default, null, dimension: 3);
+            return reader.Read<T>(json)
+                ?? throw new InvalidOperationException("The GeoJSON text did not contain a geometry or FeatureCollection.");
         }
 
         private static NtsCoordinateSystem? ExtractEmbeddedCrs(string json, List<string> warnings)

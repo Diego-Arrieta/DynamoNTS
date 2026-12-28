@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>DynamoNTS Manual Test KML</name>
+    <Schema name="SiteSchema" id="SiteSchema">
+      <SimpleField name="Name" type="string" />
+      <SimpleField name="Category" type="string" />
+      <SimpleField name="Priority" type="int" />
+    </Schema>
+    <Placemark>
+      <name>KML Point 1</name>
+      <description>First manual test point</description>
+      <ExtendedData>
+        <SchemaData schemaUrl="#SiteSchema">
+          <SimpleData name="Name">KML Point 1</SimpleData>
+          <SimpleData name="Category">Point</SimpleData>
+          <SimpleData name="Priority">1</SimpleData>
+        </SchemaData>
+      </ExtendedData>
+      <Point>
+        <coordinates>-77.04,-12.05,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>KML Point 2</name>
+      <description>Second manual test point</description>
+      <ExtendedData>
+        <SchemaData schemaUrl="#SiteSchema">
+          <SimpleData name="Name">KML Point 2</SimpleData>
+          <SimpleData name="Category">Point</SimpleData>
+          <SimpleData name="Priority">2</SimpleData>
+        </SchemaData>
+      </ExtendedData>
+      <Point>
+        <coordinates>-77.02,-12.08,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>KML Line 1</name>
+      <description>Manual test line</description>
+      <ExtendedData>
+        <SchemaData schemaUrl="#SiteSchema">
+          <SimpleData name="Name">KML Line 1</SimpleData>
+          <SimpleData name="Category">Line</SimpleData>
+          <SimpleData name="Priority">3</SimpleData>
+        </SchemaData>
+      </ExtendedData>
+      <LineString>
+        <tessellate>1</tessellate>
+        <coordinates>-77.05,-12.06,0 -77.02,-12.02,0</coordinates>
+      </LineString>
+    </Placemark>
+    <Placemark>
+      <name>KML Polygon 1</name>
+      <description>Manual test polygon</description>
+      <ExtendedData>
+        <SchemaData schemaUrl="#SiteSchema">
+          <SimpleData name="Name">KML Polygon 1</SimpleData>
+          <SimpleData name="Category">Polygon</SimpleData>
+          <SimpleData name="Priority">4</SimpleData>
+        </SchemaData>
+      </ExtendedData>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-77.10,-12.10,0 -77.05,-12.10,0 -77.05,-12.05,0 -77.10,-12.05,0 -77.10,-12.10,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+  </Document>
+</kml>

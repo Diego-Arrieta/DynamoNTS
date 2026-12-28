@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="DynamoNTS manual test" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>DynamoNTS Manual Test GPX</name>
+  </metadata>
+  <wpt lat="-12.05" lon="-77.04">
+    <ele>154.0</ele>
+    <time>2026-01-15T12:00:00Z</time>
+    <name>GPX Waypoint 1</name>
+    <desc>First manual test waypoint</desc>
+  </wpt>
+  <wpt lat="-12.08" lon="-77.02">
+    <ele>45.0</ele>
+    <time>2026-01-15T12:05:00Z</time>
+    <name>GPX Waypoint 2</name>
+    <desc>Second manual test waypoint</desc>
+  </wpt>
+  <rte>
+    <name>GPX Route 1</name>
+    <desc>Manual test route</desc>
+    <rtept lat="-12.06" lon="-77.05">
+      <time>2026-01-15T12:10:00Z</time>
+    </rtept>
+    <rtept lat="-12.02" lon="-77.02">
+      <time>2026-01-15T12:15:00Z</time>
+    </rtept>
+  </rte>
+  <trk>
+    <name>GPX Track 1</name>
+    <desc>Manual test track</desc>
+    <trkseg>
+      <trkpt lat="-12.05" lon="-77.04">
+        <ele>154.0</ele>
+        <time>2026-01-15T12:20:00Z</time>
+      </trkpt>
+      <trkpt lat="-12.04" lon="-77.03">
+        <ele>120.0</ele>
+        <time>2026-01-15T12:25:00Z</time>
+      </trkpt>
+      <trkpt lat="-12.02" lon="-77.01">
+        <ele>80.0</ele>
+        <time>2026-01-15T12:30:00Z</time>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>

@@ -1,0 +1,1104 @@
+{
+    "Uuid":  "57698d71-fa1c-43c6-a5c2-fdf21a1be244",
+    "IsCustomNode":  false,
+    "Description":  "Converts two Dynamo points, buffers them, intersects them and returns Dynamo geometry.",
+    "Name":  "02_geometry_operations",
+    "ElementResolver":  {
+                            "ResolutionMap":  {
+
+                                              }
+                        },
+    "Inputs":  [
+
+               ],
+    "Outputs":  [
+
+                ],
+    "Nodes":  [
+                  {
+                      "ConcreteType":  "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+                      "Id":  "d5efd530f800482782f6051eaa2b9144",
+                      "NodeType":  "CodeBlockNode",
+                      "Inputs":  [
+
+                                 ],
+                      "Outputs":  [
+                                      {
+                                          "Id":  "cb0ffbead18d42e5915e8eefa3db2d61",
+                                          "Name":  "ax",
+                                          "Description":  "ax",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      },
+                                      {
+                                          "Id":  "d338ed6d458f488dad1774856366fcee",
+                                          "Name":  "ay",
+                                          "Description":  "ay",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      },
+                                      {
+                                          "Id":  "2a43b441f8d0424f9e7a2fdebbc7f684",
+                                          "Name":  "bx",
+                                          "Description":  "bx",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      },
+                                      {
+                                          "Id":  "9601a5cb3b0b44b9adf1d2c73d707439",
+                                          "Name":  "by",
+                                          "Description":  "by",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      },
+                                      {
+                                          "Id":  "d5e2dcb49593422c8e2c8b9ed2223bc6",
+                                          "Name":  "radiusA",
+                                          "Description":  "radiusA",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      },
+                                      {
+                                          "Id":  "41ed050ac98c477d952b5040cd439ab1",
+                                          "Name":  "radiusB",
+                                          "Description":  "radiusB",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      }
+                                  ],
+                      "Replication":  "Disabled",
+                      "Description":  "Allows for DesignScript code to be authored directly",
+                      "Code":  "ax = 0.0;\nay = 0.0;\nbx = 3.0;\nby = 0.0;\nradiusA = 2.0;\nradiusB = 1.5;"
+                  },
+                  {
+                      "ConcreteType":  "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+                      "Id":  "f2364a18756c44f299dd2a57f14ded3a",
+                      "NodeType":  "FunctionNode",
+                      "Inputs":  [
+                                     {
+                                         "Id":  "0003f0d6cde642139ccb32fc57ee6678",
+                                         "Name":  "x",
+                                         "Description":  "X coordinate.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     },
+                                     {
+                                         "Id":  "9e60bd7e5f4642809386e11ec2314c93",
+                                         "Name":  "y",
+                                         "Description":  "Y coordinate.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     }
+                                 ],
+                      "Outputs":  [
+                                      {
+                                          "Id":  "b8d7935e106445ffb1cc9b98007e4d48",
+                                          "Name":  "Point",
+                                          "Description":  "The created point.",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      }
+                                  ],
+                      "FunctionSignature":  "Autodesk.DesignScript.Geometry.Point.ByCoordinates@double,double",
+                      "Replication":  "Auto",
+                      "Description":  "Creates a point from X and Y coordinates."
+                  },
+                  {
+                      "ConcreteType":  "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+                      "Id":  "59d4bccd0807495099a8ff9ece578952",
+                      "NodeType":  "FunctionNode",
+                      "Inputs":  [
+                                     {
+                                         "Id":  "1353256632a44df2990178275bc950a8",
+                                         "Name":  "x",
+                                         "Description":  "X coordinate.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     },
+                                     {
+                                         "Id":  "0dd2a1c5435b47d3b1bc1123cf4df53d",
+                                         "Name":  "y",
+                                         "Description":  "Y coordinate.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     }
+                                 ],
+                      "Outputs":  [
+                                      {
+                                          "Id":  "d431efa07c694a93aa3a267f9627430e",
+                                          "Name":  "Point",
+                                          "Description":  "The created point.",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      }
+                                  ],
+                      "FunctionSignature":  "Autodesk.DesignScript.Geometry.Point.ByCoordinates@double,double",
+                      "Replication":  "Auto",
+                      "Description":  "Creates a point from X and Y coordinates."
+                  },
+                  {
+                      "ConcreteType":  "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+                      "Id":  "b385d5b5c8fc41ddbbcb3438489c5a79",
+                      "NodeType":  "FunctionNode",
+                      "Inputs":  [
+                                     {
+                                         "Id":  "0ec6df9d688b442b8b12498bded382db",
+                                         "Name":  "geometry",
+                                         "Description":  "Dynamo geometry to convert.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     },
+                                     {
+                                         "Id":  "6716c81f11604075b489713323e4fc5f",
+                                         "Name":  "keepZ",
+                                         "Description":  "Preserve elevation.",
+                                         "UsingDefaultValue":  true,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     },
+                                     {
+                                         "Id":  "3ad6affd17d2408fa60b1441350b6d6b",
+                                         "Name":  "curveTolerance",
+                                         "Description":  "Curve tessellation tolerance.",
+                                         "UsingDefaultValue":  true,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     }
+                                 ],
+                      "Outputs":  [
+                                      {
+                                          "Id":  "4272323ecaa9448095f294156f86b4c2",
+                                          "Name":  "geometry",
+                                          "Description":  "The topological geometry.",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      }
+                                  ],
+                      "FunctionSignature":  "DynamoNTS.Geometry.NtsGeometry.ByDynamoGeometry@var,bool,double",
+                      "Replication":  "Auto",
+                      "Description":  "Converts a Dynamo geometry into topology."
+                  },
+                  {
+                      "ConcreteType":  "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+                      "Id":  "f285c2fa4b764397bea9c6fe93d8064e",
+                      "NodeType":  "FunctionNode",
+                      "Inputs":  [
+                                     {
+                                         "Id":  "17d0c8a05dd64e4eb7a0bfa747bcfbb2",
+                                         "Name":  "geometry",
+                                         "Description":  "Dynamo geometry to convert.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     },
+                                     {
+                                         "Id":  "1700a1815d46480eaed2546412a623a8",
+                                         "Name":  "keepZ",
+                                         "Description":  "Preserve elevation.",
+                                         "UsingDefaultValue":  true,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     },
+                                     {
+                                         "Id":  "a30816720d9b4a74a17f8e10c626c264",
+                                         "Name":  "curveTolerance",
+                                         "Description":  "Curve tessellation tolerance.",
+                                         "UsingDefaultValue":  true,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     }
+                                 ],
+                      "Outputs":  [
+                                      {
+                                          "Id":  "7bf1f01eba1a40138f73542e8ec370bb",
+                                          "Name":  "geometry",
+                                          "Description":  "The topological geometry.",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      }
+                                  ],
+                      "FunctionSignature":  "DynamoNTS.Geometry.NtsGeometry.ByDynamoGeometry@var,bool,double",
+                      "Replication":  "Auto",
+                      "Description":  "Converts a Dynamo geometry into topology."
+                  },
+                  {
+                      "ConcreteType":  "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+                      "Id":  "744df4c409f34d23a23f99b530090862",
+                      "NodeType":  "FunctionNode",
+                      "Inputs":  [
+                                     {
+                                         "Id":  "39b81f770cbe45bfa6472cfe361b5453",
+                                         "Name":  "ntsGeometry",
+                                         "Description":  "DynamoNTS.Geometry.NtsGeometry instance.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     },
+                                     {
+                                         "Id":  "6926a29545f94ea5bc5fbff20f4276f6",
+                                         "Name":  "distance",
+                                         "Description":  "Buffer distance.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     }
+                                 ],
+                      "Outputs":  [
+                                      {
+                                          "Id":  "0e1030bf177e4b5da414a63abe9803f6",
+                                          "Name":  "NtsGeometry",
+                                          "Description":  "The resulting buffered polygon geometry.",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      }
+                                  ],
+                      "FunctionSignature":  "DynamoNTS.Geometry.NtsGeometry.Buffer@double",
+                      "Replication":  "Auto",
+                      "Description":  "Buffers a geometry by a distance."
+                  },
+                  {
+                      "ConcreteType":  "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+                      "Id":  "88a3c24d194444a4b6716288aa371e61",
+                      "NodeType":  "FunctionNode",
+                      "Inputs":  [
+                                     {
+                                         "Id":  "da3fdbc3e3b241cabc0eebf9b8845784",
+                                         "Name":  "ntsGeometry",
+                                         "Description":  "DynamoNTS.Geometry.NtsGeometry instance.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     },
+                                     {
+                                         "Id":  "d76ac2ca2c3f44669a42238ec60dfe70",
+                                         "Name":  "distance",
+                                         "Description":  "Buffer distance.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     }
+                                 ],
+                      "Outputs":  [
+                                      {
+                                          "Id":  "d387c511d15f4b2eb52d28e0379b7c1a",
+                                          "Name":  "NtsGeometry",
+                                          "Description":  "The resulting buffered polygon geometry.",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      }
+                                  ],
+                      "FunctionSignature":  "DynamoNTS.Geometry.NtsGeometry.Buffer@double",
+                      "Replication":  "Auto",
+                      "Description":  "Buffers a geometry by a distance."
+                  },
+                  {
+                      "ConcreteType":  "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+                      "Id":  "99f6da2aabfb44e4922a4bcd3cbdef38",
+                      "NodeType":  "FunctionNode",
+                      "Inputs":  [
+                                     {
+                                         "Id":  "36330063112542f3917bbae674977708",
+                                         "Name":  "ntsGeometry",
+                                         "Description":  "DynamoNTS.Geometry.NtsGeometry instance.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     },
+                                     {
+                                         "Id":  "232ab7f7bb5b4e1ab4cafd357a6f1f01",
+                                         "Name":  "other",
+                                         "Description":  "Other geometry.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     }
+                                 ],
+                      "Outputs":  [
+                                      {
+                                          "Id":  "c085c4a31c814e73ac1d762f611dd451",
+                                          "Name":  "NtsGeometry",
+                                          "Description":  "The resulting intersection geometry.",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      }
+                                  ],
+                      "FunctionSignature":  "DynamoNTS.Geometry.NtsGeometry.Intersection@DynamoNTS.Geometry.NtsGeometry",
+                      "Replication":  "Auto",
+                      "Description":  "Computes the geometric intersection."
+                  },
+                  {
+                      "ConcreteType":  "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+                      "Id":  "6b8b239bacf345efbef630bc90e4f07a",
+                      "NodeType":  "FunctionNode",
+                      "Inputs":  [
+                                     {
+                                         "Id":  "9f592f32780440c9a3c6dfe0dec1ab21",
+                                         "Name":  "a",
+                                         "Description":  "First geometry.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     },
+                                     {
+                                         "Id":  "d6d2158c4e83414f8b4d9e6edeb3fa56",
+                                         "Name":  "b",
+                                         "Description":  "Second geometry.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     }
+                                 ],
+                      "Outputs":  [
+                                      {
+                                          "Id":  "dd6669324e1447eb90d6968d07c1ac62",
+                                          "Name":  "bool",
+                                          "Description":  "True if the geometries intersect.",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      }
+                                  ],
+                      "FunctionSignature":  "DynamoNTS.Analysis.Relations.Intersects@DynamoNTS.Geometry.NtsGeometry,DynamoNTS.Geometry.NtsGeometry",
+                      "Replication":  "Auto",
+                      "Description":  "Tests whether two geometries intersect."
+                  },
+                  {
+                      "ConcreteType":  "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+                      "Id":  "1de32c43fc5b47c5a10cfbbc7a2016ec",
+                      "NodeType":  "FunctionNode",
+                      "Inputs":  [
+                                     {
+                                         "Id":  "a276d9944b664510b5eec5f9b0f1f7f2",
+                                         "Name":  "ntsGeometry",
+                                         "Description":  "DynamoNTS.Geometry.NtsGeometry instance.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     },
+                                     {
+                                         "Id":  "2eda851fdf47470895b925424f9529db",
+                                         "Name":  "other",
+                                         "Description":  "Other geometry.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     }
+                                 ],
+                      "Outputs":  [
+                                      {
+                                          "Id":  "2a04a9601f744a2e9a8d384aa7368654",
+                                          "Name":  "double",
+                                          "Description":  "Minimum Euclidean distance.",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      }
+                                  ],
+                      "FunctionSignature":  "DynamoNTS.Geometry.NtsGeometry.DistanceTo@DynamoNTS.Geometry.NtsGeometry",
+                      "Replication":  "Auto",
+                      "Description":  "Returns the distance to another geometry."
+                  },
+                  {
+                      "ConcreteType":  "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+                      "Id":  "43c92349ac664b529c3a1f030abfce0d",
+                      "NodeType":  "FunctionNode",
+                      "Inputs":  [
+                                     {
+                                         "Id":  "5e546d7f02aa4fb9a243c9d509ddaf73",
+                                         "Name":  "ntsGeometry",
+                                         "Description":  "DynamoNTS.Geometry.NtsGeometry instance.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     }
+                                 ],
+                      "Outputs":  [
+                                      {
+                                          "Id":  "449c057eae474ecdb2933dfbb77dc904",
+                                          "Name":  "geometry",
+                                          "Description":  "Dynamo geometry.",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      }
+                                  ],
+                      "FunctionSignature":  "DynamoNTS.Geometry.NtsGeometry.ToDynamo",
+                      "Replication":  "Auto",
+                      "Description":  "Converts topological geometry back to Dynamo geometry."
+                  },
+                  {
+                      "ConcreteType":  "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+                      "Id":  "fd60a5a3c3b14e9c9389db894b0fc176",
+                      "NodeType":  "FunctionNode",
+                      "Inputs":  [
+                                     {
+                                         "Id":  "b65cb16b465e47c79750fee0707277be",
+                                         "Name":  "ntsGeometry",
+                                         "Description":  "DynamoNTS.Geometry.NtsGeometry instance.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     }
+                                 ],
+                      "Outputs":  [
+                                      {
+                                          "Id":  "f2bec5b27c8a4f9ca37f71c29640b24b",
+                                          "Name":  "geometry",
+                                          "Description":  "Dynamo geometry.",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      }
+                                  ],
+                      "FunctionSignature":  "DynamoNTS.Geometry.NtsGeometry.ToDynamo",
+                      "Replication":  "Auto",
+                      "Description":  "Converts topological geometry back to Dynamo geometry."
+                  },
+                  {
+                      "ConcreteType":  "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+                      "Id":  "c519bbd19fbf4e05b34889db752effe4",
+                      "NodeType":  "FunctionNode",
+                      "Inputs":  [
+                                     {
+                                         "Id":  "aada1b5739e04865b0a2dd14a877445b",
+                                         "Name":  "ntsGeometry",
+                                         "Description":  "DynamoNTS.Geometry.NtsGeometry instance.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     }
+                                 ],
+                      "Outputs":  [
+                                      {
+                                          "Id":  "545ed2ce9b1f406cb81858d1775338c1",
+                                          "Name":  "geometry",
+                                          "Description":  "Dynamo geometry.",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      }
+                                  ],
+                      "FunctionSignature":  "DynamoNTS.Geometry.NtsGeometry.ToDynamo",
+                      "Replication":  "Auto",
+                      "Description":  "Converts topological geometry back to Dynamo geometry."
+                  },
+                  {
+                      "ConcreteType":  "CoreNodeModels.Watch, CoreNodeModels",
+                      "WatchWidth":  320,
+                      "WatchHeight":  180,
+                      "Id":  "dfc522fbad1946e1aa84bb9b5aa58612",
+                      "NodeType":  "ExtensionNode",
+                      "Inputs":  [
+                                     {
+                                         "Id":  "dba201e0e49d48c1b5a76ee645b66abf",
+                                         "Name":  "",
+                                         "Description":  "Object to visualize.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     }
+                                 ],
+                      "Outputs":  [
+                                      {
+                                          "Id":  "2d20d71192354aaeb3b2368e9687ff7c",
+                                          "Name":  "",
+                                          "Description":  "Visualizes the input of the node.",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      }
+                                  ],
+                      "Replication":  "Disabled",
+                      "Description":  "Visualizes the input of the node"
+                  },
+                  {
+                      "ConcreteType":  "CoreNodeModels.Watch, CoreNodeModels",
+                      "WatchWidth":  320,
+                      "WatchHeight":  180,
+                      "Id":  "99956fd552dd417883a287b992b76331",
+                      "NodeType":  "ExtensionNode",
+                      "Inputs":  [
+                                     {
+                                         "Id":  "97c49490aaef423188f426fdd4afccc3",
+                                         "Name":  "",
+                                         "Description":  "Object to visualize.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     }
+                                 ],
+                      "Outputs":  [
+                                      {
+                                          "Id":  "bfd4f040ab6b4cc0b18c5480b58923b9",
+                                          "Name":  "",
+                                          "Description":  "Visualizes the input of the node.",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      }
+                                  ],
+                      "Replication":  "Disabled",
+                      "Description":  "Visualizes the input of the node"
+                  },
+                  {
+                      "ConcreteType":  "CoreNodeModels.Watch, CoreNodeModels",
+                      "WatchWidth":  320,
+                      "WatchHeight":  180,
+                      "Id":  "b0d122eecd9c41cab10f77c5e9fe7fc2",
+                      "NodeType":  "ExtensionNode",
+                      "Inputs":  [
+                                     {
+                                         "Id":  "0332aa62564c44709f4fea2d1f8306dd",
+                                         "Name":  "",
+                                         "Description":  "Object to visualize.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     }
+                                 ],
+                      "Outputs":  [
+                                      {
+                                          "Id":  "a7544cef350f4ff1a99e5639660410c2",
+                                          "Name":  "",
+                                          "Description":  "Visualizes the input of the node.",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      }
+                                  ],
+                      "Replication":  "Disabled",
+                      "Description":  "Visualizes the input of the node"
+                  },
+                  {
+                      "ConcreteType":  "CoreNodeModels.Watch, CoreNodeModels",
+                      "WatchWidth":  320,
+                      "WatchHeight":  180,
+                      "Id":  "f005727c30884d18ac2ad0d0dab0a202",
+                      "NodeType":  "ExtensionNode",
+                      "Inputs":  [
+                                     {
+                                         "Id":  "50a08f5530c74dee85a391a256d7fbbe",
+                                         "Name":  "",
+                                         "Description":  "Object to visualize.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     }
+                                 ],
+                      "Outputs":  [
+                                      {
+                                          "Id":  "65ba61e434e44e549f25283895550bc4",
+                                          "Name":  "",
+                                          "Description":  "Visualizes the input of the node.",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      }
+                                  ],
+                      "Replication":  "Disabled",
+                      "Description":  "Visualizes the input of the node"
+                  },
+                  {
+                      "ConcreteType":  "CoreNodeModels.Watch, CoreNodeModels",
+                      "WatchWidth":  320,
+                      "WatchHeight":  180,
+                      "Id":  "f4d20a3082cd47dda06e3b1e7a4996e7",
+                      "NodeType":  "ExtensionNode",
+                      "Inputs":  [
+                                     {
+                                         "Id":  "d4194e863d294e40994d7a3f9252e313",
+                                         "Name":  "",
+                                         "Description":  "Object to visualize.",
+                                         "UsingDefaultValue":  false,
+                                         "Level":  2,
+                                         "UseLevels":  false,
+                                         "KeepListStructure":  false
+                                     }
+                                 ],
+                      "Outputs":  [
+                                      {
+                                          "Id":  "7ad08b4a0f2a40599564f290b1c8318d",
+                                          "Name":  "",
+                                          "Description":  "Visualizes the input of the node.",
+                                          "UsingDefaultValue":  false,
+                                          "Level":  2,
+                                          "UseLevels":  false,
+                                          "KeepListStructure":  false
+                                      }
+                                  ],
+                      "Replication":  "Disabled",
+                      "Description":  "Visualizes the input of the node"
+                  }
+              ],
+    "Connectors":  [
+                       {
+                           "Start":  "cb0ffbead18d42e5915e8eefa3db2d61",
+                           "End":  "0003f0d6cde642139ccb32fc57ee6678",
+                           "Id":  "6d8422763d114c7a885530b4829b0513",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "d338ed6d458f488dad1774856366fcee",
+                           "End":  "9e60bd7e5f4642809386e11ec2314c93",
+                           "Id":  "b02b2c6a93dc47fd9e8ffae27f9b602e",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "2a43b441f8d0424f9e7a2fdebbc7f684",
+                           "End":  "1353256632a44df2990178275bc950a8",
+                           "Id":  "d0ed2555478c445485fd6f3cd466b7b8",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "9601a5cb3b0b44b9adf1d2c73d707439",
+                           "End":  "0dd2a1c5435b47d3b1bc1123cf4df53d",
+                           "Id":  "6c77a0c28e174b918b7b9d9d8ac081a3",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "b8d7935e106445ffb1cc9b98007e4d48",
+                           "End":  "0ec6df9d688b442b8b12498bded382db",
+                           "Id":  "cccb56b49e294c8caba0b1082e2077cd",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "d431efa07c694a93aa3a267f9627430e",
+                           "End":  "17d0c8a05dd64e4eb7a0bfa747bcfbb2",
+                           "Id":  "7c7edfde38234ab1a815697c1b83e450",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "4272323ecaa9448095f294156f86b4c2",
+                           "End":  "39b81f770cbe45bfa6472cfe361b5453",
+                           "Id":  "a654f554929c460f87ec89d2f53cf274",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "d5e2dcb49593422c8e2c8b9ed2223bc6",
+                           "End":  "6926a29545f94ea5bc5fbff20f4276f6",
+                           "Id":  "30d01e89739d44509822701efc752212",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "7bf1f01eba1a40138f73542e8ec370bb",
+                           "End":  "da3fdbc3e3b241cabc0eebf9b8845784",
+                           "Id":  "0db59e3d81c84554a485af839a32d6e8",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "41ed050ac98c477d952b5040cd439ab1",
+                           "End":  "d76ac2ca2c3f44669a42238ec60dfe70",
+                           "Id":  "d61754639d6c44029b547756d0f80665",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "0e1030bf177e4b5da414a63abe9803f6",
+                           "End":  "36330063112542f3917bbae674977708",
+                           "Id":  "ee2bfbff78494c9b872952a160e3e42e",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "d387c511d15f4b2eb52d28e0379b7c1a",
+                           "End":  "232ab7f7bb5b4e1ab4cafd357a6f1f01",
+                           "Id":  "d86fb116c8db4925b58088ea0854d639",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "0e1030bf177e4b5da414a63abe9803f6",
+                           "End":  "9f592f32780440c9a3c6dfe0dec1ab21",
+                           "Id":  "3253d41e09a94cf8999425776dd2b585",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "d387c511d15f4b2eb52d28e0379b7c1a",
+                           "End":  "d6d2158c4e83414f8b4d9e6edeb3fa56",
+                           "Id":  "741572567e7540998a05422a22945598",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "4272323ecaa9448095f294156f86b4c2",
+                           "End":  "a276d9944b664510b5eec5f9b0f1f7f2",
+                           "Id":  "2c1700954edb49ada22456161f98e2dc",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "7bf1f01eba1a40138f73542e8ec370bb",
+                           "End":  "2eda851fdf47470895b925424f9529db",
+                           "Id":  "f3370f45a7fb4e36a6ab0064942f94f7",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "0e1030bf177e4b5da414a63abe9803f6",
+                           "End":  "5e546d7f02aa4fb9a243c9d509ddaf73",
+                           "Id":  "40d989a0ed5e4b1eb9db33d76b261e19",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "d387c511d15f4b2eb52d28e0379b7c1a",
+                           "End":  "b65cb16b465e47c79750fee0707277be",
+                           "Id":  "935cc7e707514d1bbe52bd6ae0b4d2b7",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "c085c4a31c814e73ac1d762f611dd451",
+                           "End":  "aada1b5739e04865b0a2dd14a877445b",
+                           "Id":  "d03eacf336314864bae91df4c89fd4b4",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "2a04a9601f744a2e9a8d384aa7368654",
+                           "End":  "dba201e0e49d48c1b5a76ee645b66abf",
+                           "Id":  "06736dfff63740b6b572d389d105be0a",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "449c057eae474ecdb2933dfbb77dc904",
+                           "End":  "97c49490aaef423188f426fdd4afccc3",
+                           "Id":  "98f96f57576f4a658f1e4e8f73956c8b",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "f2bec5b27c8a4f9ca37f71c29640b24b",
+                           "End":  "0332aa62564c44709f4fea2d1f8306dd",
+                           "Id":  "6cd742c92ae34e91bfaecc8019ed5a88",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "545ed2ce9b1f406cb81858d1775338c1",
+                           "End":  "50a08f5530c74dee85a391a256d7fbbe",
+                           "Id":  "47823e7ac5d84d989ce124b046650bc3",
+                           "IsHidden":  "False"
+                       },
+                       {
+                           "Start":  "dd6669324e1447eb90d6968d07c1ac62",
+                           "End":  "d4194e863d294e40994d7a3f9252e313",
+                           "Id":  "3ec795a4f5014dd286c077500815c5bf",
+                           "IsHidden":  "False"
+                       }
+                   ],
+    "Dependencies":  [
+
+                     ],
+    "NodeLibraryDependencies":  [
+                                    {
+                                        "Name":  "DynamoNTS",
+                                        "Version":  "1.0.0",
+                                        "ReferenceType":  "Package",
+                                        "Nodes":  [
+                                                      "b385d5b5c8fc41ddbbcb3438489c5a79",
+                                                      "f285c2fa4b764397bea9c6fe93d8064e",
+                                                      "744df4c409f34d23a23f99b530090862",
+                                                      "88a3c24d194444a4b6716288aa371e61",
+                                                      "99f6da2aabfb44e4922a4bcd3cbdef38",
+                                                      "6b8b239bacf345efbef630bc90e4f07a",
+                                                      "1de32c43fc5b47c5a10cfbbc7a2016ec",
+                                                      "43c92349ac664b529c3a1f030abfce0d",
+                                                      "fd60a5a3c3b14e9c9389db894b0fc176",
+                                                      "c519bbd19fbf4e05b34889db752effe4"
+                                                  ]
+                                    }
+                                ],
+    "EnableLegacyPolyCurveBehavior":  false,
+    "Thumbnail":  "",
+    "GraphDocumentationURL":  null,
+    "ExtensionWorkspaceData":  [
+                                   {
+                                       "ExtensionGuid":  "28992e1d-abb9-417f-8b1b-05e053bee670",
+                                       "Name":  "Properties",
+                                       "Version":  "4.1",
+                                       "Data":  {
+
+                                                }
+                                   }
+                               ],
+    "Author":  "DynamoNTS manual test",
+    "Linting":  {
+                    "activeLinter":  "None",
+                    "activeLinterId":  "7b75fb44-43fd-4631-a878-29f4d5d8399a",
+                    "warningCount":  0,
+                    "errorCount":  0
+                },
+    "Bindings":  [
+
+                 ],
+    "View":  {
+                 "Dynamo":  {
+                                "ScaleFactor":  1,
+                                "HasRunWithoutCrash":  false,
+                                "IsVisibleInDynamoLibrary":  true,
+                                "Version":  "3.7.0.11777",
+                                "RunType":  "Manual",
+                                "RunPeriod":  "1000"
+                            },
+                 "Camera":  {
+                                "Name":  "_Background Preview",
+                                "EyeX":  -16.965513229370117,
+                                "EyeY":  24.341577529907227,
+                                "EyeZ":  50.649433135986328,
+                                "LookX":  12.444104194641113,
+                                "LookY":  -13.011065483093262,
+                                "LookZ":  -58.544906616210938,
+                                "UpX":  -0.081237569451332092,
+                                "UpY":  0.9205048680305481,
+                                "UpZ":  0.3821927011013031
+                            },
+                 "ConnectorPins":  [
+
+                                   ],
+                 "NodeViews":  [
+                                   {
+                                       "Id":  "d5efd530f800482782f6051eaa2b9144",
+                                       "Name":  "Code Block",
+                                       "IsSetAsInput":  false,
+                                       "IsSetAsOutput":  false,
+                                       "Excluded":  false,
+                                       "ShowGeometry":  true,
+                                       "X":  0,
+                                       "Y":  0
+                                   },
+                                   {
+                                       "Id":  "f2364a18756c44f299dd2a57f14ded3a",
+                                       "Name":  "Point.ByCoordinates",
+                                       "IsSetAsInput":  false,
+                                       "IsSetAsOutput":  false,
+                                       "Excluded":  false,
+                                       "ShowGeometry":  true,
+                                       "X":  280,
+                                       "Y":  "-120"
+                                   },
+                                   {
+                                       "Id":  "59d4bccd0807495099a8ff9ece578952",
+                                       "Name":  "Point.ByCoordinates",
+                                       "IsSetAsInput":  false,
+                                       "IsSetAsOutput":  false,
+                                       "Excluded":  false,
+                                       "ShowGeometry":  true,
+                                       "X":  280,
+                                       "Y":  140
+                                   },
+                                   {
+                                       "Id":  "b385d5b5c8fc41ddbbcb3438489c5a79",
+                                       "Name":  "NtsGeometry.ByDynamoGeometry",
+                                       "IsSetAsInput":  false,
+                                       "IsSetAsOutput":  false,
+                                       "Excluded":  false,
+                                       "ShowGeometry":  true,
+                                       "X":  620,
+                                       "Y":  "-120"
+                                   },
+                                   {
+                                       "Id":  "f285c2fa4b764397bea9c6fe93d8064e",
+                                       "Name":  "NtsGeometry.ByDynamoGeometry",
+                                       "IsSetAsInput":  false,
+                                       "IsSetAsOutput":  false,
+                                       "Excluded":  false,
+                                       "ShowGeometry":  true,
+                                       "X":  620,
+                                       "Y":  140
+                                   },
+                                   {
+                                       "Id":  "744df4c409f34d23a23f99b530090862",
+                                       "Name":  "NtsGeometry.Buffer",
+                                       "IsSetAsInput":  false,
+                                       "IsSetAsOutput":  false,
+                                       "Excluded":  false,
+                                       "ShowGeometry":  true,
+                                       "X":  960,
+                                       "Y":  "-120"
+                                   },
+                                   {
+                                       "Id":  "88a3c24d194444a4b6716288aa371e61",
+                                       "Name":  "NtsGeometry.Buffer",
+                                       "IsSetAsInput":  false,
+                                       "IsSetAsOutput":  false,
+                                       "Excluded":  false,
+                                       "ShowGeometry":  true,
+                                       "X":  960,
+                                       "Y":  140
+                                   },
+                                   {
+                                       "Id":  "99f6da2aabfb44e4922a4bcd3cbdef38",
+                                       "Name":  "NtsGeometry.Intersection",
+                                       "IsSetAsInput":  false,
+                                       "IsSetAsOutput":  false,
+                                       "Excluded":  false,
+                                       "ShowGeometry":  true,
+                                       "X":  1300,
+                                       "Y":  0
+                                   },
+                                   {
+                                       "Id":  "6b8b239bacf345efbef630bc90e4f07a",
+                                       "Name":  "Relations.Intersects",
+                                       "IsSetAsInput":  false,
+                                       "IsSetAsOutput":  false,
+                                       "Excluded":  false,
+                                       "ShowGeometry":  true,
+                                       "X":  1300,
+                                       "Y":  280
+                                   },
+                                   {
+                                       "Id":  "1de32c43fc5b47c5a10cfbbc7a2016ec",
+                                       "Name":  "NtsGeometry.DistanceTo",
+                                       "IsSetAsInput":  false,
+                                       "IsSetAsOutput":  false,
+                                       "Excluded":  false,
+                                       "ShowGeometry":  true,
+                                       "X":  1300,
+                                       "Y":  "-280"
+                                   },
+                                   {
+                                       "Id":  "43c92349ac664b529c3a1f030abfce0d",
+                                       "Name":  "NtsGeometry.ToDynamo",
+                                       "IsSetAsInput":  false,
+                                       "IsSetAsOutput":  false,
+                                       "Excluded":  false,
+                                       "ShowGeometry":  true,
+                                       "X":  1640,
+                                       "Y":  "-200"
+                                   },
+                                   {
+                                       "Id":  "fd60a5a3c3b14e9c9389db894b0fc176",
+                                       "Name":  "NtsGeometry.ToDynamo",
+                                       "IsSetAsInput":  false,
+                                       "IsSetAsOutput":  false,
+                                       "Excluded":  false,
+                                       "ShowGeometry":  true,
+                                       "X":  1640,
+                                       "Y":  20
+                                   },
+                                   {
+                                       "Id":  "c519bbd19fbf4e05b34889db752effe4",
+                                       "Name":  "NtsGeometry.ToDynamo",
+                                       "IsSetAsInput":  false,
+                                       "IsSetAsOutput":  false,
+                                       "Excluded":  false,
+                                       "ShowGeometry":  true,
+                                       "X":  1640,
+                                       "Y":  240
+                                   },
+                                   {
+                                       "Id":  "dfc522fbad1946e1aa84bb9b5aa58612",
+                                       "Name":  "Watch",
+                                       "IsSetAsInput":  false,
+                                       "IsSetAsOutput":  false,
+                                       "Excluded":  false,
+                                       "ShowGeometry":  true,
+                                       "X":  1960,
+                                       "Y":  "-280"
+                                   },
+                                   {
+                                       "Id":  "99956fd552dd417883a287b992b76331",
+                                       "Name":  "Watch",
+                                       "IsSetAsInput":  false,
+                                       "IsSetAsOutput":  false,
+                                       "Excluded":  false,
+                                       "ShowGeometry":  true,
+                                       "X":  1960,
+                                       "Y":  "-200"
+                                   },
+                                   {
+                                       "Id":  "b0d122eecd9c41cab10f77c5e9fe7fc2",
+                                       "Name":  "Watch",
+                                       "IsSetAsInput":  false,
+                                       "IsSetAsOutput":  false,
+                                       "Excluded":  false,
+                                       "ShowGeometry":  true,
+                                       "X":  1960,
+                                       "Y":  20
+                                   },
+                                   {
+                                       "Id":  "f005727c30884d18ac2ad0d0dab0a202",
+                                       "Name":  "Watch",
+                                       "IsSetAsInput":  false,
+                                       "IsSetAsOutput":  false,
+                                       "Excluded":  false,
+                                       "ShowGeometry":  true,
+                                       "X":  1960,
+                                       "Y":  240
+                                   },
+                                   {
+                                       "Id":  "f4d20a3082cd47dda06e3b1e7a4996e7",
+                                       "Name":  "Watch",
+                                       "IsSetAsInput":  false,
+                                       "IsSetAsOutput":  false,
+                                       "Excluded":  false,
+                                       "ShowGeometry":  true,
+                                       "X":  1960,
+                                       "Y":  460
+                                   }
+                               ],
+                 "Annotations":  [
+
+                                 ],
+                 "X":  0,
+                 "Y":  0,
+                 "Zoom":  1
+             }
+}

@@ -1,0 +1,59 @@
+{
+  "type": "FeatureCollection",
+  "name": "polygons_wgs84",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::4326"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "LimaMetro",
+        "Kind": "Metro",
+        "Population": 9751717
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-77.15, -12.15],
+            [-76.95, -12.15],
+            [-76.95, -11.95],
+            [-77.15, -11.95],
+            [-77.15, -12.15]
+          ],
+          [
+            [-77.10, -12.10],
+            [-77.00, -12.10],
+            [-77.00, -12.00],
+            [-77.10, -12.00],
+            [-77.10, -12.10]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Callao",
+        "Kind": "Port",
+        "Population": 1300000
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-77.20, -12.30],
+            [-77.10, -12.30],
+            [-77.10, -12.20],
+            [-77.20, -12.20],
+            [-77.20, -12.30]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "type": "FeatureCollection",
+  "name": "mixed_features",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::4326"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Point A",
+        "Kind": "Point",
+        "Score": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-77.04, -12.05]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Line A",
+        "Kind": "Line",
+        "Score": 20
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-77.05, -12.06],
+          [-77.02, -12.02]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Polygon A",
+        "Kind": "Area",
+        "Score": 30
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-77.08, -12.08],
+            [-77.03, -12.08],
+            [-77.03, -12.03],
+            [-77.08, -12.03],
+            [-77.08, -12.08]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Polygon B",
+        "Kind": "Area",
+        "Score": 40
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-77.02, -12.09],
+            [-76.98, -12.09],
+            [-76.98, -12.05],
+            [-77.02, -12.05],
+            [-77.02, -12.09]
+          ]
+        ]
+      }
+    }
+  ]
+}

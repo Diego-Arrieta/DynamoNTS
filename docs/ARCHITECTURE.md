@@ -155,7 +155,7 @@ This method is the extension seam for any new geometry wrapper.
 - `CoordinateDimension` is `3` when `HasZ`, otherwise `2`.
 - `Force2D()` clones the geometry and writes `NaN` into Z through a filter.
 - Create nodes use an explicit `keepZ` flag where elevation is optional. Defaults are generally 2D.
-- GeoJSON elevation (V1.0): the NTS GeoJSON reader drops Z unless `GeoJsonSerializer.Dimension` is 3. `GeoJSON.ParseGeoJson` sets it for the parse and restores the previous value. The writer sets `Dimension = 3` only when the geometry or layer is 3D. Public accessors such as `NtsPoint.Z` still map `NaN` to `0` for planar points.
+- GeoJSON elevation (V1.0): the NTS GeoJSON reader drops Z unless the serializer dimension is 3. `GeoJSON.ParseGeoJson` uses a dedicated `GeoJsonReader` instance constructed with dimension 3 instead of mutating the shared static `GeoJsonSerializer.Dimension`. The writer sets `Dimension = 3` only when the geometry or layer is 3D. Public accessors such as `NtsPoint.Z` still map `NaN` to `0` for planar points.
 
 ## 6. Data Module
 
