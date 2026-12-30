@@ -53,7 +53,7 @@
                                   ],
                       "Replication":  "Disabled",
                       "Description":  "Allows for DesignScript code to be authored directly",
-                      "Code":  "kmlPath = \"C:/Users/User/source/repos/DynamoNTS/samples/manual-test/gis/sample.kml\";\noutPath = \"C:/Users/User/source/repos/DynamoNTS/samples/manual-test/output/kml_polygons_out.geojson\";\noverwrite = true;"
+                      "Code":  "kmlPath = \"C:/Users/User/source/repos/DynamoGIS/samples/manual-test/gis/sample.kml\";\noutPath = \"C:/Users/User/source/repos/DynamoGIS/samples/manual-test/output/kml_polygons_out.geojson\";\noverwrite = true;"
                   },
                   {
                       "ConcreteType":  "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
@@ -108,12 +108,12 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.IO.KML.Read@string,DynamoNTS.Projections.NtsCoordinateSystem,DynamoNTS.Projections.NtsCoordinateSystem",
+                      "FunctionSignature":  "DynamoGIS.IO.KML.Read@string,DynamoGIS.Projections.NtsCoordinateSystem,DynamoGIS.Projections.NtsCoordinateSystem",
                       "Replication":  "Auto",
                       "Description":  "Reads a KML file into an NtsLayer."
                   },
                   {
-                      "ConcreteType":  "DynamoNTS.Dropdowns.NtsGeometryTypeDropDown, DynamoNTS.Dropdowns",
+                      "ConcreteType":  "DynamoGIS.Dropdowns.NtsGeometryTypeDropDown, DynamoGIS.Dropdowns",
                       "SelectedIndex":  3,
                       "SelectedString":  "Polygon",
                       "Id":  "af390fcf429445f587cdee6fec1f151b",
@@ -143,7 +143,7 @@
                                      {
                                          "Id":  "9610594bb8184e69946ac6d8043af544",
                                          "Name":  "ntsLayer",
-                                         "Description":  "DynamoNTS.Data.NtsLayer instance.",
+                                         "Description":  "DynamoGIS.Data.NtsLayer instance.",
                                          "UsingDefaultValue":  false,
                                          "Level":  2,
                                          "UseLevels":  false,
@@ -170,7 +170,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.Data.NtsLayer.FilterByGeometryType@DynamoNTS.Geometry.NtsGeometryType",
+                      "FunctionSignature":  "DynamoGIS.Data.NtsLayer.FilterByGeometryType@DynamoGIS.Geometry.NtsGeometryType",
                       "Replication":  "Auto",
                       "Description":  "Extracts features matching the requested geometry type."
                   },
@@ -182,7 +182,7 @@
                                      {
                                          "Id":  "1adc086ce3c34ec9895b911e175f892b",
                                          "Name":  "ntsLayer",
-                                         "Description":  "DynamoNTS.Data.NtsLayer instance.",
+                                         "Description":  "DynamoGIS.Data.NtsLayer instance.",
                                          "UsingDefaultValue":  false,
                                          "Level":  2,
                                          "UseLevels":  false,
@@ -200,7 +200,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.Data.NtsLayer.SpatialSummary",
+                      "FunctionSignature":  "DynamoGIS.Data.NtsLayer.SpatialSummary",
                       "Replication":  "Auto",
                       "Description":  "Returns a structured spatial summary of the layer."
                   },
@@ -212,7 +212,7 @@
                                      {
                                          "Id":  "69ae30126f6f47cdbc7eb6f07150fef1",
                                          "Name":  "ntsLayer",
-                                         "Description":  "DynamoNTS.Data.NtsLayer instance.",
+                                         "Description":  "DynamoGIS.Data.NtsLayer instance.",
                                          "UsingDefaultValue":  false,
                                          "Level":  2,
                                          "UseLevels":  false,
@@ -239,7 +239,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.Data.NtsLayer.ToDynamo",
+                      "FunctionSignature":  "DynamoGIS.Data.NtsLayer.ToDynamo",
                       "Replication":  "Auto",
                       "Description":  "Exports layer geometries and attribute dictionaries."
                   },
@@ -314,7 +314,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.IO.GeoJSON.Write@DynamoNTS.Data.NtsLayer,string,bool",
+                      "FunctionSignature":  "DynamoGIS.IO.GeoJSON.Write@DynamoGIS.Data.NtsLayer,string,bool",
                       "Replication":  "Auto",
                       "Description":  "Writes an NtsLayer as a GeoJSON FeatureCollection."
                   },
@@ -596,7 +596,7 @@
                      ],
     "NodeLibraryDependencies":  [
                                     {
-                                        "Name":  "DynamoNTS",
+                                        "Name":  "DynamoGIS",
                                         "Version":  "1.0.0",
                                         "ReferenceType":  "Package",
                                         "Nodes":  [
@@ -622,7 +622,7 @@
                                                 }
                                    }
                                ],
-    "Author":  "DynamoNTS manual test",
+    "Author":  "DynamoGIS manual test",
     "Linting":  {
                     "activeLinter":  "None",
                     "activeLinterId":  "7b75fb44-43fd-4631-a878-29f4d5d8399a",

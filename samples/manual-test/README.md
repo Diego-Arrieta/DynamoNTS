@@ -1,17 +1,17 @@
-# DynamoNTS Manual Test Assets
+# DynamoGIS Manual Test Assets
 
 This folder contains sample GIS files and Dynamo graphs for manually testing
-**DynamoNTS 1.0.0** inside Civil 3D 2026 (Dynamo 3.7).
+**DynamoGIS 1.0.0** inside Civil 3D 2026 (Dynamo 3.7).
 
 The graph `Code Block` nodes contain absolute paths under
-`C:/Users/User/source/repos/DynamoNTS/samples/manual-test/`. If the repository
+`C:/Users/User/source/repos/DynamoGIS/samples/manual-test/`. If the repository
 is moved to another folder, update the path strings in those Code Block nodes.
 
 ## Requirements
 
 - Civil 3D 2026 with Dynamo 3.7.
-- DynamoNTS package installed in
-  `%APPDATA%\Autodesk\C3D 2026\Dynamo\3.7\packages\DynamoNTS`.
+- DynamoGIS package installed in
+  `%APPDATA%\Autodesk\C3D 2026\Dynamo\3.7\packages\DynamoGIS`.
 - The graph execution mode is **Manual**: open each `.dyn` and press **Run**.
 
 ## GIS files (`gis/`)

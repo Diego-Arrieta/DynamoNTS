@@ -1,7 +1,7 @@
 using Autodesk.DesignScript.Runtime;
-using DynamoNTS.Data;
-using DynamoNTS.Geometry;
-using DynamoNTS.Projections;
+using DynamoGIS.Data;
+using DynamoGIS.Geometry;
+using DynamoGIS.Projections;
 using DynamoServices;
 using NetTopologySuite.Geometries;
 using System;
@@ -11,7 +11,7 @@ using System.IO;
 using System.Linq;
 using System.Xml.Linq;
 
-namespace DynamoNTS.IO
+namespace DynamoGIS.IO
 {
     /// <summary>
     /// Provides methods to import and export OGC KML (Keyhole Markup Language) datasets.
@@ -132,7 +132,7 @@ namespace DynamoNTS.IO
             {
                 IoReportHelper.RecordWarning(
                     warnings,
-                    $"[DynamoNTS] {skippedPlacemarks} of {placemarks.Count} Placemark(s) had no valid geometry and were skipped.");
+                    $"[DynamoGIS] {skippedPlacemarks} of {placemarks.Count} Placemark(s) had no valid geometry and were skipped.");
             }
 
             if (features.Count == 0)
@@ -297,7 +297,7 @@ namespace DynamoNTS.IO
             {
                 IoReportHelper.RecordWarning(
                     warnings,
-                    $"[DynamoNTS] {droppedFeatures} feature(s) of layer '{exportLayer.Name}' have a geometry type that KML cannot represent and were not written.");
+                    $"[DynamoGIS] {droppedFeatures} feature(s) of layer '{exportLayer.Name}' have a geometry type that KML cannot represent and were not written.");
             }
 
             var kmlRoot = new XElement(KmlNs + "kml", documentElem);

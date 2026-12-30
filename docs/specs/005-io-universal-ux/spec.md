@@ -6,7 +6,7 @@ Idioma: español (documentación técnica y mensajes en inglés). Solo QUÉ y PO
 
 ## 1. Contexto y Objetivo
 
-Hoy el usuario debe saber qué clase de formato invocar (`Shapefile.Read`, `GeoJSON.Read`, `KML.Read`, `GPX.Read`) y las categorías del browser son cinco planos (`DynamoNTS.Geometry/Data/Analysis/Projections/IO`) que no reflejan el flujo layer-first (un usuario generalista no busca en "Data" lo que quiere es "Layer"). Además los objetos no se dibujan: ver una capa exige `ToDynamo`/`ToGeometry` explícito (V1.0 documentó el flujo, no la visualización directa).
+Hoy el usuario debe saber qué clase de formato invocar (`Shapefile.Read`, `GeoJSON.Read`, `KML.Read`, `GPX.Read`) y las categorías del browser son cinco planos (`DynamoGIS.Geometry/Data/Analysis/Projections/IO`) que no reflejan el flujo layer-first (un usuario generalista no busca en "Data" lo que quiere es "Layer"). Además los objetos no se dibujan: ver una capa exige `ToDynamo`/`ToGeometry` explícito (V1.0 documentó el flujo, no la visualización directa).
 
 Objetivo:
 
@@ -39,9 +39,9 @@ El mismo generalista: "arrastro un .shp/.json/.kml y funciona", "veo la capa sin
 
 ### RF-2 (M14) — Organización visual
 
-- **RF-2.1** EL SISTEMA DEBERÁ reclasificar el catálogo visible en estas categorías del browser: `DynamoNTS.Layer` (todo `NtsLayer` y `NtsIO`), `DynamoNTS.Geometry` (wrappers y el puente Dynamo↔NTS), `DynamoNTS.Attributes` (`NtsSchema/NtsRecord/NtsAttribute/NtsField`: zona avanzada, RF-1 de spec 002), `DynamoNTS.Analysis` (`Relations`, `NtsPreparedGeometry`, operaciones de lote de spec 003), `DynamoNTS.IO` (formatos específicos), `DynamoNTS.Projections` (`Reprojector` y `NtsCoordinateSystem`, ver RF-2.3).
-- **RF-2.2** LA RECLASIFICACIÓN DEBE hacerse vía `[NodeCategory]` en los tipos y actualización de `DynamoNTS_DynamoCustomization.xml`, SIN mover clases de namespace ni renombrar nodos.
-- **RF-2.3** `NtsCoordinateSystem` se clasifica en `DynamoNTS.Projections` (es un tipo de CRS, su aparición en parámetros de otras categorías no exige estar en todas).
+- **RF-2.1** EL SISTEMA DEBERÁ reclasificar el catálogo visible en estas categorías del browser: `DynamoGIS.Layer` (todo `NtsLayer` y `NtsIO`), `DynamoGIS.Geometry` (wrappers y el puente Dynamo↔NTS), `DynamoGIS.Attributes` (`NtsSchema/NtsRecord/NtsAttribute/NtsField`: zona avanzada, RF-1 de spec 002), `DynamoGIS.Analysis` (`Relations`, `NtsPreparedGeometry`, operaciones de lote de spec 003), `DynamoGIS.IO` (formatos específicos), `DynamoGIS.Projections` (`Reprojector` y `NtsCoordinateSystem`, ver RF-2.3).
+- **RF-2.2** LA RECLASIFICACIÓN DEBE hacerse vía `[NodeCategory]` en los tipos y actualización de `DynamoGIS_DynamoCustomization.xml`, SIN mover clases de namespace ni renombrar nodos.
+- **RF-2.3** `NtsCoordinateSystem` se clasifica en `DynamoGIS.Projections` (es un tipo de CRS, su aparición en parámetros de otras categorías no exige estar en todas).
 - **RF-2.4** El icono de categoría (asset "V" de la matriz original) es MEJORA OPCIONAL: se incluye solo si existe arte aprobado; su ausencia NO bloquea ningún RF. **[ACLARAR: origen de los iconos y formato (16×16/24×24 PNG/DLL de recursos).]**
 - **RF-2.5** La categoría "Network" mencionada en la matriz de mejora NO se crea: no hay nodos de red hasta una spec futura (no se crean categorías vacías).
 - **RF-2.6** EL SISTEMA DEBERÁ documentar la reclasificación en `docs/NODES.md` (encabezados de sección por categoría) y en el README; los flujos E2E guardados de usuarios pueden reubicarse visualmente sin romperse (Dynamo resuelve ZeroTouch por tipo/miembro, no por categoría).

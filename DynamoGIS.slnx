@@ -3,11 +3,11 @@
     <Platform Name="Any CPU" />
     <Platform Name="x64" />
   </Configurations>
-  <Project Path="src/DynamoNTS.csproj">
+  <Project Path="src/DynamoGIS.csproj">
     <Platform Solution="*|x64" Project="x64" />
   </Project>
-  <Project Path="ui/DynamoNTS.Dropdowns/DynamoNTS.Dropdowns.csproj">
+  <Project Path="ui/DynamoGIS.Dropdowns/DynamoGIS.Dropdowns.csproj">
     <Platform Solution="*|x64" Project="x64" />
   </Project>
-  <Project Path="tests/DynamoNTS.Tests.csproj" Id="a991c6ff-90da-4e1c-bbe5-f5cd24cea88b" />
+  <Project Path="tests/DynamoGIS.Tests.csproj" Id="a991c6ff-90da-4e1c-bbe5-f5cd24cea88b" />
 </Solution>

@@ -1,10 +1,10 @@
 using Autodesk.DesignScript.Runtime;
-using DynamoNTS.Geometry;
+using DynamoGIS.Geometry;
 using NetTopologySuite.Features;
 using System;
 using System.Collections.Generic;
 
-namespace DynamoNTS.Data
+namespace DynamoGIS.Data
 {
     /// <summary>
     /// Represents a complete GIS feature combining topological geometry with a structured alphanumeric record.

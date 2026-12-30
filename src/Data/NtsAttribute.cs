@@ -2,7 +2,7 @@
 using System;
 using System.Globalization;
 
-namespace DynamoNTS.Data
+namespace DynamoGIS.Data
 {
     /// <summary>
     /// Represents an atomic attribute cell consisting of a field specification and its typed value.

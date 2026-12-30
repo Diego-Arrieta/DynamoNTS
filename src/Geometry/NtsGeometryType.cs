@@ -1,10 +1,10 @@
 ﻿using Autodesk.DesignScript.Runtime;
 using System;
 
-namespace DynamoNTS.Geometry
+namespace DynamoGIS.Geometry
 {
     /// <summary>
-    /// Represents standard OGC topological geometry types supported across DynamoNTS layers and features.
+    /// Represents standard OGC topological geometry types supported across DynamoGIS layers and features.
     /// Values are selected through the "Geometry Type" dropdown node instead of loose library nodes.
     /// </summary>
     [IsVisibleInDynamoLibrary(false)]

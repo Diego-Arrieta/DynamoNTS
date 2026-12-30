@@ -6,7 +6,7 @@ using System.Linq;
 using DynGeometry = Autodesk.DesignScript.Geometry;
 using NtsGeometries = NetTopologySuite.Geometries;
 
-namespace DynamoNTS.Geometry
+namespace DynamoGIS.Geometry
 {
     /// <summary>
     /// Represents a collection of topological points from NetTopologySuite.
@@ -46,7 +46,7 @@ namespace DynamoNTS.Geometry
             if (skipped > 0)
             {
                 LogWarningMessageEvents.OnLogWarningMessage(
-                    $"[DynamoNTS] {skipped} of {allPoints.Count} point(s) were null or empty and were skipped.");
+                    $"[DynamoGIS] {skipped} of {allPoints.Count} point(s) were null or empty and were skipped.");
             }
 
             if (ntsPts.Length == 0)

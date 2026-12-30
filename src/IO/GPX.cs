@@ -1,7 +1,7 @@
 using Autodesk.DesignScript.Runtime;
-using DynamoNTS.Data;
-using DynamoNTS.Geometry;
-using DynamoNTS.Projections;
+using DynamoGIS.Data;
+using DynamoGIS.Geometry;
+using DynamoGIS.Projections;
 using DynamoServices;
 using NetTopologySuite.Geometries;
 using System;
@@ -12,7 +12,7 @@ using System.IO;
 using System.Linq;
 using System.Xml.Linq;
 
-namespace DynamoNTS.IO
+namespace DynamoGIS.IO
 {
     /// <summary>
     /// Provides methods to import and export GPS Exchange Format (.gpx) vector datasets.
@@ -202,7 +202,7 @@ namespace DynamoNTS.IO
             {
                 IoReportHelper.RecordWarning(
                     warnings,
-                    $"[DynamoNTS] {skippedRoutes} route(s) and {skippedSegments} track segment(s) had fewer than 2 valid points and were skipped.");
+                    $"[DynamoGIS] {skippedRoutes} route(s) and {skippedSegments} track segment(s) had fewer than 2 valid points and were skipped.");
             }
 
             if (features.Count == 0)
@@ -296,7 +296,7 @@ namespace DynamoNTS.IO
 
             var gpxRoot = new XElement(GpxNs + "gpx",
                 new XAttribute("version", "1.1"),
-                new XAttribute("creator", "DynamoNTS"),
+                new XAttribute("creator", "DynamoGIS"),
                 metadataElem);
 
             int unsupportedFeatures = 0;
@@ -383,7 +383,7 @@ namespace DynamoNTS.IO
             {
                 IoReportHelper.RecordWarning(
                     warnings,
-                    $"[DynamoNTS] {unsupportedFeatures} feature(s) of layer '{exportLayer.Name}' have a geometry type that GPX cannot represent and were not written.");
+                    $"[DynamoGIS] {unsupportedFeatures} feature(s) of layer '{exportLayer.Name}' have a geometry type that GPX cannot represent and were not written.");
             }
 
             var xDoc = new XDocument(new XDeclaration("1.0", "UTF-8", "yes"), gpxRoot);

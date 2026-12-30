@@ -1,12 +1,12 @@
 ﻿using Autodesk.DesignScript.Runtime;
-using DynamoNTS.Geometry;
+using DynamoGIS.Geometry;
 using NetTopologySuite.IO;
 using System;
 using System.Globalization;
 using System.Text.RegularExpressions;
 using NtsGeom = NetTopologySuite.Geometries.Geometry;
 
-namespace DynamoNTS.IO
+namespace DynamoGIS.IO
 {
     /// <summary>
     /// Provides methods to import and export geometries using OGC Well-Known Binary (WKB) and PostGIS Extended WKB (EWKB).

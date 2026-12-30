@@ -1,10 +1,10 @@
 using Autodesk.DesignScript.Runtime;
-using DynamoNTS.Geometry;
+using DynamoGIS.Geometry;
 using NetTopologySuite.Geometries;
 using NetTopologySuite.Geometries.Prepared;
 using System;
 
-namespace DynamoNTS.Analysis
+namespace DynamoGIS.Analysis
 {
     /// <summary>
     /// Pre-indexed wrapper around a geometry for accelerated repeated topological predicate checks.

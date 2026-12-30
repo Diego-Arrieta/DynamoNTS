@@ -1,4 +1,4 @@
-namespace DynamoNTS.Data
+namespace DynamoGIS.Data
 {
     /// <summary>
     /// Filter comparison operators supported by <see cref="NtsLayer.Where"/>.

@@ -7,7 +7,7 @@ Este documento describe solo el QUÉ y el POR QUÉ. El cómo (estructura interna
 
 ## 1. Contexto y Objetivo
 
-DynamoNTS expone hoy ~150 nodos funcionales (catálogo en `docs/NODES.md`) que cubren geometría topológica, modelo tabular GIS, relaciones espaciales, sistemas de referencia de coordenadas (CRS) y seis formatos vectoriales. El catálogo está completo y probado, pero la experiencia de uso revela fricciones: no existe una puerta de entrada/salida única para geometría Dynamo, los extents numéricos exigen varios nodos intermedios, y varias pérdidas de datos ocurren en silencio.
+DynamoGIS expone hoy ~150 nodos funcionales (catálogo en `docs/NODES.md`) que cubren geometría topológica, modelo tabular GIS, relaciones espaciales, sistemas de referencia de coordenadas (CRS) y seis formatos vectoriales. El catálogo está completo y probado, pero la experiencia de uso revela fricciones: no existe una puerta de entrada/salida única para geometría Dynamo, los extents numéricos exigen varios nodos intermedios, y varias pérdidas de datos ocurren en silencio.
 
 El objetivo de la V1.0 es que **dos flujos de trabajo de punta a punta** sean fluidos, previsibles y autoexplicativos para un usuario Dynamo sin formación GIS:
 

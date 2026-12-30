@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using NtsGeometries = NetTopologySuite.Geometries;
 
-namespace DynamoNTS.Geometry
+namespace DynamoGIS.Geometry
 {
     /// <summary>
     /// Represents a heterogeneous or composite collection of topological geometries from NetTopologySuite.
@@ -68,7 +68,7 @@ namespace DynamoNTS.Geometry
             if (skipped > 0)
             {
                 LogWarningMessageEvents.OnLogWarningMessage(
-                    $"[DynamoNTS] {skipped} of {allGeoms.Count} geometr(ies) were null or empty and were skipped.");
+                    $"[DynamoGIS] {skipped} of {allGeoms.Count} geometr(ies) were null or empty and were skipped.");
             }
 
             var factory = NtsGeometries.GeometryFactory.Default;

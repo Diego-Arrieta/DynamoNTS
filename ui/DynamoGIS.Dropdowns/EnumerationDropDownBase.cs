@@ -6,7 +6,7 @@ using ProtoCore.AST.AssociativeAST;
 using System;
 using System.Collections.Generic;
 
-namespace DynamoNTS.Dropdowns
+namespace DynamoGIS.Dropdowns
 {
     /// <summary>
     /// Reusable base class for Dynamo dropdown nodes backed by a .NET <see cref="Enum"/>.

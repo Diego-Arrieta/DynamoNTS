@@ -1,11 +1,11 @@
 using System;
-using DynamoNTS.Analysis;
-using DynamoNTS.Geometry;
-using DynamoNTS.Tests.Helpers;
+using DynamoGIS.Analysis;
+using DynamoGIS.Geometry;
+using DynamoGIS.Tests.Helpers;
 using System.Collections.Generic;
 using Xunit;
 
-namespace DynamoNTS.Tests.Analysis
+namespace DynamoGIS.Tests.Analysis
 {
     public class RelationsTests
     {

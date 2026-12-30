@@ -44,7 +44,7 @@
                                   ],
                       "Replication":  "Disabled",
                       "Description":  "Allows for DesignScript code to be authored directly",
-                      "Code":  "kmlPath = \"C:/Users/User/source/repos/DynamoNTS/samples/manual-test/gis/sample.kml\";\ngpxPath = \"C:/Users/User/source/repos/DynamoNTS/samples/manual-test/gis/sample.gpx\";"
+                      "Code":  "kmlPath = \"C:/Users/User/source/repos/DynamoGIS/samples/manual-test/gis/sample.kml\";\ngpxPath = \"C:/Users/User/source/repos/DynamoGIS/samples/manual-test/gis/sample.gpx\";"
                   },
                   {
                       "ConcreteType":  "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
@@ -99,7 +99,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.IO.KML.Read@string,DynamoNTS.Projections.NtsCoordinateSystem,DynamoNTS.Projections.NtsCoordinateSystem",
+                      "FunctionSignature":  "DynamoGIS.IO.KML.Read@string,DynamoGIS.Projections.NtsCoordinateSystem,DynamoGIS.Projections.NtsCoordinateSystem",
                       "Replication":  "Auto",
                       "Description":  "Reads a KML file into an NtsLayer."
                   },
@@ -156,7 +156,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.IO.GPX.Read@string,DynamoNTS.Projections.NtsCoordinateSystem,DynamoNTS.Projections.NtsCoordinateSystem",
+                      "FunctionSignature":  "DynamoGIS.IO.GPX.Read@string,DynamoGIS.Projections.NtsCoordinateSystem,DynamoGIS.Projections.NtsCoordinateSystem",
                       "Replication":  "Auto",
                       "Description":  "Reads a GPX file into an NtsLayer."
                   },
@@ -168,7 +168,7 @@
                                      {
                                          "Id":  "f44c9246006049a98f8bc0f31de56d3d",
                                          "Name":  "ntsLayer",
-                                         "Description":  "DynamoNTS.Data.NtsLayer instance.",
+                                         "Description":  "DynamoGIS.Data.NtsLayer instance.",
                                          "UsingDefaultValue":  false,
                                          "Level":  2,
                                          "UseLevels":  false,
@@ -186,7 +186,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.Data.NtsLayer.SpatialSummary",
+                      "FunctionSignature":  "DynamoGIS.Data.NtsLayer.SpatialSummary",
                       "Replication":  "Auto",
                       "Description":  "Returns a structured spatial summary of the layer."
                   },
@@ -198,7 +198,7 @@
                                      {
                                          "Id":  "2b6139c25b7047218107c0c0c1ca779a",
                                          "Name":  "ntsLayer",
-                                         "Description":  "DynamoNTS.Data.NtsLayer instance.",
+                                         "Description":  "DynamoGIS.Data.NtsLayer instance.",
                                          "UsingDefaultValue":  false,
                                          "Level":  2,
                                          "UseLevels":  false,
@@ -216,7 +216,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.Data.NtsLayer.SpatialSummary",
+                      "FunctionSignature":  "DynamoGIS.Data.NtsLayer.SpatialSummary",
                       "Replication":  "Auto",
                       "Description":  "Returns a structured spatial summary of the layer."
                   },
@@ -228,7 +228,7 @@
                                      {
                                          "Id":  "9508aa9d963b4c649b3a8d8d779892c6",
                                          "Name":  "ntsLayer",
-                                         "Description":  "DynamoNTS.Data.NtsLayer instance.",
+                                         "Description":  "DynamoGIS.Data.NtsLayer instance.",
                                          "UsingDefaultValue":  false,
                                          "Level":  2,
                                          "UseLevels":  false,
@@ -255,7 +255,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.Data.NtsLayer.ToDynamo",
+                      "FunctionSignature":  "DynamoGIS.Data.NtsLayer.ToDynamo",
                       "Replication":  "Auto",
                       "Description":  "Exports layer geometries and attribute dictionaries."
                   },
@@ -267,7 +267,7 @@
                                      {
                                          "Id":  "6da79a09ad874757a3b37ff1e642febd",
                                          "Name":  "ntsLayer",
-                                         "Description":  "DynamoNTS.Data.NtsLayer instance.",
+                                         "Description":  "DynamoGIS.Data.NtsLayer instance.",
                                          "UsingDefaultValue":  false,
                                          "Level":  2,
                                          "UseLevels":  false,
@@ -285,7 +285,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.Data.NtsLayer.ToDictionaries",
+                      "FunctionSignature":  "DynamoGIS.Data.NtsLayer.ToDictionaries",
                       "Replication":  "Auto",
                       "Description":  "Exports layer records as dictionaries."
                   },
@@ -555,7 +555,7 @@
                      ],
     "NodeLibraryDependencies":  [
                                     {
-                                        "Name":  "DynamoNTS",
+                                        "Name":  "DynamoGIS",
                                         "Version":  "1.0.0",
                                         "ReferenceType":  "Package",
                                         "Nodes":  [
@@ -581,7 +581,7 @@
                                                 }
                                    }
                                ],
-    "Author":  "DynamoNTS manual test",
+    "Author":  "DynamoGIS manual test",
     "Linting":  {
                     "activeLinter":  "None",
                     "activeLinterId":  "7b75fb44-43fd-4631-a878-29f4d5d8399a",

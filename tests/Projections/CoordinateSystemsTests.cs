@@ -1,8 +1,8 @@
-using DynamoNTS.Projections;
+using DynamoGIS.Projections;
 using System;
 using Xunit;
 
-namespace DynamoNTS.Tests.Projections
+namespace DynamoGIS.Tests.Projections
 {
     public class CoordinateSystemsTests
     {

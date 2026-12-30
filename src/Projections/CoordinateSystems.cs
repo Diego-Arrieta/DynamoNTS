@@ -4,7 +4,7 @@ using System.IO;
 using System.Text.RegularExpressions;
 using ProjCS = ProjNet.CoordinateSystems;
 
-namespace DynamoNTS.Projections
+namespace DynamoGIS.Projections
 {
     /// <summary>
     /// Represents a Geographic or Projected Coordinate Reference System (CRS).

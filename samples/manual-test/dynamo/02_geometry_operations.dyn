@@ -204,7 +204,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.Geometry.NtsGeometry.ByDynamoGeometry@var,bool,double",
+                      "FunctionSignature":  "DynamoGIS.Geometry.NtsGeometry.ByDynamoGeometry@var,bool,double",
                       "Replication":  "Auto",
                       "Description":  "Converts a Dynamo geometry into topology."
                   },
@@ -252,7 +252,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.Geometry.NtsGeometry.ByDynamoGeometry@var,bool,double",
+                      "FunctionSignature":  "DynamoGIS.Geometry.NtsGeometry.ByDynamoGeometry@var,bool,double",
                       "Replication":  "Auto",
                       "Description":  "Converts a Dynamo geometry into topology."
                   },
@@ -264,7 +264,7 @@
                                      {
                                          "Id":  "39b81f770cbe45bfa6472cfe361b5453",
                                          "Name":  "ntsGeometry",
-                                         "Description":  "DynamoNTS.Geometry.NtsGeometry instance.",
+                                         "Description":  "DynamoGIS.Geometry.NtsGeometry instance.",
                                          "UsingDefaultValue":  false,
                                          "Level":  2,
                                          "UseLevels":  false,
@@ -291,7 +291,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.Geometry.NtsGeometry.Buffer@double",
+                      "FunctionSignature":  "DynamoGIS.Geometry.NtsGeometry.Buffer@double",
                       "Replication":  "Auto",
                       "Description":  "Buffers a geometry by a distance."
                   },
@@ -303,7 +303,7 @@
                                      {
                                          "Id":  "da3fdbc3e3b241cabc0eebf9b8845784",
                                          "Name":  "ntsGeometry",
-                                         "Description":  "DynamoNTS.Geometry.NtsGeometry instance.",
+                                         "Description":  "DynamoGIS.Geometry.NtsGeometry instance.",
                                          "UsingDefaultValue":  false,
                                          "Level":  2,
                                          "UseLevels":  false,
@@ -330,7 +330,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.Geometry.NtsGeometry.Buffer@double",
+                      "FunctionSignature":  "DynamoGIS.Geometry.NtsGeometry.Buffer@double",
                       "Replication":  "Auto",
                       "Description":  "Buffers a geometry by a distance."
                   },
@@ -342,7 +342,7 @@
                                      {
                                          "Id":  "36330063112542f3917bbae674977708",
                                          "Name":  "ntsGeometry",
-                                         "Description":  "DynamoNTS.Geometry.NtsGeometry instance.",
+                                         "Description":  "DynamoGIS.Geometry.NtsGeometry instance.",
                                          "UsingDefaultValue":  false,
                                          "Level":  2,
                                          "UseLevels":  false,
@@ -369,7 +369,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.Geometry.NtsGeometry.Intersection@DynamoNTS.Geometry.NtsGeometry",
+                      "FunctionSignature":  "DynamoGIS.Geometry.NtsGeometry.Intersection@DynamoGIS.Geometry.NtsGeometry",
                       "Replication":  "Auto",
                       "Description":  "Computes the geometric intersection."
                   },
@@ -408,7 +408,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.Analysis.Relations.Intersects@DynamoNTS.Geometry.NtsGeometry,DynamoNTS.Geometry.NtsGeometry",
+                      "FunctionSignature":  "DynamoGIS.Analysis.Relations.Intersects@DynamoGIS.Geometry.NtsGeometry,DynamoGIS.Geometry.NtsGeometry",
                       "Replication":  "Auto",
                       "Description":  "Tests whether two geometries intersect."
                   },
@@ -420,7 +420,7 @@
                                      {
                                          "Id":  "a276d9944b664510b5eec5f9b0f1f7f2",
                                          "Name":  "ntsGeometry",
-                                         "Description":  "DynamoNTS.Geometry.NtsGeometry instance.",
+                                         "Description":  "DynamoGIS.Geometry.NtsGeometry instance.",
                                          "UsingDefaultValue":  false,
                                          "Level":  2,
                                          "UseLevels":  false,
@@ -447,7 +447,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.Geometry.NtsGeometry.DistanceTo@DynamoNTS.Geometry.NtsGeometry",
+                      "FunctionSignature":  "DynamoGIS.Geometry.NtsGeometry.DistanceTo@DynamoGIS.Geometry.NtsGeometry",
                       "Replication":  "Auto",
                       "Description":  "Returns the distance to another geometry."
                   },
@@ -459,7 +459,7 @@
                                      {
                                          "Id":  "5e546d7f02aa4fb9a243c9d509ddaf73",
                                          "Name":  "ntsGeometry",
-                                         "Description":  "DynamoNTS.Geometry.NtsGeometry instance.",
+                                         "Description":  "DynamoGIS.Geometry.NtsGeometry instance.",
                                          "UsingDefaultValue":  false,
                                          "Level":  2,
                                          "UseLevels":  false,
@@ -477,7 +477,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.Geometry.NtsGeometry.ToDynamo",
+                      "FunctionSignature":  "DynamoGIS.Geometry.NtsGeometry.ToDynamo",
                       "Replication":  "Auto",
                       "Description":  "Converts topological geometry back to Dynamo geometry."
                   },
@@ -489,7 +489,7 @@
                                      {
                                          "Id":  "b65cb16b465e47c79750fee0707277be",
                                          "Name":  "ntsGeometry",
-                                         "Description":  "DynamoNTS.Geometry.NtsGeometry instance.",
+                                         "Description":  "DynamoGIS.Geometry.NtsGeometry instance.",
                                          "UsingDefaultValue":  false,
                                          "Level":  2,
                                          "UseLevels":  false,
@@ -507,7 +507,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.Geometry.NtsGeometry.ToDynamo",
+                      "FunctionSignature":  "DynamoGIS.Geometry.NtsGeometry.ToDynamo",
                       "Replication":  "Auto",
                       "Description":  "Converts topological geometry back to Dynamo geometry."
                   },
@@ -519,7 +519,7 @@
                                      {
                                          "Id":  "aada1b5739e04865b0a2dd14a877445b",
                                          "Name":  "ntsGeometry",
-                                         "Description":  "DynamoNTS.Geometry.NtsGeometry instance.",
+                                         "Description":  "DynamoGIS.Geometry.NtsGeometry instance.",
                                          "UsingDefaultValue":  false,
                                          "Level":  2,
                                          "UseLevels":  false,
@@ -537,7 +537,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.Geometry.NtsGeometry.ToDynamo",
+                      "FunctionSignature":  "DynamoGIS.Geometry.NtsGeometry.ToDynamo",
                       "Replication":  "Auto",
                       "Description":  "Converts topological geometry back to Dynamo geometry."
                   },
@@ -848,7 +848,7 @@
                      ],
     "NodeLibraryDependencies":  [
                                     {
-                                        "Name":  "DynamoNTS",
+                                        "Name":  "DynamoGIS",
                                         "Version":  "1.0.0",
                                         "ReferenceType":  "Package",
                                         "Nodes":  [
@@ -878,7 +878,7 @@
                                                 }
                                    }
                                ],
-    "Author":  "DynamoNTS manual test",
+    "Author":  "DynamoGIS manual test",
     "Linting":  {
                     "activeLinter":  "None",
                     "activeLinterId":  "7b75fb44-43fd-4631-a878-29f4d5d8399a",

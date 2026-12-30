@@ -35,7 +35,7 @@
                                   ],
                       "Replication":  "Disabled",
                       "Description":  "Allows for DesignScript code to be authored directly",
-                      "Code":  "geoPath = \"C:/Users/User/source/repos/DynamoNTS/samples/manual-test/gis/mixed_features.geojson\";"
+                      "Code":  "geoPath = \"C:/Users/User/source/repos/DynamoGIS/samples/manual-test/gis/mixed_features.geojson\";"
                   },
                   {
                       "ConcreteType":  "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
@@ -90,7 +90,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.IO.GeoJSON.Read@string,DynamoNTS.Projections.NtsCoordinateSystem,DynamoNTS.Projections.NtsCoordinateSystem",
+                      "FunctionSignature":  "DynamoGIS.IO.GeoJSON.Read@string,DynamoGIS.Projections.NtsCoordinateSystem,DynamoGIS.Projections.NtsCoordinateSystem",
                       "Replication":  "Auto",
                       "Description":  "Reads a GeoJSON file into an NtsLayer."
                   },
@@ -102,7 +102,7 @@
                                      {
                                          "Id":  "1c5e594a27484c1cb9677144f5ec511c",
                                          "Name":  "ntsLayer",
-                                         "Description":  "DynamoNTS.Data.NtsLayer instance.",
+                                         "Description":  "DynamoGIS.Data.NtsLayer instance.",
                                          "UsingDefaultValue":  false,
                                          "Level":  2,
                                          "UseLevels":  false,
@@ -120,7 +120,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.Data.NtsLayer.SpatialSummary",
+                      "FunctionSignature":  "DynamoGIS.Data.NtsLayer.SpatialSummary",
                       "Replication":  "Auto",
                       "Description":  "Returns a structured spatial summary of the layer."
                   },
@@ -218,7 +218,7 @@
                      ],
     "NodeLibraryDependencies":  [
                                     {
-                                        "Name":  "DynamoNTS",
+                                        "Name":  "DynamoGIS",
                                         "Version":  "1.0.0",
                                         "ReferenceType":  "Package",
                                         "Nodes":  [
@@ -240,7 +240,7 @@
                                                 }
                                    }
                                ],
-    "Author":  "DynamoNTS manual test",
+    "Author":  "DynamoGIS manual test",
     "Linting":  {
                     "activeLinter":  "None",
                     "activeLinterId":  "7b75fb44-43fd-4631-a878-29f4d5d8399a",

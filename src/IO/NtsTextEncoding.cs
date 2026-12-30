@@ -1,4 +1,4 @@
-namespace DynamoNTS.IO
+namespace DynamoGIS.IO
 {
     /// <summary>
     /// Supported text encodings for Shapefile DBF/CPG export.

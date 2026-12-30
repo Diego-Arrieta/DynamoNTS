@@ -1,11 +1,11 @@
 using System;
-using DynamoNTS.Data;
-using DynamoNTS.Geometry;
-using DynamoNTS.Tests.Helpers;
+using DynamoGIS.Data;
+using DynamoGIS.Geometry;
+using DynamoGIS.Tests.Helpers;
 using System.Collections.Generic;
 using Xunit;
 
-namespace DynamoNTS.Tests.Data
+namespace DynamoGIS.Tests.Data
 {
     public class NtsFeatureTests
     {

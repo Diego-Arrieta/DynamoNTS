@@ -1,7 +1,7 @@
 using Autodesk.DesignScript.Runtime;
-using DynamoNTS.Data;
-using DynamoNTS.Geometry;
-using DynamoNTS.Projections;
+using DynamoGIS.Data;
+using DynamoGIS.Geometry;
+using DynamoGIS.Projections;
 using DynamoServices;
 using NetTopologySuite.Features;
 using NetTopologySuite.Index.Strtree;
@@ -11,7 +11,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 
-namespace DynamoNTS.Data
+namespace DynamoGIS.Data
 {
     /// <summary>
     /// Represents an in-memory GIS vector layer containing a unified schema, spatial reference, indexation, and features.
@@ -31,7 +31,7 @@ namespace DynamoNTS.Data
         private readonly Lazy<bool> _is3D;
 
         /// <summary>
-        /// Acceso interno directo de solo lectura para métodos internos de DynamoNTS.
+        /// Acceso interno directo de solo lectura para métodos internos de DynamoGIS.
         /// </summary>
         [IsVisibleInDynamoLibrary(false)]
         internal IReadOnlyList<NtsFeature> InternalFeatures => _features;
@@ -190,7 +190,7 @@ namespace DynamoNTS.Data
             if (skipped > 0)
             {
                 LogWarningMessageEvents.OnLogWarningMessage(
-                    $"[DynamoNTS] {skipped} of {features.Count} feature(s) had no geometry and were skipped.");
+                    $"[DynamoGIS] {skipped} of {features.Count} feature(s) had no geometry and were skipped.");
             }
 
             return new NtsLayer(name, schema, normalizedFeatures, crs);
@@ -264,7 +264,7 @@ namespace DynamoNTS.Data
                 if (skipped > 0)
                 {
                     LogWarningMessageEvents.OnLogWarningMessage(
-                        $"[DynamoNTS] {skipped} of {geometries.Count} geometry item(s) were null or unsupported and were skipped.");
+                        $"[DynamoGIS] {skipped} of {geometries.Count} geometry item(s) were null or unsupported and were skipped.");
                 }
 
                 if (validGeoms.Count == 0)
@@ -279,7 +279,7 @@ namespace DynamoNTS.Data
             {
                 int extras = Math.Abs(geometries.Count - dictList.Count);
                 LogWarningMessageEvents.OnLogWarningMessage(
-                    $"[DynamoNTS] geometries ({geometries.Count}) and dictionaries ({dictList.Count}) have different lengths. " +
+                    $"[DynamoGIS] geometries ({geometries.Count}) and dictionaries ({dictList.Count}) have different lengths. " +
                     $"{extras} extra item(s) were ignored.");
             }
 
@@ -298,7 +298,7 @@ namespace DynamoNTS.Data
             if (skippedPairs > 0)
             {
                 LogWarningMessageEvents.OnLogWarningMessage(
-                    $"[DynamoNTS] {skippedPairs} of {pairCount} feature pair(s) had null or unsupported geometry and were skipped.");
+                    $"[DynamoGIS] {skippedPairs} of {pairCount} feature pair(s) had null or unsupported geometry and were skipped.");
             }
 
             if (features.Count == 0)
@@ -405,7 +405,7 @@ namespace DynamoNTS.Data
             if (dropped > 0)
             {
                 LogWarningMessageEvents.OnLogWarningMessage(
-                    $"[DynamoNTS] {dropped} feature(s) of layer '{Name}' had no geometry and were dropped by the 2D conversion.");
+                    $"[DynamoGIS] {dropped} feature(s) of layer '{Name}' had no geometry and were dropped by the 2D conversion.");
             }
 
             return new NtsLayer($"{Name}_2D", Schema, flatFeatures, CoordinateSystem);
@@ -487,13 +487,13 @@ namespace DynamoNTS.Data
             if (values.Count < count)
             {
                 LogWarningMessageEvents.OnLogWarningMessage(
-                    $"[DynamoNTS] Column '{trimmedName}' received {values.Count} value(s) for {count} feature(s). " +
+                    $"[DynamoGIS] Column '{trimmedName}' received {values.Count} value(s) for {count} feature(s). " +
                     $"{count - values.Count} remaining cell(s) were set to null.");
             }
             else if (values.Count > count)
             {
                 LogWarningMessageEvents.OnLogWarningMessage(
-                    $"[DynamoNTS] Column '{trimmedName}' received {values.Count} value(s) for {count} feature(s). " +
+                    $"[DynamoGIS] Column '{trimmedName}' received {values.Count} value(s) for {count} feature(s). " +
                     $"{values.Count - count} extra value(s) were ignored.");
             }
 
@@ -634,7 +634,7 @@ namespace DynamoNTS.Data
             if (unknown.Count > 0)
             {
                 LogWarningMessageEvents.OnLogWarningMessage(
-                    $"[DynamoNTS] {unknown.Count} column(s) were not found in layer '{Name}' and were ignored: {string.Join(", ", unknown)}.");
+                    $"[DynamoGIS] {unknown.Count} column(s) were not found in layer '{Name}' and were ignored: {string.Join(", ", unknown)}.");
             }
 
             return WithSchema(newSchema);
@@ -760,7 +760,7 @@ namespace DynamoNTS.Data
         /// <returns name="layer">A new NtsLayer named '{Name}_Where' containing matching features (may be empty).</returns>
         public NtsLayer Where(
             string fieldName,
-            [DefaultArgument("DynamoNTS.Data.NtsFilterOperator.Equal")] NtsFilterOperator op = NtsFilterOperator.Equal,
+            [DefaultArgument("DynamoGIS.Data.NtsFilterOperator.Equal")] NtsFilterOperator op = NtsFilterOperator.Equal,
             [DefaultArgument("null")] object? value = null)
         {
             var field = RequireField(fieldName);
@@ -814,7 +814,7 @@ namespace DynamoNTS.Data
             if (env == null || env.IsNull)
             {
                 LogWarningMessageEvents.OnLogWarningMessage(
-                    $"[DynamoNTS] Layer '{Name}' has no valid geometries, so its extents are undefined.");
+                    $"[DynamoGIS] Layer '{Name}' has no valid geometries, so its extents are undefined.");
                 return new double?[] { null, null, null, null };
             }
 
@@ -887,7 +887,7 @@ namespace DynamoNTS.Data
             if (_features.Count == 0)
             {
                 LogWarningMessageEvents.OnLogWarningMessage(
-                    $"[DynamoNTS] Layer '{Name}' is empty; ToDynamo returned empty lists.");
+                    $"[DynamoGIS] Layer '{Name}' is empty; ToDynamo returned empty lists.");
                 return new Dictionary<string, object>
                 {
                     { "geometries", new List<object>() },
@@ -1062,22 +1062,22 @@ namespace DynamoNTS.Data
             if (shortRows > 0)
             {
                 LogWarningMessageEvents.OnLogWarningMessage(
-                    $"[DynamoNTS] {shortRows} row(s) had fewer values than headers and were padded with null.");
+                    $"[DynamoGIS] {shortRows} row(s) had fewer values than headers and were padded with null.");
             }
             if (longRows > 0)
             {
                 LogWarningMessageEvents.OnLogWarningMessage(
-                    $"[DynamoNTS] {longRows} row(s) had more values than headers and extra cells were ignored.");
+                    $"[DynamoGIS] {longRows} row(s) had more values than headers and extra cells were ignored.");
             }
             if (skippedRows > 0)
             {
                 LogWarningMessageEvents.OnLogWarningMessage(
-                    $"[DynamoNTS] {skippedRows} row(s) had invalid or missing X/Y coordinates and were skipped.");
+                    $"[DynamoGIS] {skippedRows} row(s) had invalid or missing X/Y coordinates and were skipped.");
             }
             if (zFallbackRows > 0)
             {
                 LogWarningMessageEvents.OnLogWarningMessage(
-                    $"[DynamoNTS] {zFallbackRows} row(s) had null or non-numeric '{zColumn}' values and were created as 2D points.");
+                    $"[DynamoGIS] {zFallbackRows} row(s) had null or non-numeric '{zColumn}' values and were created as 2D points.");
             }
 
             if (features.Count == 0)

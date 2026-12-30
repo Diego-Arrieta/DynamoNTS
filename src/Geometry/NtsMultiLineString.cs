@@ -6,7 +6,7 @@ using System.Linq;
 using DynGeometry = Autodesk.DesignScript.Geometry;
 using NtsGeometries = NetTopologySuite.Geometries;
 
-namespace DynamoNTS.Geometry
+namespace DynamoGIS.Geometry
 {
     /// <summary>
     /// Represents a collection of topological LineStrings from NetTopologySuite.
@@ -46,7 +46,7 @@ namespace DynamoNTS.Geometry
             if (skipped > 0)
             {
                 LogWarningMessageEvents.OnLogWarningMessage(
-                    $"[DynamoNTS] {skipped} of {allLines.Count} line string(s) were null or empty and were skipped.");
+                    $"[DynamoGIS] {skipped} of {allLines.Count} line string(s) were null or empty and were skipped.");
             }
 
             if (ntsLines.Length == 0)

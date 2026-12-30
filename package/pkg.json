@@ -1,9 +1,9 @@
 {
   "license": "MIT",
   "file_hash": null,
-  "name": "DynamoNTS",
-  "version": "1.0.0",
-  "description": "NetTopologySuite and ProjNET integration for Autodesk Dynamo: spatial analysis, topological geometry, coordinate transformations, and GIS format I/O.",
+  "name": "DynamoGIS",
+  "version": "2.0.0",
+  "description": "GIS for Dynamo — NetTopologySuite (NTS) and ProjNET integration for Autodesk Dynamo: spatial analysis, topological geometry, coordinate transformations, and vector GIS format I/O (Shapefile, GeoJSON, KML, GPX, WKT, WKB).",
   "group": "",
   "keywords": [
     "gis",
@@ -16,15 +16,15 @@
     "projnet"
   ],
   "dependencies": [],
-  "contents": "ZeroTouch spatial library (DynamoNTS) and UI dropdown nodes (DynamoNTS.Dropdowns).",
+  "contents": "ZeroTouch spatial library (DynamoGIS) and UI dropdown nodes (DynamoGIS.Dropdowns).",
   "engine_version": "2.6.1.8786",
   "engine": "dynamo",
   "engine_metadata": "",
   "site_url": "",
-  "repository_url": "",
+  "repository_url": "https://github.com/Diego-Arrieta/DynamoGIS",
   "contains_binaries": true,
   "node_libraries": [
-    "DynamoNTS, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
-    "DynamoNTS.Dropdowns, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+    "DynamoGIS, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "DynamoGIS.Dropdowns, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
   ]
 }

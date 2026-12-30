@@ -1,4 +1,4 @@
-# AGENTS.md — DynamoNTS
+# AGENTS.md — DynamoGIS
 An open-source ZeroTouch library for Autodesk Dynamo that integrates NetTopologySuite and ProjNET for advanced spatial analysis, coordinate transformations, and GIS data interoperability.
 
 ## Stack and structure
@@ -38,5 +38,5 @@ An open-source ZeroTouch library for Autodesk Dynamo that integrates NetTopology
   - Rewrite existing and working code unless explicitly requested.
 
 ## Verification
-- `dotnet test tests/DynamoNTS.Tests.csproj` — must pass with 0 failures and 0 warnings (281 tests as of Phase 1).
+- `dotnet test tests/DynamoGIS.Tests.csproj` — must pass with 0 failures and 0 warnings (281 tests as of Phase 1).
 - Test output culture is `es-ES`; keep number/date assertions culture-safe.

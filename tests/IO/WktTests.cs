@@ -1,9 +1,9 @@
-using DynamoNTS.Geometry;
-using DynamoNTS.IO;
+using DynamoGIS.Geometry;
+using DynamoGIS.IO;
 using System;
 using Xunit;
 
-namespace DynamoNTS.Tests.IO
+namespace DynamoGIS.Tests.IO
 {
     public class WktTests
     {

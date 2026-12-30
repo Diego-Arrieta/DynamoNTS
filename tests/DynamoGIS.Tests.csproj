@@ -25,7 +25,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\src\DynamoNTS.csproj" />
+    <ProjectReference Include="..\src\DynamoGIS.csproj" />
   </ItemGroup>
 
 </Project>

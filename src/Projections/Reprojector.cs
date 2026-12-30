@@ -1,12 +1,12 @@
 using Autodesk.DesignScript.Runtime;
-using DynamoNTS.Data;
-using DynamoNTS.Geometry;
+using DynamoGIS.Data;
+using DynamoGIS.Geometry;
 using NetTopologySuite.Features;
 using NetTopologySuite.Geometries;
 using ProjNet.CoordinateSystems.Transformations;
 using System;
 
-namespace DynamoNTS.Projections
+namespace DynamoGIS.Projections
 {
     /// <summary>
     /// Provides mathematical coordinate reprojection and transformations between Coordinate Reference Systems.

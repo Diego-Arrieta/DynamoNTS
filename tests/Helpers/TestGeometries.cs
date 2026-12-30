@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using DynamoNTS.Data;
-using DynamoNTS.Geometry;
-using DynamoNTS.Projections;
+using DynamoGIS.Data;
+using DynamoGIS.Geometry;
+using DynamoGIS.Projections;
 
-namespace DynamoNTS.Tests.Helpers
+namespace DynamoGIS.Tests.Helpers
 {
     /// <summary>
     /// Centralized builders that construct pure NTS geometries, features, and layers

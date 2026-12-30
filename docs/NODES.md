@@ -1,6 +1,6 @@
-# DynamoNTS Node Catalog
+# DynamoGIS Node Catalog
 
-Complete inventory of every public, Dynamo-visible node exposed by the library at the **V1.2 state (specs 001 + 002 + 003 + 006)**. A node is any public class member that is not marked `[IsVisibleInDynamoLibrary(false)]`. Display categories are `DynamoNTS.Geometry`, `DynamoNTS.Data`, `DynamoNTS.Analysis`, `DynamoNTS.Projections`, `DynamoNTS.IO` (flat per-module mapping from `DynamoNTS_DynamoCustomization.xml`).
+Complete inventory of every public, Dynamo-visible node exposed by the library at the **V1.2 state (specs 001 + 002 + 003 + 006)**. A node is any public class member that is not marked `[IsVisibleInDynamoLibrary(false)]`. Display categories are `GIS.Geometry`, `GIS.Data`, `GIS.Analysis`, `GIS.Projections`, `GIS.IO` (flat per-module mapping from `DynamoGIS_DynamoCustomization.xml`).
 
 Conventions used in this catalog:
 
@@ -25,7 +25,7 @@ Conventions used in this catalog:
 
 ---
 
-## 1. Geometry (`DynamoNTS.Geometry`)
+## 1. Geometry (`DynamoGIS.Geometry`)
 
 ### NtsGeometry (abstract base — members inherited by all concrete wrappers)
 
@@ -126,16 +126,16 @@ There is **no `To*` conversion back to Dynamo geometry** for this class.
 
 `None`, `Point`, `LineString`, `Polygon`, `MultiPoint`, `MultiLineString`, `MultiPolygon`, `Mixed`.
 
-- Exposed in the library browser as a single **`"Geometry Type"`** dropdown node (`DynamoNTS.Dropdowns.NtsGeometryTypeDropDown`, output port `geometryType`, default selection `None`, category `DynamoNTS.Geometry`).
+- Exposed in the library browser as a single **`"Geometry Type"`** dropdown node (`DynamoGIS.Dropdowns.NtsGeometryTypeDropDown`, output port `geometryType`, default selection `None`, category `DynamoGIS.Geometry`).
 - The enum itself is marked `[IsVisibleInDynamoLibrary(false)]` to hide the 8 loose auto-generated enum nodes from the browser while keeping native port dropdowns (e.g. on `NtsLayer.FilterByGeometryType`) available.
 - Backed by the hidden static helper `NtsGeometryTypes.Parse(string name)` (`[IsVisibleInDynamoLibrary(false)]`, case-sensitive, throws `ArgumentException` listing valid members on invalid or numeric input).
-- **Packaging note:** UI dropdown nodes (`DSDropDownBase`) require installing DynamoNTS as a Dynamo package (`pkg.json` + `bin/` + `extra/`); loading only the DLL via *Import Library* will not register `"Geometry Type"`.
+- **Packaging note:** UI dropdown nodes (`DSDropDownBase`) require installing DynamoGIS as a Dynamo package (`pkg.json` + `bin/` + `extra/`); loading only the DLL via *Import Library* will not register `"Geometry Type"`.
 
 *(Note: `NtsGeometryConverter` was removed in V1.1; use `NtsGeometry.ByDynamoGeometry` / `ByDynamoGeometries`.)*
 
 ---
 
-## 2. Data (`DynamoNTS.Data`)
+## 2. Data (`DynamoGIS.Data`)
 
 ### NtsField
 
@@ -233,7 +233,7 @@ The `object`-typed lookups (`GetAttribute`, `GetValue`, `WithValue`) duplicate t
 
 ---
 
-## 3. Analysis (`DynamoNTS.Analysis`)
+## 3. Analysis (`DynamoGIS.Analysis`)
 
 ### Relations (static)
 
@@ -252,7 +252,7 @@ DE-9IM boolean predicates:
 
 ---
 
-## 4. Projections (`DynamoNTS.Projections`)
+## 4. Projections (`DynamoGIS.Projections`)
 
 ### NtsCoordinateSystem
 
@@ -280,7 +280,7 @@ Layer-scale reprojection lives on `NtsLayer.Reproject` (the only batch-efficient
 
 ---
 
-## 5. IO (`DynamoNTS.IO`)
+## 5. IO (`DynamoGIS.IO`)
 
 ### NtsTextEncoding (enum)
 

@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using Xunit;
 
-namespace DynamoNTS.Tests.Helpers
+namespace DynamoGIS.Tests.Helpers
 {
     /// <summary>
     /// Serializes test classes that subscribe to the global Dynamo warning event so parallel runs do not mix messages.

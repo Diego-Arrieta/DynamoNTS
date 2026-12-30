@@ -1,11 +1,11 @@
 ﻿using Autodesk.DesignScript.Runtime;
-using DynamoNTS.Geometry;
+using DynamoGIS.Geometry;
 using NetTopologySuite.Geometries;
 using NetTopologySuite.IO;
 using System;
 using NtsGeom = NetTopologySuite.Geometries.Geometry;
 
-namespace DynamoNTS.IO
+namespace DynamoGIS.IO
 {
     /// <summary>
     /// Provides methods to import and export geometries using OGC Well-Known Text (WKT).

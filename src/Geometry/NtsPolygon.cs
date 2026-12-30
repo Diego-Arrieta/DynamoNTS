@@ -6,7 +6,7 @@ using System.Linq;
 using DynGeometry = Autodesk.DesignScript.Geometry;
 using NtsGeometries = NetTopologySuite.Geometries;
 
-namespace DynamoNTS.Geometry
+namespace DynamoGIS.Geometry
 {
     /// <summary>
     /// Represents a topological polygon from NetTopologySuite, supporting exterior boundary and interior holes.
@@ -128,7 +128,7 @@ namespace DynamoNTS.Geometry
             if (HasHoles)
             {
                 LogWarningMessageEvents.OnLogWarningMessage(
-                    $"[DynamoNTS] Polygon has {HoleCount} interior ring(s) (holes) that Dynamo geometry cannot represent. " +
+                    $"[DynamoGIS] Polygon has {HoleCount} interior ring(s) (holes) that Dynamo geometry cannot represent. " +
                     "Only the outer boundary was converted. Use 'ToPolyCurves' to access every ring.");
             }
 

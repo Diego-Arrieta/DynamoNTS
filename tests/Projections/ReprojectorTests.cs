@@ -1,12 +1,12 @@
 using System;
-using DynamoNTS.Data;
-using DynamoNTS.Geometry;
-using DynamoNTS.Projections;
+using DynamoGIS.Data;
+using DynamoGIS.Geometry;
+using DynamoGIS.Projections;
 using System.Collections.Generic;
 using Xunit;
-using static DynamoNTS.Tests.Helpers.TestGeometries;
+using static DynamoGIS.Tests.Helpers.TestGeometries;
 
-namespace DynamoNTS.Tests.Projections
+namespace DynamoGIS.Tests.Projections
 {
     public class ReprojectorTests
     {

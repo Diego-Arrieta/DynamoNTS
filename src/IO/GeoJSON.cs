@@ -1,7 +1,7 @@
 using Autodesk.DesignScript.Runtime;
-using DynamoNTS.Data;
-using DynamoNTS.Geometry;
-using DynamoNTS.Projections;
+using DynamoGIS.Data;
+using DynamoGIS.Geometry;
+using DynamoGIS.Projections;
 using NetTopologySuite.Features;
 using NetTopologySuite.IO;
 using System;
@@ -12,7 +12,7 @@ using System.Text.RegularExpressions;
 using NtsFactory = NetTopologySuite.Geometries.GeometryFactory;
 using NtsGeom = NetTopologySuite.Geometries.Geometry;
 
-namespace DynamoNTS.IO
+namespace DynamoGIS.IO
 {
     /// <summary>
     /// Provides methods to import and export GeoJSON data for layers and isolated geometries.
@@ -113,7 +113,7 @@ namespace DynamoNTS.IO
             {
                 IoReportHelper.RecordWarning(
                     warnings,
-                    $"[DynamoNTS] {skippedCount} of {featureCollection.Count} GeoJSON feature(s) had null or empty geometry and were skipped.");
+                    $"[DynamoGIS] {skippedCount} of {featureCollection.Count} GeoJSON feature(s) had null or empty geometry and were skipped.");
             }
 
             if (features.Count == 0)
@@ -225,7 +225,7 @@ namespace DynamoNTS.IO
             {
                 IoReportHelper.RecordWarning(
                     warnings,
-                    $"[DynamoNTS] {skippedFeatures} feature(s) of layer '{layer.Name}' had no geometry and were not written.");
+                    $"[DynamoGIS] {skippedFeatures} feature(s) of layer '{layer.Name}' had no geometry and were not written.");
             }
 
             var writer = new GeoJsonWriter();
@@ -314,7 +314,7 @@ namespace DynamoNTS.IO
                 {
                     IoReportHelper.RecordWarning(
                         warnings,
-                        $"[DynamoNTS] The embedded CRS (EPSG:{epsg}) is not in the built-in catalog and was ignored. " +
+                        $"[DynamoGIS] The embedded CRS (EPSG:{epsg}) is not in the built-in catalog and was ignored. " +
                         "The layer was read as WGS84 (EPSG:4326).");
                     return null;
                 }

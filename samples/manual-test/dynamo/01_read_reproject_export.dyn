@@ -62,7 +62,7 @@
                                   ],
                       "Replication":  "Disabled",
                       "Description":  "Allows for DesignScript code to be authored directly",
-                      "Code":  "shpPath = \"C:/Users/User/source/repos/DynamoNTS/samples/manual-test/gis/points_utm18s.shp\";\noutPath = \"C:/Users/User/source/repos/DynamoNTS/samples/manual-test/output/points_wgs84_out.geojson\";\nepsg = 4326;\noverwrite = true;"
+                      "Code":  "shpPath = \"C:/Users/User/source/repos/DynamoGIS/samples/manual-test/gis/points_utm18s.shp\";\noutPath = \"C:/Users/User/source/repos/DynamoGIS/samples/manual-test/output/points_wgs84_out.geojson\";\nepsg = 4326;\noverwrite = true;"
                   },
                   {
                       "ConcreteType":  "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
@@ -117,7 +117,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.IO.Shapefile.Read@string,DynamoNTS.Projections.NtsCoordinateSystem,DynamoNTS.Projections.NtsCoordinateSystem",
+                      "FunctionSignature":  "DynamoGIS.IO.Shapefile.Read@string,DynamoGIS.Projections.NtsCoordinateSystem,DynamoGIS.Projections.NtsCoordinateSystem",
                       "Replication":  "Auto",
                       "Description":  "Reads an ESRI Shapefile from disk."
                   },
@@ -147,7 +147,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.Projections.NtsCoordinateSystem.ByEPSG@int",
+                      "FunctionSignature":  "DynamoGIS.Projections.NtsCoordinateSystem.ByEPSG@int",
                       "Replication":  "Auto",
                       "Description":  "Resolves a CRS from the built-in EPSG catalog."
                   },
@@ -159,7 +159,7 @@
                                      {
                                          "Id":  "e106a410aeaf4c06bbc4f0929e1518a1",
                                          "Name":  "ntsLayer",
-                                         "Description":  "DynamoNTS.Data.NtsLayer instance.",
+                                         "Description":  "DynamoGIS.Data.NtsLayer instance.",
                                          "UsingDefaultValue":  false,
                                          "Level":  2,
                                          "UseLevels":  false,
@@ -186,7 +186,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.Data.NtsLayer.Reproject@DynamoNTS.Projections.NtsCoordinateSystem",
+                      "FunctionSignature":  "DynamoGIS.Data.NtsLayer.Reproject@DynamoGIS.Projections.NtsCoordinateSystem",
                       "Replication":  "Auto",
                       "Description":  "Reprojects all geometries in the layer."
                   },
@@ -198,7 +198,7 @@
                                      {
                                          "Id":  "770a7e65278c44cba10906f920889883",
                                          "Name":  "ntsLayer",
-                                         "Description":  "DynamoNTS.Data.NtsLayer instance.",
+                                         "Description":  "DynamoGIS.Data.NtsLayer instance.",
                                          "UsingDefaultValue":  false,
                                          "Level":  2,
                                          "UseLevels":  false,
@@ -216,7 +216,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.Data.NtsLayer.SpatialSummary",
+                      "FunctionSignature":  "DynamoGIS.Data.NtsLayer.SpatialSummary",
                       "Replication":  "Auto",
                       "Description":  "Returns a structured spatial summary of the layer."
                   },
@@ -291,7 +291,7 @@
                                           "KeepListStructure":  false
                                       }
                                   ],
-                      "FunctionSignature":  "DynamoNTS.IO.GeoJSON.Write@DynamoNTS.Data.NtsLayer,string,bool",
+                      "FunctionSignature":  "DynamoGIS.IO.GeoJSON.Write@DynamoGIS.Data.NtsLayer,string,bool",
                       "Replication":  "Auto",
                       "Description":  "Writes an NtsLayer as a GeoJSON FeatureCollection."
                   },
@@ -499,7 +499,7 @@
                      ],
     "NodeLibraryDependencies":  [
                                     {
-                                        "Name":  "DynamoNTS",
+                                        "Name":  "DynamoGIS",
                                         "Version":  "1.0.0",
                                         "ReferenceType":  "Package",
                                         "Nodes":  [
@@ -524,7 +524,7 @@
                                                 }
                                    }
                                ],
-    "Author":  "DynamoNTS manual test",
+    "Author":  "DynamoGIS manual test",
     "Linting":  {
                     "activeLinter":  "None",
                     "activeLinterId":  "7b75fb44-43fd-4631-a878-29f4d5d8399a",

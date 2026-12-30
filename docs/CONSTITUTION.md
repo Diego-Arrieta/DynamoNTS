@@ -1,4 +1,4 @@
-# CONSTITUTION.md — DynamoNTS
+# CONSTITUTION.md — DynamoGIS
 
 Non-negotiable principles. Every spec, plan, and task must comply.
 

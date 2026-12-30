@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace DynamoNTS.Data
+namespace DynamoGIS.Data
 {
     /// <summary>
     /// Represents the formal tabular attribute schema (ordered collection of NtsField definitions) for a GIS layer.

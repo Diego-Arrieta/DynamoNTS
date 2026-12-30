@@ -1,13 +1,13 @@
-using DynamoNTS.Data;
-using DynamoNTS.Geometry;
-using DynamoNTS.Projections;
-using DynamoNTS.IO;
+using DynamoGIS.Data;
+using DynamoGIS.Geometry;
+using DynamoGIS.Projections;
+using DynamoGIS.IO;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using Xunit;
 
-namespace DynamoNTS.Tests.IO
+namespace DynamoGIS.Tests.IO
 {
     public class GeoJsonTests
     {

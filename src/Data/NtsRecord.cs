@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace DynamoNTS.Data
+namespace DynamoGIS.Data
 {
     /// <summary>
     /// Represents the complete tabular record (row) of attributes associated with a spatial feature.
@@ -84,7 +84,7 @@ namespace DynamoNTS.Data
             if (skipped > 0)
             {
                 LogWarningMessageEvents.OnLogWarningMessage(
-                    $"[DynamoNTS] {skipped} of {attributes.Count} attribute(s) were null and were skipped.");
+                    $"[DynamoGIS] {skipped} of {attributes.Count} attribute(s) were null and were skipped.");
             }
 
             var finalSchema = schema ?? NtsSchema.ByFields(detectedFields);

@@ -1,6 +1,6 @@
-# DynamoNTS Architecture
+# DynamoGIS Architecture
 
-DynamoNTS is a ZeroTouch library that exposes NetTopologySuite (NTS) and ProjNET capabilities to Autodesk Dynamo. It provides a GIS-oriented object model (geometries, fields, records, features, layers), topological analysis, coordinate reference system (CRS) handling, and vector format I/O, while keeping all native NTS/ProjNET types hidden behind Dynamo-friendly wrappers.
+DynamoGIS is a ZeroTouch library that exposes NetTopologySuite (NTS) and ProjNET capabilities to Autodesk Dynamo. It provides a GIS-oriented object model (geometries, fields, records, features, layers), topological analysis, coordinate reference system (CRS) handling, and vector format I/O, while keeping all native NTS/ProjNET types hidden behind Dynamo-friendly wrappers.
 
 ## 1. At a Glance
 
@@ -17,7 +17,7 @@ DynamoNTS is a ZeroTouch library that exposes NetTopologySuite (NTS) and ProjNET
 
 ## 2. Design Principles
 
-1. **Wrap, do not leak.** Public signatures expose only DynamoNTS types, primitives, and, where explicitly intended, Autodesk DesignScript geometry. Raw NTS/ProjNET objects are `internal` and hidden from the library browser.
+1. **Wrap, do not leak.** Public signatures expose only DynamoGIS types, primitives, and, where explicitly intended, Autodesk DesignScript geometry. Raw NTS/ProjNET objects are `internal` and hidden from the library browser.
 2. **Dynamo-first UX.** Classes are instantiable only through named factories and clearly named actions/queries, so nodes read well in the Dynamo graph.
 3. **Immutable data model.** Schema, record, feature, and layer transformations return new instances. Inputs are cloned or defensively copied to avoid shared mutable state under Dynamo lacing.
 4. **GIS semantics over rendering.** Geometry is topological (NTS), not visual. Conversion to DesignScript geometry is an explicit boundary operation.
@@ -27,20 +27,20 @@ DynamoNTS is a ZeroTouch library that exposes NetTopologySuite (NTS) and ProjNET
 ## 3. Solution Layout
 
 ```
-DynamoNTS/
+DynamoGIS/
 ├─ src/
-│  ├─ DynamoNTS.csproj
+│  ├─ DynamoGIS.csproj
 │  ├─ Geometry/        NTS geometry wrappers and Dynamo<->NTS conversions
 │  ├─ Data/            GIS tabular model: Field, Attribute, Schema, Record, Feature, Layer
 │  ├─ Analysis/        Topological predicates
 │  ├─ Projections/     CRS model and coordinate transformation
 │  └─ IO/              Format readers/writers
 ├─ ui/
-│  └─ DynamoNTS.Dropdowns/  Thin UI NodeModel assembly (DSDropDownBase dropdowns)
+│  └─ DynamoGIS.Dropdowns/  Thin UI NodeModel assembly (DSDropDownBase dropdowns)
 ├─ package/
-│  └─ pkg.json         Dynamo package manifest (staged to artifacts/DynamoNTS/)
+│  └─ pkg.json         Dynamo package manifest (staged to artifacts/DynamoGIS/)
 ├─ tests/
-│  ├─ DynamoNTS.Tests.csproj
+│  ├─ DynamoGIS.Tests.csproj
 │  ├─ Geometry/        Enum parser tests (DesignScript conversions deferred to Phase 2)
 │  ├─ Data/
 │  ├─ Analysis/
@@ -62,7 +62,7 @@ DynamoNTS/
 |  Geometry | Data (Schema/Record/Feature/Layer) | Analysis     |
 |  Projections | IO                                             |
 +---------------------------------------------------------------+
-|                     DynamoNTS domain model                    |
+|                     DynamoGIS domain model                    |
 |  NtsGeometry wrappers  <->  NtsSchema/NtsRecord/NtsFeature    |
 |                    NtsLayer (schema + CRS + index)            |
 +---------------------------------------------------------------+
@@ -85,30 +85,30 @@ IO        -> Data, Geometry, Projections, format libraries
 
 ### 4.1 UI Assembly Boundary and Local Package Layout
 
-UI dropdown nodes (`DSDropDownBase` from `CoreNodeModels.dll`) live in a separate project, `ui/DynamoNTS.Dropdowns`, with a strict one-way dependency:
+UI dropdown nodes (`DSDropDownBase` from `CoreNodeModels.dll`) live in a separate project, `ui/DynamoGIS.Dropdowns`, with a strict one-way dependency:
 
 ```
-DynamoNTS.Dropdowns (UI)  ->  DynamoNTS (core ZeroTouch)
+DynamoGIS.Dropdowns (UI)  ->  DynamoGIS (core ZeroTouch)
 ```
 
 The core assembly never references UI assemblies and remains fully testable outside Dynamo. `EnumerationDropDownBase<TEnum>` provides reusable enum dropdown behavior (declaration-order population, `SelectionState.Restore`, JSON deserialization constructor, and AST emission calling the core static parser). `NtsGeometryTypeDropDown` is the concrete node for `NtsGeometryType` (`NtsGeometryTypes.Parse`).
 
-Building `DynamoNTS.Dropdowns` stages a local Dynamo package at `artifacts/DynamoNTS/`:
+Building `DynamoGIS.Dropdowns` stages a local Dynamo package at `artifacts/DynamoGIS/`:
 
 ```
-artifacts/DynamoNTS/
+artifacts/DynamoGIS/
 ├─ pkg.json
 ├─ bin/
-│  ├─ DynamoNTS.dll / .xml
-│  ├─ DynamoNTS.Dropdowns.dll / .xml
+│  ├─ DynamoGIS.dll / .xml
+│  ├─ DynamoGIS.Dropdowns.dll / .xml
 │  └─ NetTopologySuite / ProjNET / Newtonsoft.Json / System.* runtime DLLs (no Dynamo host DLLs)
 └─ extra/
-   └─ DynamoNTS_DynamoCustomization.xml
+   └─ DynamoGIS_DynamoCustomization.xml
 ```
 
 ## 5. Geometry Module
 
-`DynamoNTS.Geometry` is the foundation of the model.
+`DynamoGIS.Geometry` is the foundation of the model.
 
 ```
 NtsGeometry (abstract)
@@ -203,7 +203,7 @@ Field lookup is case-insensitive and schema-first (`ResolveKey`). This keeps Dyn
 
 ## 7. Analysis Module
 
-`DynamoNTS.Analysis.Relations` exposes the DE-9IM boolean predicates as static nodes:
+`DynamoGIS.Analysis.Relations` exposes the DE-9IM boolean predicates as static nodes:
 
 `Intersects`, `Contains`, `Within`, `Covers`, `CoveredBy`, `Touches`, `Crosses`, `Overlaps`, `Disjoint`.
 
@@ -319,14 +319,14 @@ NtsField definitions -> NtsSchema
 
 ## 13. Testing Architecture
 
-- Project: `tests/DynamoNTS.Tests.csproj` (xUnit, `net48`, coverlet).
+- Project: `tests/DynamoGIS.Tests.csproj` (xUnit, `net48`, coverlet).
 - Scope: pure logic in `Data`, `Analysis`, `IO` (WKT/WKB/GeoJSON), and `Projections`. No test instantiates `Autodesk.DesignScript.Geometry` types, so the Dynamo-side conversions stay untested until Phase 2.
 - `tests/Helpers/TestGeometries.cs` is the shared fixture factory (points, lines, polygons with holes, multi-geometries, features, layers).
 - `Relations` tests invoke predicates by name through reflection because the signature is homogeneous; `TargetInvocationException` is unwrapped to surface the real failure.
 - WKT round-trip assertions compare through `WKB.ToHex` to avoid free-text formatting differences.
 - Tests target the public API only; there is no `InternalsVisibleTo`.
 - Test culture is `es-ES`. Assertions must remain culture-safe.
-- Verification command: `dotnet test tests/DynamoNTS.Tests.csproj` must pass with 0 failures and 0 warnings.
+- Verification command: `dotnet test tests/DynamoGIS.Tests.csproj` must pass with 0 failures and 0 warnings.
 
 Phase 2 (deferred) covers Dynamo<->NTS conversions for the six geometry wrappers that depend on DesignScript geometry.
 

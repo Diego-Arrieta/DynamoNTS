@@ -1,11 +1,11 @@
-using DynamoNTS.Geometry;
-using DynamoNTS.IO;
-using DynamoNTS.Projections;
+using DynamoGIS.Geometry;
+using DynamoGIS.IO;
+using DynamoGIS.Projections;
 using System;
 using Xunit;
-using static DynamoNTS.Tests.Helpers.TestGeometries;
+using static DynamoGIS.Tests.Helpers.TestGeometries;
 
-namespace DynamoNTS.Tests.IO
+namespace DynamoGIS.Tests.IO
 {
     public class WkbTests
     {

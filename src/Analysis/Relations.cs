@@ -1,8 +1,8 @@
 ﻿using Autodesk.DesignScript.Runtime;
-using DynamoNTS.Geometry;
+using DynamoGIS.Geometry;
 using System;
 
-namespace DynamoNTS.Analysis
+namespace DynamoGIS.Analysis
 {
     /// <summary>
     /// Topological relational boolean operators (True/False) powered by NetTopologySuite.

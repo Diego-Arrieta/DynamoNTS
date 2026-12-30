@@ -19,7 +19,7 @@ using NtsUnion = NetTopologySuite.Operation.Union;
 using NtsUtilities = NetTopologySuite.Geometries.Utilities;
 using NtsValid = NetTopologySuite.Operation.Valid;
 
-namespace DynamoNTS.Geometry
+namespace DynamoGIS.Geometry
 {
     /// <summary>
     /// Abstract base class representing topological geometries backed by NetTopologySuite within Dynamo.
@@ -125,7 +125,7 @@ namespace DynamoNTS.Geometry
             if (geometry == null)
             {
                 LogWarningMessageEvents.OnLogWarningMessage(
-                    "[DynamoNTS] Null geometry received. Accepted types: Point, Curve, PolyCurve, Polygon.");
+                    "[DynamoGIS] Null geometry received. Accepted types: Point, Curve, PolyCurve, Polygon.");
                 return null;
             }
 
@@ -133,7 +133,7 @@ namespace DynamoNTS.Geometry
             if (converted == null)
             {
                 LogWarningMessageEvents.OnLogWarningMessage(
-                    $"[DynamoNTS] Unsupported geometry type '{geometry.GetType().Name}'. " +
+                    $"[DynamoGIS] Unsupported geometry type '{geometry.GetType().Name}'. " +
                     "Accepted types: Point, Curve, PolyCurve, Polygon. The node returned null.");
             }
 
@@ -410,7 +410,7 @@ namespace DynamoNTS.Geometry
             if (wrapped == null)
             {
                 LogWarningMessageEvents.OnLogWarningMessage(
-                    $"[DynamoNTS] Simplify with tolerance {distanceTolerance.ToString(CultureInfo.InvariantCulture)} collapsed the geometry to empty. Try reducing the tolerance.");
+                    $"[DynamoGIS] Simplify with tolerance {distanceTolerance.ToString(CultureInfo.InvariantCulture)} collapsed the geometry to empty. Try reducing the tolerance.");
             }
             return wrapped;
         }
@@ -431,7 +431,7 @@ namespace DynamoNTS.Geometry
             if (wrapped == null)
             {
                 LogWarningMessageEvents.OnLogWarningMessage(
-                    $"[DynamoNTS] SimplifyTopologyPreserving with tolerance {distanceTolerance.ToString(CultureInfo.InvariantCulture)} collapsed the geometry to empty. Try reducing the tolerance.");
+                    $"[DynamoGIS] SimplifyTopologyPreserving with tolerance {distanceTolerance.ToString(CultureInfo.InvariantCulture)} collapsed the geometry to empty. Try reducing the tolerance.");
             }
             return wrapped;
         }
@@ -605,7 +605,7 @@ namespace DynamoNTS.Geometry
             if (wrapped == null)
             {
                 LogWarningMessageEvents.OnLogWarningMessage(
-                    $"[DynamoNTS] OffsetCurve with distance {distance.ToString(CultureInfo.InvariantCulture)} produced an empty geometry.");
+                    $"[DynamoGIS] OffsetCurve with distance {distance.ToString(CultureInfo.InvariantCulture)} produced an empty geometry.");
             }
             return wrapped;
         }
@@ -753,7 +753,7 @@ namespace DynamoNTS.Geometry
             if (rejected > 0)
             {
                 LogWarningMessageEvents.OnLogWarningMessage(
-                    $"[DynamoNTS] Polygonize discarded {rejected} non-polygonizable edge(s) (dangles, cut edges, or invalid rings).");
+                    $"[DynamoGIS] Polygonize discarded {rejected} non-polygonizable edge(s) (dangles, cut edges, or invalid rings).");
             }
 
             var rawPolys = polygonizer.GetPolygons();
@@ -776,7 +776,7 @@ namespace DynamoNTS.Geometry
         #region Helper Methods
 
         /// <summary>
-        /// Wraps a raw NetTopologySuite geometry instance into its corresponding DynamoNTS wrapper class.
+        /// Wraps a raw NetTopologySuite geometry instance into its corresponding DynamoGIS wrapper class.
         /// Flattens heterogeneous or nested GeometryCollections to their dominant spatial dimension.
         /// </summary>
         /// <param name="ntsGeometry">The raw NetTopologySuite geometry.</param>
@@ -1006,7 +1006,7 @@ namespace DynamoNTS.Geometry
             if (skipped > 0)
             {
                 LogWarningMessageEvents.OnLogWarningMessage(
-                    $"[DynamoNTS] {skipped} of {all.Count} geometr(ies) were null or empty and were skipped.");
+                    $"[DynamoGIS] {skipped} of {all.Count} geometr(ies) were null or empty and were skipped.");
             }
 
             if (valid.Count == 0)

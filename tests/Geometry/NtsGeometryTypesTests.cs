@@ -1,8 +1,8 @@
-using DynamoNTS.Geometry;
+using DynamoGIS.Geometry;
 using System;
 using Xunit;
 
-namespace DynamoNTS.Tests.Geometry
+namespace DynamoGIS.Tests.Geometry
 {
     public class NtsGeometryTypesTests
     {

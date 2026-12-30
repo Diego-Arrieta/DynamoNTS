@@ -1,12 +1,12 @@
 using System;
-using DynamoNTS.Data;
-using DynamoNTS.Geometry;
-using DynamoNTS.Projections;
-using DynamoNTS.Tests.Helpers;
+using DynamoGIS.Data;
+using DynamoGIS.Geometry;
+using DynamoGIS.Projections;
+using DynamoGIS.Tests.Helpers;
 using System.Collections.Generic;
 using Xunit;
 
-namespace DynamoNTS.Tests.Data
+namespace DynamoGIS.Tests.Data
 {
     [Collection("WarningCapture")]
     public class NtsLayerTests

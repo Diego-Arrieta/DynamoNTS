@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<doc>
+	<assembly>
+		<name>DynamoGIS</name>
+	</assembly>
+	<namespaces>
+		<namespace name="DynamoGIS.Geometry">
+			<category>GIS.Geometry</category>
+		</namespace>
+		<namespace name="DynamoGIS.Analysis">
+			<category>GIS.Analysis</category>
+		</namespace>
+		<namespace name="DynamoGIS.IO">
+			<category>GIS.IO</category>
+		</namespace>
+		<namespace name="DynamoGIS.Projections">
+			<category>GIS.Projections</category>
+		</namespace>
+		<namespace name="DynamoGIS.Data">
+			<category>GIS.Data</category>
+		</namespace>
+	</namespaces>
+</doc>

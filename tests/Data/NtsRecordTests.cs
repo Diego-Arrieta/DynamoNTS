@@ -1,9 +1,9 @@
-using DynamoNTS.Data;
+using DynamoGIS.Data;
 using System;
 using System.Collections.Generic;
 using Xunit;
 
-namespace DynamoNTS.Tests.Data
+namespace DynamoGIS.Tests.Data
 {
     public class NtsRecordTests
     {

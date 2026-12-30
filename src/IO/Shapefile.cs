@@ -1,7 +1,7 @@
 ﻿using Autodesk.DesignScript.Runtime;
-using DynamoNTS.Data;
-using DynamoNTS.Geometry;
-using DynamoNTS.Projections;
+using DynamoGIS.Data;
+using DynamoGIS.Geometry;
+using DynamoGIS.Projections;
 using DynamoServices;
 using NetTopologySuite.Features;
 using NetTopologySuite.IO.Esri;
@@ -15,7 +15,7 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace DynamoNTS.IO
+namespace DynamoGIS.IO
 {
     /// <summary>
     /// Provides methods to read and write ESRI Shapefile datasets (.shp, .dbf, .prj, .cpg)
@@ -136,7 +136,7 @@ namespace DynamoNTS.IO
             {
                 IoReportHelper.RecordWarning(
                     warnings,
-                    $"[DynamoNTS] {skippedCount} of {rawFeatures.Length} feature(s) had null or empty geometry and were skipped.");
+                    $"[DynamoGIS] {skippedCount} of {rawFeatures.Length} feature(s) had null or empty geometry and were skipped.");
             }
 
             string layerName = Path.GetFileNameWithoutExtension(path);
@@ -171,7 +171,7 @@ namespace DynamoNTS.IO
 
                 IoReportHelper.RecordWarning(
                     warnings,
-                    $"[DynamoNTS] A target CRS was requested but the source CRS of '{layerName}' is unknown, " +
+                    $"[DynamoGIS] A target CRS was requested but the source CRS of '{layerName}' is unknown, " +
                     "so the coordinates were relabelled instead of transformed.");
 
                 var overriddenLayer = NtsLayer.ByFeatures(features, layerName, targetCrs, schema);
@@ -199,7 +199,7 @@ namespace DynamoNTS.IO
             NtsLayer layer,
             string path,
             [DefaultArgument("false")] bool overwrite = false,
-            [DefaultArgument("DynamoNTS.IO.NtsTextEncoding.UTF8")] NtsTextEncoding encoding = NtsTextEncoding.UTF8)
+            [DefaultArgument("DynamoGIS.IO.NtsTextEncoding.UTF8")] NtsTextEncoding encoding = NtsTextEncoding.UTF8)
         {
             if (layer == null) throw new ArgumentNullException(nameof(layer));
             if (string.IsNullOrWhiteSpace(path))
@@ -288,7 +288,7 @@ namespace DynamoNTS.IO
                 {
                     IoReportHelper.RecordWarning(
                         warnings,
-                        $"[DynamoNTS] {skippedFeatures} feature(s) of layer '{layer.Name}' had no geometry and were not written.");
+                        $"[DynamoGIS] {skippedFeatures} feature(s) of layer '{layer.Name}' had no geometry and were not written.");
                 }
             }
 
@@ -414,7 +414,7 @@ namespace DynamoNTS.IO
             {
                 IoReportHelper.RecordWarning(
                     warnings,
-                    $"[DynamoNTS] {renamedFields.Count} attribute name(s) were renamed to satisfy the Shapefile limit " +
+                    $"[DynamoGIS] {renamedFields.Count} attribute name(s) were renamed to satisfy the Shapefile limit " +
                     $"(10 characters, alphanumeric only): {string.Join(", ", renamedFields)}.");
             }
 

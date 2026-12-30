@@ -1,12 +1,12 @@
-using DynamoNTS.Geometry;
-using DynamoNTS.IO;
-using DynamoNTS.Tests.Helpers;
+using DynamoGIS.Geometry;
+using DynamoGIS.IO;
+using DynamoGIS.Tests.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using Xunit;
 
-namespace DynamoNTS.Tests.Geometry
+namespace DynamoGIS.Tests.Geometry
 {
     [Collection("WarningCapture")]
     public class NtsGeometryOperationsTests

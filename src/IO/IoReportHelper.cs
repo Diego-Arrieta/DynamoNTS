@@ -1,11 +1,11 @@
 using Autodesk.DesignScript.Runtime;
-using DynamoNTS.Data;
+using DynamoGIS.Data;
 using DynamoServices;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 
-namespace DynamoNTS.IO
+namespace DynamoGIS.IO
 {
     /// <summary>
     /// Shared helper for consistent IO overwrite validation, warning classification, and multi-return reports.

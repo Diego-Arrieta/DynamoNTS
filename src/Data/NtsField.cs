@@ -2,7 +2,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace DynamoNTS.Data
+namespace DynamoGIS.Data
 {
     /// <summary>
     /// Defines column schema metadata and constraints for a GIS attribute field.

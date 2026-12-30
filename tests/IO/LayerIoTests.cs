@@ -1,15 +1,15 @@
-using DynamoNTS.Data;
-using DynamoNTS.Geometry;
-using DynamoNTS.IO;
-using DynamoNTS.Projections;
-using DynamoNTS.Tests.Helpers;
+using DynamoGIS.Data;
+using DynamoGIS.Geometry;
+using DynamoGIS.IO;
+using DynamoGIS.Projections;
+using DynamoGIS.Tests.Helpers;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Xunit;
 
-namespace DynamoNTS.Tests.IO
+namespace DynamoGIS.Tests.IO
 {
     [Collection("WarningCapture")]
     public class LayerIoTests : IDisposable

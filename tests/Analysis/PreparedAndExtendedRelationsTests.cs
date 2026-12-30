@@ -1,11 +1,11 @@
-using DynamoNTS.Analysis;
-using DynamoNTS.Geometry;
-using DynamoNTS.IO;
-using DynamoNTS.Tests.Helpers;
+using DynamoGIS.Analysis;
+using DynamoGIS.Geometry;
+using DynamoGIS.IO;
+using DynamoGIS.Tests.Helpers;
 using System;
 using Xunit;
 
-namespace DynamoNTS.Tests.Analysis
+namespace DynamoGIS.Tests.Analysis
 {
     public class PreparedAndExtendedRelationsTests
     {
